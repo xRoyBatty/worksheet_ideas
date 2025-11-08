@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Routine - Interactive Lesson</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .check-button {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+            margin: 20px auto;
+            display: block;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #4CAF50;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f44336;
+        }
+        
+        /* Vocabulary Section */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .vocab-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .vocab-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .vocab-card .emoji {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .vocab-card .word {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        
+        .vocab-card .translation {
+            font-size: 0.9em;
+            opacity: 0;
+            transition: opacity 0.3s;
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+        }
+        
+        .vocab-card:hover .translation {
+            opacity: 1;
+        }
+        
+        /* Video Section */
+        .video-container {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .video-iframe {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+        }
+        
+        /* Transcript Section */
+        .transcript {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            line-height: 2;
+            font-size: 1.1em;
+        }
+        
+        .clickable-word {
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: background 0.3s;
+        }
+        
+        .clickable-word:hover {
+            background: #ffd700;
+        }
+        
+        .clickable-word.clicked {
+            background: #90EE90;
+            font-weight: bold;
+        }
+        
+        .word-bank {
+            background: white;
+            border: 2px dashed #764ba2;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            min-height: 60px;
+        }
+        
+        .word-bank h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+        
+        .word-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .word-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        /* Timeline Activity */
+        .timeline-container {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .timeline-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: move;
+            transition: all 0.3s;
+            text-align: center;
+            user-select: none;
+        }
+
+        .timeline-item:hover {
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        .timeline-item.dragging {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+
+        .timeline-dropzone {
+            min-height: 80px;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            padding: 10px;
+            background: #f9f9f9;
+        }
+
+        .timeline-dropzone.drag-over {
+            border-color: #4CAF50;
+            background: #e8f5e9;
+        }
+
+        .timeline-dropzone.occupied {
+            border-color: #764ba2;
+            background: white;
+        }
+
+        .time-label {
+            font-weight: bold;
+            color: #764ba2;
+            margin-right: 10px;
+            min-width: 60px;
+            display: inline-block;
+        }
+        
+        /* Clock Activity */
+        .clock-activity {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .clock {
+            width: 200px;
+            height: 200px;
+            border: 8px solid #764ba2;
+            border-radius: 50%;
+            margin: 20px auto;
+            position: relative;
+            background: white;
+        }
+        
+        .clock-hand {
+            position: absolute;
+            background: #764ba2;
+            transform-origin: bottom center;
+            bottom: 50%;
+            left: 50%;
+        }
+        
+        .hour-hand {
+            width: 6px;
+            height: 60px;
+            margin-left: -3px;
+        }
+        
+        .minute-hand {
+            width: 4px;
+            height: 80px;
+            margin-left: -2px;
+        }
+        
+        .clock-center {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #764ba2;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .time-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .time-option {
+            background: #f0f0f0;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-option:hover {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+
+        /* Fill in the blanks */
+        .fill-blanks {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .sentence {
+            margin: 15px 0;
+            font-size: 1.1em;
+            line-height: 2;
+        }
+
+        .blank-input {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 1em;
+            min-width: 100px;
+            margin: 0 5px;
+        }
+
+        .blank-input.correct {
+            background: #d4edda;
+            border-color: #4CAF50;
+        }
+
+        .blank-input.incorrect {
+            background: #f8d7da;
+            border-color: #f44336;
+        }
+        
+        /* Matching Game */
+        .matching-game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .match-column h3 {
+            text-align: center;
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+        
+        .match-item {
+            background: #f0f0f0;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .match-item:hover {
+            background: #e0e0e0;
+            transform: translateX(5px);
+        }
+        
+        .match-item.selected {
+            background: #ffd700;
+            transform: scale(1.05);
+        }
+        
+        .match-item.correct {
+            background: #90EE90;
+            animation: pulse 0.5s;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Personal Writing Section */
+        .writing-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .writing-prompt {
+            background: white;
+            border: 2px solid #764ba2;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .writing-prompt h4 {
+            color: #764ba2;
+            margin-bottom: 10px;
+        }
+
+        .writing-textarea {
+            width: 100%;
+            min-height: 120px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 1.1em;
+            resize: vertical;
+        }
+
+        .writing-textarea:focus {
+            border-color: #764ba2;
+            outline: none;
+        }
+
+        .time-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .time-input-group {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+        }
+
+        .time-input-group label {
+            display: block;
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 5px;
+        }
+
+        .time-input-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        /* Quiz Section */
+        .quiz-question {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .quiz-question h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .quiz-option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .quiz-option:hover {
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+        
+        .quiz-option.correct {
+            background: #90EE90;
+            border-color: #4CAF50;
+        }
+        
+        .quiz-option.incorrect {
+            background: #ffcccb;
+            border-color: #f44336;
+        }
+        
+        /* Confetti Effect */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: fixed;
+            animation: confetti-fall 3s linear;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+        
+        /* Score Display */
+        .score-display {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-size: 1.2em;
+            color: #764ba2;
+            font-weight: bold;
+            z-index: 1000;
+        }
+        
+        .stars {
+            color: gold;
+            font-size: 1.5em;
+        }
+
+        /* Worksheet Links */
+        .worksheet-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .worksheet-link {
+            background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .worksheet-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="score-display">
+        <span class="stars">⭐</span> <span id="score">0</span> punktów
+    </div>
+    <div class="container">
+        <h1>🌅 Codzienna Rutyna - Fred z Londynu 🌙</h1>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress">0%</div>
+        </div>
+
+        <!-- Section 1: Vocabulary Introduction -->
+        <div class="section active" id="section1">
+            <h2>📚 Poznaj Nowe Słówka!</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #666;">
+                Kliknij na każdą kartę, żeby usłyszeć wymowę i zobaczyć polskie tłumaczenie!
+            </p>
+            
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="playSound('wake up')">
+                    <div class="emoji">⏰</div>
+                    <div class="word">wake up</div>
+                    <div class="translation">budzić się</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('get up')">
+                    <div class="emoji">🛏️</div>
+                    <div class="word">get up</div>
+                    <div class="translation">wstawać</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('have breakfast')">
+                    <div class="emoji">🥣</div>
+                    <div class="word">have breakfast</div>
+                    <div class="translation">jeść śniadanie</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('cereal')">
+                    <div class="emoji">🥛</div>
+                    <div class="word">cereal</div>
+                    <div class="translation">płatki zbożowe</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('pack my bag')">
+                    <div class="emoji">🎒</div>
+                    <div class="word">pack my bag</div>
+                    <div class="translation">pakować torbę</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('walk to school')">
+                    <div class="emoji">🚶</div>
+                    <div class="word">walk to school</div>
+                    <div class="translation">iść pieszo do szkoły</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('lessons')">
+                    <div class="emoji">📖</div>
+                    <div class="word">lessons</div>
+                    <div class="translation">lekcje</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('break')">
+                    <div class="emoji">⏸️</div>
+                    <div class="word">break</div>
+                    <div class="translation">przerwa</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('lunchtime')">
+                    <div class="emoji">🍱</div>
+                    <div class="word">lunchtime</div>
+                    <div class="translation">pora lunchu</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('come home')">
+                    <div class="emoji">🏠</div>
+                    <div class="word">come home</div>
+                    <div class="translation">wrócić do domu</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('relax')">
+                    <div class="emoji">🛋️</div>
+                    <div class="word">relax</div>
+                    <div class="translation">odpoczywać</div>
+                </div>
+                <div class="vocab-card" onclick="playSound('eat dinner')">
+                    <div class="emoji">🍽️</div>
+                    <div class="word">eat dinner</div>
+                    <div class="translation">jeść obiad</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Video Time -->
+        <div class="section" id="section2">
+            <h2>🎬 Obejrzyj Dzień Freda</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #666;">
+                Obejrzyj video o 17-letnim Fredzie z Londynu. Poznasz jego codzienną rutynę!
+            </p>
+            <div class="video-container">
+                <iframe class="video-iframe" 
+                    src="https://www.youtube.com/embed/RP1AL2DU6vQ" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <!-- Section 3: Interactive Transcript -->
+        <div class="section" id="section3">
+            <h2>📖 Kliknij na Trudne Słówka!</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Kliknij na każde słowo, którego nie rozumiesz. Zostanie dodane do Twojego banku słów poniżej! Nauczyciel może dodać polskie tłumaczenia.
+            </p>
+            
+            <div class="transcript" id="transcript">
+                <!-- Transcript will be populated by JavaScript -->
+            </div>
+            
+            <div class="word-bank">
+                <h3>📚 Twój Bank Słów:</h3>
+                <div class="word-list" id="wordBank"></div>
+            </div>
+        </div>
+
+        <!-- Section 4: Timeline Activity -->
+        <div class="section" id="section4">
+            <h2>📅 Ułóż Dzień Freda w Kolejności!</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Przeciągnij czynności do odpowiednich godzin. Ułóż dzień Freda od rana do wieczora!
+            </p>
+            
+            <div class="timeline-container">
+                <div class="timeline-items" id="timelineItems">
+                    <div class="timeline-item" draggable="true" data-time="7:00">
+                        <strong>Budzi się</strong><br>
+                        <small>I wake up at 7</small>
+                    </div>
+                    <div class="timeline-item" draggable="true" data-time="7:30">
+                        <strong>Wstaje z łóżka</strong><br>
+                        <small>I get out of bed</small>
+                    </div>
+                    <div class="timeline-item" draggable="true" data-time="8:00">
+                        <strong>Je śniadanie</strong><br>
+                        <small>I have breakfast</small>
+                    </div>
+                    <div class="timeline-item" draggable="true" data-time="8:30">
+                        <strong>Szkoła się zaczyna</strong><br>
+                        <small>School starts</small>
+                    </div>
+                    <div class="timeline-item" draggable="true" data-time="10:45">
+                        <strong>Przerwa</strong><br>
+                        <small>Break time</small>
+                    </div>
+                    <div class="timeline-item" draggable="true" data-time="12:40">
+                        <strong>Lunch</strong><br>
+                        <small>Lunchtime</small>
+                    </div>
+                    <div class="timeline-item" draggable="true" data-time="15:30">
+                        <strong>Koniec szkoły</strong><br>
+                        <small>Finish school</small>
+                    </div>
+                    <div class="timeline-item" draggable="true" data-time="18:30">
+                        <strong>Kolacja</strong><br>
+                        <small>Eat dinner</small>
+                    </div>
+                </div>
+
+                <h3 style="text-align: center; color: #764ba2; margin: 20px 0;">Przeciągnij czynności tutaj:</h3>
+                
+                <div id="timelineTarget">
+                    <div class="timeline-dropzone" data-slot="1">
+                        <span class="time-label">7:00</span>
+                        <span style="color: #999;">Przeciągnij czynność tutaj</span>
+                    </div>
+                    <div class="timeline-dropzone" data-slot="2">
+                        <span class="time-label">7:30</span>
+                        <span style="color: #999;">Przeciągnij czynność tutaj</span>
+                    </div>
+                    <div class="timeline-dropzone" data-slot="3">
+                        <span class="time-label">8:00</span>
+                        <span style="color: #999;">Przeciągnij czynność tutaj</span>
+                    </div>
+                    <div class="timeline-dropzone" data-slot="4">
+                        <span class="time-label">8:30</span>
+                        <span style="color: #999;">Przeciągnij czynność tutaj</span>
+                    </div>
+                    <div class="timeline-dropzone" data-slot="5">
+                        <span class="time-label">10:45</span>
+                        <span style="color: #999;">Przeciągnij czynność tutaj</span>
+                    </div>
+                    <div class="timeline-dropzone" data-slot="6">
+                        <span class="time-label">12:40</span>
+                        <span style="color: #999;">Przeciągnij czynność tutaj</span>
+                    </div>
+                    <div class="timeline-dropzone" data-slot="7">
+                        <span class="time-label">15:30</span>
+                        <span style="color: #999;">Przeciągnij czynność tutaj</span>
+                    </div>
+                    <div class="timeline-dropzone" data-slot="8">
+                        <span class="time-label">18:30</span>
+                        <span style="color: #999;">Przeciągnij czynność tutaj</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="check-button" onclick="checkTimeline()">Sprawdź Kolejność</button>
+            <div class="feedback" id="timelineFeedback"></div>
+        </div>
+
+        <!-- Section 5: Fill in the Blanks -->
+        <div class="section" id="section5">
+            <h2>✍️ Uzupełnij Zdania</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Uzupełnij zdania o Fredzie. Użyj słów z video!
+            </p>
+            
+            <div class="fill-blanks">
+                <div class="sentence">
+                    1. Fred <input type="text" class="blank-input" data-answer="wakes" placeholder="..."> up at 7 o'clock.
+                </div>
+                <div class="sentence">
+                    2. He usually has <input type="text" class="blank-input" data-answer="cereal" placeholder="..."> for breakfast.
+                </div>
+                <div class="sentence">
+                    3. He <input type="text" class="blank-input" data-answer="walks" placeholder="..."> to school because it's only 15 minutes.
+                </div>
+                <div class="sentence">
+                    4. School <input type="text" class="blank-input" data-answer="starts" placeholder="..."> at 8:30.
+                </div>
+                <div class="sentence">
+                    5. They have <input type="text" class="blank-input" data-answer="break" placeholder="..."> at 10:45.
+                </div>
+                <div class="sentence">
+                    6. Fred comes <input type="text" class="blank-input" data-answer="home" placeholder="..."> at 3:30.
+                </div>
+                <div class="sentence">
+                    7. His mom gets home between <input type="text" class="blank-input" data-answer="5" placeholder="..."> and 6 o'clock.
+                </div>
+                <div class="sentence">
+                    8. They eat <input type="text" class="blank-input" data-answer="dinner" placeholder="..."> at 6:30.
+                </div>
+            </div>
+
+            <button class="check-button" onclick="checkBlanks()">Sprawdź Odpowiedzi</button>
+            <div class="feedback" id="blanksFeedback"></div>
+        </div>
+
+        <!-- Section 6: Clock Activity -->
+        <div class="section" id="section6">
+            <h2>⏰ Która to Godzina?</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Spójrz na zegar i wybierz poprawną godzinę!
+            </p>
+            
+            <div class="clock-activity">
+                <div class="clock">
+                    <div class="clock-hand hour-hand" id="hourHand"></div>
+                    <div class="clock-hand minute-hand" id="minuteHand"></div>
+                    <div class="clock-center"></div>
+                </div>
+                
+                <div class="time-options" id="timeOptions">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 7: Matching Game -->
+        <div class="section" id="section7">
+            <h2>🎯 Dopasuj Czynności do Godzin!</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Dopasuj godziny do odpowiednich czynności z dnia Freda!
+            </p>
+            
+            <div class="matching-game">
+                <div class="match-column">
+                    <h3>Godzina</h3>
+                    <div class="match-item" data-match="morning">7:00 rano</div>
+                    <div class="match-item" data-match="school">8:30 rano</div>
+                    <div class="match-item" data-match="break">10:45 rano</div>
+                    <div class="match-item" data-match="lunch">12:40 popołudniu</div>
+                    <div class="match-item" data-match="home">15:30 popołudniu</div>
+                    <div class="match-item" data-match="dinner">18:30 wieczorem</div>
+                </div>
+                <div class="match-column">
+                    <h3>Czynność</h3>
+                    <div class="match-item" data-match="lunch">Pora lunchu</div>
+                    <div class="match-item" data-match="dinner">Kolacja</div>
+                    <div class="match-item" data-match="morning">Budzi się</div>
+                    <div class="match-item" data-match="home">Wraca do domu</div>
+                    <div class="match-item" data-match="break">Przerwa</div>
+                    <div class="match-item" data-match="school">Zaczyna się szkoła</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 8: Personal Writing -->
+        <div class="section" id="section8">
+            <h2>📝 Napisz o Swojej Codziennej Rutynie!</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Teraz Twoja kolej! Opowiedz o swoim dniu.
+            </p>
+            
+            <div class="writing-section">
+                <div class="time-inputs">
+                    <div class="time-input-group">
+                        <label>O której się budzisz?</label>
+                        <input type="time" id="wakeTime" placeholder="np. 7:00">
+                    </div>
+                    <div class="time-input-group">
+                        <label>O której jesz śniadanie?</label>
+                        <input type="time" id="breakfastTime" placeholder="np. 7:30">
+                    </div>
+                    <div class="time-input-group">
+                        <label>O której zaczyna się szkoła?</label>
+                        <input type="time" id="schoolTime" placeholder="np. 8:00">
+                    </div>
+                    <div class="time-input-group">
+                        <label>O której wracasz do domu?</label>
+                        <input type="time" id="homeTime" placeholder="np. 15:00">
+                    </div>
+                    <div class="time-input-group">
+                        <label>O której jesz obiad?</label>
+                        <input type="time" id="dinnerTime" placeholder="np. 17:00">
+                    </div>
+                    <div class="time-input-group">
+                        <label>O której idziesz spać?</label>
+                        <input type="time" id="bedTime" placeholder="np. 22:00">
+                    </div>
+                </div>
+
+                <div class="writing-prompt">
+                    <h4>🌅 Mój Poranek</h4>
+                    <textarea class="writing-textarea" placeholder="Napisz 2-3 zdania o swoim poranku. Użyj: I wake up at..., I have breakfast at..., I go to school at..."></textarea>
+                </div>
+
+                <div class="writing-prompt">
+                    <h4>🏫 Mój Dzień w Szkole</h4>
+                    <textarea class="writing-textarea" placeholder="Opisz swój dzień w szkole. Użyj: School starts at..., We have break at..., I have lunch at..."></textarea>
+                </div>
+
+                <div class="writing-prompt">
+                    <h4>🌆 Mój Wieczór</h4>
+                    <textarea class="writing-textarea" placeholder="Opisz swój wieczór. Użyj: I come home at..., I do my homework, I eat dinner at..., I go to bed at..."></textarea>
+                </div>
+
+                <div class="writing-prompt">
+                    <h4>⚡ Porównanie z Fredem</h4>
+                    <textarea class="writing-textarea" placeholder="Napisz 2-3 zdania porównując swój dzień z dniem Freda. Użyj: Fred wakes up at..., but I wake up at... / We both have..."></textarea>
+                </div>
+            </div>
+
+            <button class="check-button" onclick="savePersonalRoutine()">Zapisz Moją Rutynę</button>
+            <div class="feedback" id="writingFeedback"></div>
+        </div>
+
+        <!-- Section 9: Quiz -->
+        <div class="section" id="section9">
+            <h2>🎮 Quiz Finale!</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">
+                Sprawdź, ile zapamiętałeś o Fredzie!
+            </p>
+            <div id="quizContainer">
+                <!-- Quiz questions will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Section 10: Summary -->
+        <div class="section" id="section10">
+            <h2>🏆 Gratulacje!</h2>
+            <div style="text-align: center; padding: 40px;">
+                <div style="font-size: 4em;">🎉</div>
+                <h3 style="color: #764ba2; margin: 20px 0;">Ukończyłeś lekcję o codziennej rutynie!</h3>
+                <p style="font-size: 1.2em; color: #666;">Twój końcowy wynik: <span id="finalScore" style="color: #4CAF50; font-weight: bold;">0</span> punktów!</p>
+                
+                <div style="margin: 30px 0;">
+                    <h4 style="color: #764ba2;">📄 Pobierz Karty Pracy do Domu:</h4>
+                    <div class="worksheet-links">
+                        <a href="#" onclick="generateWorksheet1()" class="worksheet-link">
+                            📝 Karta Pracy Nr 1<br>
+                            <small>Słownictwo i Uzupełnianie</small>
+                        </a>
+                        <a href="#" onclick="generateWorksheet2()" class="worksheet-link">
+                            📝 Karta Pracy Nr 2<br>
+                            <small>Czas i Kolejność</small>
+                        </a>
+                        <a href="#" onclick="generateWorksheet3()" class="worksheet-link">
+                            📝 Karta Pracy Nr 3<br>
+                            <small>Twoja Rutyna</small>
+                        </a>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <button onclick="restartLesson()">🔄 Zacznij Ponownie</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <button id="prevBtn" onclick="changeSection(-1)" disabled>← Poprzednia</button>
+            <button id="nextBtn" onclick="changeSection(1)">Następna →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 10;
+        let score = 0;
+        let selectedMatch = null;
+        let matchedPairs = 0;
+        let clickedWords = new Set();
+        let timelineCorrect = false;
+        let currentQuestionIndex = 0;
+        
+        // Fred's transcript
+        const transcriptText = `My name's Fred. I live in London and I'm 17 years old. I wake up at 7 and I usually get out of bed about 7:30. Then I come downstairs and have breakfast. Usually I have cereal for breakfast with orange juice, but sometimes I have toast with usually jam or honey. Then I pack my bag for school. I walk because my school's only 15 minutes walk in the morning, which is good because it means I can sleep later. The school is quite old. It's been a school for about 400 years and it's got about a thousand students there in seven age groups and it's only boys there. School starts at 8:30. And then we have two lessons which go until 10:45 we have break for 15 minutes. Then 11 till 12:40 we have two more lessons. And then lunchtime. I can go into town to get my lunch, but most people have to stay in the school and eat the school food. We have two more lessons after lunch and we finish school at 3:30. Usually I come home and I just sort of relax for a bit and that's usually for maybe an hour. I read or I watch television. My mom gets home about usually between 5 and 6 and so we'll usually eat dinner about 6:30.`;
+        
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "O której godzinie budzi się Fred?",
+                options: ["6:00", "7:00", "7:30", "8:00"],
+                correct: 1
+            },
+            {
+                question: "Co Fred zwykle je na śniadanie?",
+                options: ["Tosty", "Jajka", "Płatki zbożowe", "Naleśniki"],
+                correct: 2
+            },
+            {
+                question: "Jak Fred dojeżdża do szkoły?",
+                options: ["Autobusem", "Samochodem", "Idzie pieszo", "Rowerem"],
+                correct: 2
+            },
+            {
+                question: "O której zaczyna się szkoła Freda?",
+                options: ["8:00", "8:30", "9:00", "7:30"],
+                correct: 1
+            },
+            {
+                question: "O której Fred i jego mama jedzą kolację?",
+                options: ["17:00", "17:30", "18:00", "18:30"],
+                correct: 3
+            },
+            {
+                question: "Ile minut Fred idzie do szkoły?",
+                options: ["10 minut", "15 minut", "20 minut", "25 minut"],
+                correct: 1
+            }
+        ];
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            setupTranscript();
+            setupTimelineActivity();
+            setupClockActivity();
+            setupMatchingGame();
+            setupQuiz();
+        });
+        
+        function changeSection(direction) {
+            const sections = document.querySelectorAll('.section');
+            sections[currentSection - 1].classList.remove('active');
+            
+            currentSection += direction;
+            
+            if (currentSection < 1) currentSection = 1;
+            if (currentSection > totalSections) currentSection = totalSections;
+            
+            sections[currentSection - 1].classList.add('active');
+            
+            updateProgress();
+            updateNavButtons();
+            
+            // Special actions for certain sections
+            if (currentSection === 6) {
+                generateNewClockQuestion();
+            }
+            
+            if (currentSection === 10) {
+                document.getElementById('finalScore').textContent = score;
+            }
+        }
+        
+        function updateProgress() {
+            const progress = (currentSection / totalSections) * 100;
+            const progressBar = document.getElementById('progress');
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = Math.round(progress) + '%';
+        }
+        
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = currentSection === 1;
+            document.getElementById('nextBtn').disabled = currentSection === totalSections;
+            
+            if (currentSection === totalSections) {
+                document.getElementById('nextBtn').textContent = 'Zakończ';
+            } else {
+                document.getElementById('nextBtn').textContent = 'Następna →';
+            }
+        }
+        
+        function playSound(word) {
+            // Add score for interaction
+            addScore(5);
+            
+            // Use Web Speech API for pronunciation
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+            
+            // Visual feedback
+            if (event && event.target) {
+                const card = event.target.closest('.vocab-card');
+                if (card) {
+                    card.style.animation = 'pulse 0.5s';
+                    setTimeout(() => {
+                        card.style.animation = '';
+                    }, 500);
+                }
+            }
+        }
+        
+        function setupTranscript() {
+            const transcriptDiv = document.getElementById('transcript');
+            const words = transcriptText.split(' ');
+            
+            transcriptDiv.innerHTML = words.map((word, index) => {
+                // Remove punctuation for word identification
+                const cleanWord = word.replace(/[.,!?]/g, '');
+                return `<span class="clickable-word" onclick="addToWordBank('${cleanWord}', this)">${word}</span>`;
+            }).join(' ');
+        }
+        
+        function addToWordBank(word, element) {
+            if (!clickedWords.has(word)) {
+                clickedWords.add(word);
+                element.classList.add('clicked');
+                
+                const wordBank = document.getElementById('wordBank');
+                const wordItem = document.createElement('div');
+                wordItem.className = 'word-item';
+                wordItem.innerHTML = `${word} <input type="text" placeholder="po polsku" style="margin-left: 10px; background: white; color: #764ba2; border: none; border-radius: 10px; padding: 2px 8px; width: 120px;">`;
+                wordBank.appendChild(wordItem);
+                
+                addScore(3);
+            }
+        }
+
+        function setupTimelineActivity() {
+            const items = document.querySelectorAll('.timeline-item');
+            const dropzones = document.querySelectorAll('.timeline-dropzone');
+
+            items.forEach(item => {
+                item.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.dataset.time);
+                    this.classList.add('dragging');
+                });
+
+                item.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+            });
+
+            dropzones.forEach(zone => {
+                zone.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('drag-over');
+                });
+
+                zone.addEventListener('dragleave', function() {
+                    this.classList.remove('drag-over');
+                });
+
+                zone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+                    
+                    if (this.classList.contains('occupied')) return;
+
+                    const draggedTime = e.dataTransfer.getData('text/plain');
+                    const draggedItem = document.querySelector(`[data-time="${draggedTime}"]`);
+                    
+                    if (draggedItem) {
+                        this.appendChild(draggedItem);
+                        this.classList.add('occupied');
+                    }
+                });
+            });
+        }
+
+        function checkTimeline() {
+            const correctOrder = ['7:00', '7:30', '8:00', '8:30', '10:45', '12:40', '15:30', '18:30'];
+            const dropzones = document.querySelectorAll('.timeline-dropzone');
+            let allCorrect = true;
+            let completedCount = 0;
+
+            dropzones.forEach((zone, index) => {
+                const item = zone.querySelector('.timeline-item');
+                if (item) {
+                    completedCount++;
+                    if (item.dataset.time === correctOrder[index]) {
+                        zone.style.background = '#e8f5e9';
+                        zone.style.borderColor = '#4CAF50';
+                    } else {
+                        zone.style.background = '#ffebee';
+                        zone.style.borderColor = '#f44336';
+                        allCorrect = false;
+                    }
+                } else {
+                    allCorrect = false;
+                }
+            });
+
+            const feedback = document.getElementById('timelineFeedback');
+            feedback.style.display = 'block';
+
+            if (completedCount === 0) {
+                feedback.textContent = 'Przeciągnij wszystkie czynności do odpowiednich godzin!';
+                feedback.className = 'feedback incorrect';
+            } else if (allCorrect && completedCount === 8) {
+                feedback.textContent = 'Perfekcyjnie! Ułożyłeś dzień Freda we właściwej kolejności! 🎉';
+                feedback.className = 'feedback correct';
+                addScore(30);
+                createConfetti();
+                timelineCorrect = true;
+            } else {
+                feedback.textContent = `Masz ${completedCount} z 8 czynności. ${allCorrect ? 'Wszystkie są poprawne!' : 'Sprawdź kolejność - niektóre są w złych miejscach.'}`;
+                feedback.className = 'feedback incorrect';
+            }
+        }
+
+        function checkBlanks() {
+            const inputs = document.querySelectorAll('.blank-input');
+            let correctCount = 0;
+
+            inputs.forEach(input => {
+                const userAnswer = input.value.toLowerCase().trim();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+
+                if (userAnswer === correctAnswer) {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                    correctCount++;
+                } else {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                }
+            });
+
+            const feedback = document.getElementById('blanksFeedback');
+            feedback.style.display = 'block';
+
+            if (correctCount === inputs.length) {
+                feedback.textContent = 'Doskonale! Wszystkie odpowiedzi są poprawne! 🎉';
+                feedback.className = 'feedback correct';
+                addScore(25);
+                createConfetti();
+            } else {
+                feedback.textContent = `Masz ${correctCount} z ${inputs.length} poprawnych odpowiedzi. Sprawdź czerwone pola!`;
+                feedback.className = 'feedback incorrect';
+                addScore(correctCount * 3);
+            }
+        }
+        
+        function setupClockActivity() {
+            generateNewClockQuestion();
+        }
+        
+        function generateNewClockQuestion() {
+            const times = [
+                { hour: 7, minute: 0, text: "7:00" },
+                { hour: 7, minute: 30, text: "7:30" },
+                { hour: 8, minute: 30, text: "8:30" },
+                { hour: 10, minute: 45, text: "10:45" },
+                { hour: 12, minute: 40, text: "12:40" },
+                { hour: 3, minute: 30, text: "15:30" },
+                { hour: 6, minute: 30, text: "18:30" }
+            ];
+            
+            const correctTime = times[Math.floor(Math.random() * times.length)];
+            
+            // Set clock hands
+            const hourHand = document.getElementById('hourHand');
+            const minuteHand = document.getElementById('minuteHand');
+            
+            if (hourHand && minuteHand) {
+                const hourDegrees = (correctTime.hour % 12) * 30 + (correctTime.minute / 60) * 30;
+                const minuteDegrees = correctTime.minute * 6;
+                
+                hourHand.style.transform = `rotate(${hourDegrees}deg)`;
+                minuteHand.style.transform = `rotate(${minuteDegrees}deg)`;
+            }
+            
+            // Generate options
+            const optionsContainer = document.getElementById('timeOptions');
+            if (optionsContainer) {
+                optionsContainer.innerHTML = '';
+                
+                // Create options array with correct answer
+                let options = [correctTime.text];
+                
+                // Add random wrong answers
+                while (options.length < 4) {
+                    const randomTime = times[Math.floor(Math.random() * times.length)];
+                    if (!options.includes(randomTime.text)) {
+                        options.push(randomTime.text);
+                    }
+                }
+                
+                // Shuffle options
+                options.sort(() => Math.random() - 0.5);
+                
+                options.forEach(option => {
+                    const btn = document.createElement('div');
+                    btn.className = 'time-option';
+                    btn.textContent = option;
+                    btn.onclick = () => checkTimeAnswer(option, correctTime.text);
+                    optionsContainer.appendChild(btn);
+                });
+            }
+        }
+        
+        function checkTimeAnswer(selected, correct) {
+            const options = document.querySelectorAll('.time-option');
+            options.forEach(opt => {
+                if (opt.textContent === correct) {
+                    opt.style.background = '#90EE90';
+                } else if (opt.textContent === selected && selected !== correct) {
+                    opt.style.background = '#ffcccb';
+                }
+                opt.style.pointerEvents = 'none';
+            });
+            
+            if (selected === correct) {
+                addScore(15);
+                createConfetti();
+                setTimeout(() => {
+                    generateNewClockQuestion();
+                }, 2000);
+            }
+        }
+        
+        function setupMatchingGame() {
+            const matchItems = document.querySelectorAll('.match-item');
+            
+            matchItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (this.classList.contains('correct')) return;
+                    
+                    if (!selectedMatch) {
+                        selectedMatch = this;
+                        this.classList.add('selected');
+                    } else {
+                        if (selectedMatch.dataset.match === this.dataset.match && selectedMatch !== this) {
+                            // Correct match
+                            selectedMatch.classList.add('correct');
+                            this.classList.add('correct');
+                            selectedMatch.classList.remove('selected');
+                            matchedPairs++;
+                            addScore(15);
+                            
+                            if (matchedPairs === 6) {
+                                createConfetti();
+                                setTimeout(() => {
+                                    const feedback = document.createElement('div');
+                                    feedback.className = 'feedback correct';
+                                    feedback.textContent = 'Perfekcyjnie! Wszystkie pary dopasowane! 🎉';
+                                    feedback.style.display = 'block';
+                                    document.querySelector('#section7').appendChild(feedback);
+                                }, 500);
+                            }
+                        } else {
+                            // Wrong match
+                            selectedMatch.classList.remove('selected');
+                            this.style.background = '#ffcccb';
+                            setTimeout(() => {
+                                this.style.background = '';
+                            }, 500);
+                        }
+                        selectedMatch = null;
+                    }
+                });
+            });
+        }
+
+        function savePersonalRoutine() {
+            const textareas = document.querySelectorAll('.writing-textarea');
+            const timeInputs = document.querySelectorAll('#section8 input[type="time"]');
+            let filledCount = 0;
+
+            textareas.forEach(textarea => {
+                if (textarea.value.trim().length > 10) {
+                    filledCount++;
+                }
+            });
+
+            timeInputs.forEach(input => {
+                if (input.value) {
+                    filledCount++;
+                }
+            });
+
+            const feedback = document.getElementById('writingFeedback');
+            feedback.style.display = 'block';
+
+            if (filledCount >= 6) {
+                feedback.textContent = 'Świetnie! Opisałeś swoją codzienną rutynę! 🎉';
+                feedback.className = 'feedback correct';
+                addScore(40);
+                createConfetti();
+            } else {
+                feedback.textContent = 'Spróbuj wypełnić więcej pól - opisz swój dzień dokładniej!';
+                feedback.className = 'feedback incorrect';
+                addScore(filledCount * 5);
+            }
+        }
+        
+        function setupQuiz() {
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const container = document.getElementById('quizContainer');
+            if (currentQuestionIndex >= quizQuestions.length) {
+                container.innerHTML = `
+                    <div class="quiz-question">
+                        <h3 style="text-align: center; color: #4CAF50;">Quiz ukończony! 🎉</h3>
+                        <p style="text-align: center;">Odpowiedziałeś na wszystkie pytania!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const question = quizQuestions[currentQuestionIndex];
+            container.innerHTML = `
+                <div class="quiz-question">
+                    <h3>Pytanie ${currentQuestionIndex + 1}: ${question.question}</h3>
+                    <div class="quiz-options">
+                        ${question.options.map((opt, index) => `
+                            <div class="quiz-option" onclick="checkQuizAnswer(${index}, ${question.correct})">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function checkQuizAnswer(selected, correct) {
+            const options = document.querySelectorAll('.quiz-option');
+            options[correct].classList.add('correct');
+            
+            if (selected === correct) {
+                addScore(20);
+                createConfetti();
+            } else {
+                options[selected].classList.add('incorrect');
+            }
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                displayQuestion();
+            }, 2000);
+        }
+        
+        function addScore(points) {
+            score += points;
+            document.getElementById('score').textContent = score;
+            
+            // Animate score
+            const scoreDisplay = document.querySelector('.score-display');
+            if (scoreDisplay) {
+                scoreDisplay.style.animation = 'pulse 0.5s';
+                setTimeout(() => {
+                    scoreDisplay.style.animation = '';
+                }, 500);
+            }
+        }
+        
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        function generateWorksheet1() {
+            const content = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Routine - Worksheet 1</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .exercise { margin: 30px 0; padding: 20px; border: 2px solid #ccc; border-radius: 10px; }
+        .exercise h3 { color: #764ba2; margin-bottom: 15px; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .vocab-table th, .vocab-table td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        .vocab-table th { background: #f0f0f0; }
+        .fill-blank { margin: 10px 0; line-height: 2; }
+        .blank { border-bottom: 2px solid #333; min-width: 100px; display: inline-block; margin: 0 5px; }
+    </style>
+</head>
+<body>
+    <h1>Daily Routine - Karta Pracy Nr 1</h1>
+    <p><strong>Imię:</strong> _________________ <strong>Data:</strong> _________________</p>
+    
+    <div class="exercise">
+        <h3>Exercise 1: Vocabulary - Dopasuj angielskie słowa z polskimi</h3>
+        <table class="vocab-table">
+            <tr><th>English</th><th>Polish</th></tr>
+            <tr><td>1. wake up</td><td>a. płatki zbożowe</td></tr>
+            <tr><td>2. get up</td><td>b. pakować torbę</td></tr>
+            <tr><td>3. have breakfast</td><td>c. budzić się</td></tr>
+            <tr><td>4. cereal</td><td>d. przerwa</td></tr>
+            <tr><td>5. pack my bag</td><td>e. wstawać</td></tr>
+            <tr><td>6. walk to school</td><td>f. jeść śniadanie</td></tr>
+            <tr><td>7. lessons</td><td>g. iść pieszo do szkoły</td></tr>
+            <tr><td>8. break</td><td>h. lekcje</td></tr>
+        </table>
+        <p>Odpowiedzi: 1-___, 2-___, 3-___, 4-___, 5-___, 6-___, 7-___, 8-___</p>
+    </div>
+
+    <div class="exercise">
+        <h3>Exercise 2: Fill in the blanks - Uzupełnij zdania</h3>
+        <div class="fill-blank">1. Fred <span class="blank"></span> up at 7 o'clock every morning.</div>
+        <div class="fill-blank">2. He has <span class="blank"></span> and orange juice for breakfast.</div>
+        <div class="fill-blank">3. Fred <span class="blank"></span> to school because it's only 15 minutes.</div>
+        <div class="fill-blank">4. School <span class="blank"></span> at 8:30 in the morning.</div>
+        <div class="fill-blank">5. They have <span class="blank"></span> at 10:45.</div>
+        <div class="fill-blank">6. Fred <span class="blank"></span> home at 3:30 after school.</div>
+        <div class="fill-blank">7. He likes to <span class="blank"></span> and watch TV in the afternoon.</div>
+        <div class="fill-blank">8. His family eats <span class="blank"></span> at 6:30 in the evening.</div>
+        <p><strong>Word bank:</strong> wakes, cereal, walks, starts, break, comes, relax, dinner</p>
+    </div>
+
+    <div class="exercise">
+        <h3>Exercise 3: True or False - Prawda czy Fałsz</h3>
+        <p>1. Fred lives in Manchester. T / F</p>
+        <p>2. He wakes up at 7:00. T / F</p>
+        <p>3. Fred goes to school by bus. T / F</p>
+        <p>4. His school is 15 minutes walk from home. T / F</p>
+        <p>5. School starts at 8:00. T / F</p>
+        <p>6. They have lunch at 12:40. T / F</p>
+        <p>7. Fred finishes school at 3:30. T / F</p>
+        <p>8. They eat dinner at 7:30. T / F</p>
+    </div>
+</body>
+</html>`;
+            
+            const newWindow = window.open();
+            newWindow.document.write(content);
+            newWindow.document.close();
+            newWindow.print();
+        }
+
+        function generateWorksheet2() {
+            const content = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Routine - Worksheet 2</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .exercise { margin: 30px 0; padding: 20px; border: 2px solid #ccc; border-radius: 10px; }
+        .exercise h3 { color: #764ba2; margin-bottom: 15px; }
+        .timeline-box { border: 2px solid #ddd; padding: 15px; margin: 10px 0; min-height: 60px; border-radius: 5px; }
+        .time-label { font-weight: bold; color: #764ba2; }
+        .clock-exercise { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 20px 0; }
+        .clock-item { text-align: center; border: 1px solid #ccc; padding: 15px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Daily Routine - Karta Pracy Nr 2</h1>
+    <p><strong>Imię:</strong> _________________ <strong>Data:</strong> _________________</p>
+    
+    <div class="exercise">
+        <h3>Exercise 1: Put Fred's day in order - Ułóż dzień Freda w kolejności</h3>
+        <p>Przepisz czynności w odpowiedniej kolejności czasowej:</p>
+        <ul style="list-style: none; padding: 0;">
+            <li>□ Eat dinner (6:30 PM)</li>
+            <li>□ Have breakfast (about 8:00 AM)</li>
+            <li>□ Wake up (7:00 AM)</li>
+            <li>□ Come home (3:30 PM)</li>
+            <li>□ School starts (8:30 AM)</li>
+            <li>□ Get up (7:30 AM)</li>
+            <li>□ Have break (10:45 AM)</li>
+            <li>□ Lunchtime (12:40 PM)</li>
+        </ul>
+        
+        <div class="timeline-box"><span class="time-label">7:00</span> _________________________________</div>
+        <div class="timeline-box"><span class="time-label">7:30</span> _________________________________</div>
+        <div class="timeline-box"><span class="time-label">8:00</span> _________________________________</div>
+        <div class="timeline-box"><span class="time-label">8:30</span> _________________________________</div>
+        <div class="timeline-box"><span class="time-label">10:45</span> _________________________________</div>
+        <div class="timeline-box"><span class="time-label">12:40</span> _________________________________</div>
+        <div class="timeline-box"><span class="time-label">15:30</span> _________________________________</div>
+        <div class="timeline-box"><span class="time-label">18:30</span> _________________________________</div>
+    </div>
+
+    <div class="exercise">
+        <h3>Exercise 2: What time is it? - Która godzina?</h3>
+        <div class="clock-exercise">
+            <div class="clock-item">
+                <div style="border: 3px solid #333; border-radius: 50%; width: 80px; height: 80px; margin: 0 auto 10px;"></div>
+                <p>It's _______ o'clock</p>
+            </div>
+            <div class="clock-item">
+                <div style="border: 3px solid #333; border-radius: 50%; width: 80px; height: 80px; margin: 0 auto 10px;"></div>
+                <p>It's _______ thirty</p>
+            </div>
+            <div class="clock-item">
+                <div style="border: 3px solid #333; border-radius: 50%; width: 80px; height: 80px; margin: 0 auto 10px;"></div>
+                <p>It's quarter to _______</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>Exercise 3: Questions about Fred - Pytania o Freda</h3>
+        <p>1. What time does Fred wake up? ___________________________________</p>
+        <p>2. What does he have for breakfast? ___________________________________</p>
+        <p>3. How does he go to school? ___________________________________</p>
+        <p>4. What time does school start? ___________________________________</p>
+        <p>5. When do they have break? ___________________________________</p>
+        <p>6. What time does he come home? ___________________________________</p>
+        <p>7. What does he do after school? ___________________________________</p>
+        <p>8. When does his family eat dinner? ___________________________________</p>
+    </div>
+</body>
+</html>`;
+            
+            const newWindow = window.open();
+            newWindow.document.write(content);
+            newWindow.document.close();
+            newWindow.print();
+        }
+
+        function generateWorksheet3() {
+            const content = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Routine - Worksheet 3</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .exercise { margin: 30px 0; padding: 20px; border: 2px solid #ccc; border-radius: 10px; }
+        .exercise h3 { color: #764ba2; margin-bottom: 15px; }
+        .writing-lines { line-height: 2.5; margin: 15px 0; }
+        .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .time-item { border: 1px solid #ccc; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Daily Routine - Karta Pracy Nr 3</h1>
+    <p><strong>Imię:</strong> _________________ <strong>Data:</strong> _________________</p>
+    
+    <div class="exercise">
+        <h3>Exercise 1: My Daily Routine Times - Moje Godziny</h3>
+        <div class="time-grid">
+            <div class="time-item">
+                <strong>I wake up at:</strong><br>
+                __________________
+            </div>
+            <div class="time-item">
+                <strong>I have breakfast at:</strong><br>
+                __________________
+            </div>
+            <div class="time-item">
+                <strong>School starts at:</strong><br>
+                __________________
+            </div>
+            <div class="time-item">
+                <strong>I have lunch at:</strong><br>
+                __________________
+            </div>
+            <div class="time-item">
+                <strong>I come home at:</strong><br>
+                __________________
+            </div>
+            <div class="time-item">
+                <strong>I eat dinner at:</strong><br>
+                __________________
+            </div>
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>Exercise 2: Write about your morning - Napisz o swoim poranku</h3>
+        <div class="writing-lines">
+            <p>___________________________________________________________________</p>
+            <p>___________________________________________________________________</p>
+            <p>___________________________________________________________________</p>
+            <p>___________________________________________________________________</p>
+            <p>___________________________________________________________________</p>
+        </div>
+        <p><em>Use words like: I wake up at..., I get up at..., I have breakfast, I go to school...</em></p>
+    </div>
+
+    <div class="exercise">
+        <h3>Exercise 3: Compare with Fred - Porównaj się z Fredem</h3>
+        <p><strong>Things that are the same (podobne rzeczy):</strong></p>
+        <div class="writing-lines">
+            <p>Fred and I both _______________________________________________</p>
+            <p>We both _____________________________________________________</p>
+            <p>___________________________________________________________________</p>
+        </div>
+        
+        <p><strong>Things that are different (różne rzeczy):</strong></p>
+        <div class="writing-lines">
+            <p>Fred wakes up at 7:00, but I wake up at _________________________</p>
+            <p>Fred walks to school, but I ___________________________________</p>
+            <p>___________________________________________________________________</p>
+        </div>
+    </div>
+
+    <div class="exercise">
+        <h3>Exercise 4: My Weekend - Mój Weekend</h3>
+        <p>Write about what you do on Saturday and Sunday (Napisz co robisz w sobotę i niedzielę):</p>
+        <div class="writing-lines">
+            <p><strong>Saturday:</strong></p>
+            <p>___________________________________________________________________</p>
+            <p>___________________________________________________________________</p>
+            <p>___________________________________________________________________</p>
+            <p><strong>Sunday:</strong></p>
+            <p>___________________________________________________________________</p>
+            <p>___________________________________________________________________</p>
+            <p>___________________________________________________________________</p>
+        </div>
+    </div>
+</body>
+</html>`;
+            
+            const newWindow = window.open();
+            newWindow.document.write(content);
+            newWindow.document.close();
+            newWindow.print();
+        }
+        
+        function restartLesson() {
+            if (confirm('Czy na pewno chcesz rozpocząć lekcję od nowa?')) {
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>

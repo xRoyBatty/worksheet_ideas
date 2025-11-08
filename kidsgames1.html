@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House & Numbers Vocabulary</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 1200px;
+            width: 95%;
+            text-align: center;
+            position: relative;
+            min-height: 600px;
+        }
+        .mode-buttons {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .mode-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .mode-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .mode-btn.active {
+            background: #ff6b6b;
+        }
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+        }
+        .vocab-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-color: #4CAF50;
+        }
+        .vocab-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+        .vocab-english {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        .vocab-polish {
+            font-size: 16px;
+            color: #e74c3c;
+            background: #ffe0e0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        .vocab-category {
+            font-size: 18px;
+            color: #3498db;
+        }
+        
+        /* Settings Panel */
+        .settings-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .setting-row {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .setting-label {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 30px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: #4CAF50;
+        }
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        .number-input {
+            width: 80px;
+            padding: 8px;
+            font-size: 18px;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+        }
+        
+        /* Memory Game */
+        .memory-grid {
+            display: grid;
+            gap: 15px;
+            margin: 30px auto;
+            max-width: 800px;
+            justify-content: center;
+        }
+        .memory-grid.size-4x4 {
+            grid-template-columns: repeat(4, 180px);
+        }
+        .memory-grid.size-6x4 {
+            grid-template-columns: repeat(6, 150px);
+        }
+        .memory-grid.size-6x6 {
+            grid-template-columns: repeat(6, 140px);
+        }
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            transition: all 0.3s;
+            position: relative;
+            transform-style: preserve-3d;
+            padding: 5px;
+            word-wrap: break-word;
+            text-align: center;
+        }
+        .memory-card.flipped {
+            background: white;
+            border: 3px solid #4CAF50;
+            color: #2c3e50;
+        }
+        .memory-card.matched {
+            background: #e8f5e9;
+            border: 3px solid #4CAF50;
+            opacity: 0.6;
+            cursor: default;
+        }
+        .memory-card:hover:not(.flipped):not(.matched) {
+            transform: scale(1.05);
+        }
+        .memory-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            font-size: 20px;
+        }
+        
+        /* Word Search */
+        .wordsearch-container {
+            display: flex;
+            gap: 30px;
+            margin: 20px auto;
+            max-width: 1100px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .wordsearch-grid {
+            display: grid;
+            gap: 2px;
+            background: #ecf0f1;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .wordsearch-cell {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border: 1px solid #bdc3c7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+        .wordsearch-cell:hover {
+            background: #ecf0f1;
+        }
+        .wordsearch-cell.selected {
+            background: #3498db;
+            color: white;
+        }
+        .wordsearch-cell.found {
+            background: #4CAF50;
+            color: white;
+        }
+        .word-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 250px;
+        }
+        .word-list h3 {
+            margin-top: 0;
+        }
+        .word-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .word-item.found {
+            background: #4CAF50;
+            color: white;
+            text-decoration: line-through;
+        }
+        .direction-toggles {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .direction-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .quiz-settings {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+        .quiz-question {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 20px;
+        }
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 30px auto;
+            max-width: 700px;
+        }
+        .quiz-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 4px solid transparent;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 150px;
+            font-size: 80px;
+        }
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-color: #3498db;
+        }
+        .quiz-card.correct {
+            border-color: #4CAF50;
+            background: #e8f5e9;
+            animation: correctPulse 0.6s;
+        }
+        .quiz-card.wrong {
+            border-color: #e74c3c;
+            background: #ffebee;
+            animation: shake 0.5s;
+        }
+        .quiz-progress {
+            margin-top: 30px;
+        }
+        .progress-bar-container {
+            background: #ecf0f1;
+            height: 30px;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #3498db, #9b59b6);
+            height: 100%;
+            width: 10%;
+            transition: width 0.5s;
+            border-radius: 50px;
+        }
+        .quiz-stats {
+            text-align: center;
+            font-size: 20px;
+            color: #7f8c8d;
+        }
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px auto;
+            max-width: 800px;
+        }
+        .game-card {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        .game-card.hidden {
+            opacity: 0;
+            transform: scale(0);
+        }
+        .game-card.highlight {
+            animation: pulse 0.6s;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .game-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+        }
+        .game-text {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .game-settings {
+            margin: 15px auto;
+            max-width: 400px;
+        }
+        .game-settings label {
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        .game-settings input[type="range"] {
+            width: 200px;
+            cursor: pointer;
+        }
+        .question-box {
+            font-size: 28px;
+            color: #2c3e50;
+            margin: 20px 0;
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 20px;
+            min-height: 40px;
+        }
+        .answer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .answer-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .answer-btn:hover {
+            transform: translateY(-3px);
+            background: #2980b9;
+        }
+        .answer-btn.correct {
+            background: #4CAF50;
+            animation: correctPulse 0.6s;
+        }
+        .answer-btn.wrong {
+            background: #e74c3c;
+            animation: shake 0.5s;
+        }
+        .hangman-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hangman-visual {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .hangman-drawing {
+            font-size: 150px;
+            transition: all 0.5s;
+        }
+        .lives-container {
+            font-size: 24px;
+            color: #e74c3c;
+        }
+        .lives-hearts {
+            font-size: 36px;
+            margin-top: 10px;
+        }
+        .word-display {
+            font-size: 48px;
+            letter-spacing: 15px;
+            margin: 30px 0;
+            font-family: monospace;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            word-break: break-all;
+        }
+        .hint-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        .hint-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+        .hint-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(45px, 1fr));
+            gap: 10px;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+        .letter-btn {
+            background: #ecf0f1;
+            border: none;
+            padding: 15px 5px;
+            font-size: 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        .letter-btn:hover:not(:disabled) {
+            background: #3498db;
+            color: white;
+            transform: translateY(-3px);
+        }
+        .letter-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .control-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .control-btn {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .control-btn:hover {
+            transform: translateY(-3px);
+            background: #8e44ad;
+        }
+        .student-setup {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .student-input {
+            width: 100%;
+            min-height: 100px;
+            font-size: 18px;
+            padding: 10px;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .file-upload-container {
+            margin: 20px 0;
+            padding: 20px;
+            background: #ecf0f1;
+            border-radius: 15px;
+        }
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+        .file-input-label {
+            background: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .file-input-label:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .wheel-container {
+            position: relative;
+            margin: 30px auto;
+            width: 400px;
+            height: 400px;
+        }
+        .spinning-wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                #ff6b6b 0deg 60deg,
+                #4ecdc4 60deg 120deg,
+                #45b7d1 120deg 180deg,
+                #f9ca24 180deg 240deg,
+                #f0932b 240deg 300deg,
+                #eb4d4b 300deg 360deg
+            );
+            animation: spin 3s ease-out;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(1800deg); }
+        }
+        .selected-student {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        .challenge-display {
+            margin: 30px auto;
+            max-width: 600px;
+        }
+        .challenge-item {
+            font-size: 120px;
+            margin: 20px 0;
+        }
+        .challenge-question {
+            font-size: 32px;
+            color: #2c3e50;
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+        .knowledge-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .knowledge-btn {
+            padding: 20px 50px;
+            font-size: 28px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        .knowledge-btn.know {
+            background: #4CAF50;
+            color: white;
+        }
+        .knowledge-btn.not-sure {
+            background: #f39c12;
+            color: white;
+        }
+        .knowledge-btn:hover {
+            transform: scale(1.1);
+        }
+        .audio-choice-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+        .audio-choice-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 24px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .audio-choice-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        .audio-choice-btn.correct {
+            background: #4CAF50;
+            animation: correctPulse 0.6s;
+        }
+        .audio-choice-btn.wrong {
+            background: #e74c3c;
+            animation: shake 0.5s;
+        }
+        .speaker-icon {
+            font-size: 32px;
+        }
+        .true-false-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .tf-btn {
+            padding: 20px 50px;
+            font-size: 28px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        .tf-btn.true {
+            background: #4CAF50;
+            color: white;
+        }
+        .tf-btn.false {
+            background: #e74c3c;
+            color: white;
+        }
+        .tf-btn:hover {
+            transform: scale(1.1);
+        }
+        .student-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .student-tag {
+            background: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 16px;
+        }
+        .student-tag.selected {
+            background: #f39c12;
+            animation: pulse 0.5s;
+        }
+        .hangman-settings {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+        }
+        .hangman-settings label {
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        .hangman-settings input[type="number"] {
+            width: 80px;
+            padding: 8px;
+            font-size: 18px;
+            border: 2px solid #3498db;
+            border-radius: 10px;
+        }
+        .score {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            background: #f39c12;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            z-index: 100;
+        }
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 100px;
+            animation: celebrate 1s ease-out;
+            z-index: 1000;
+            display: none;
+        }
+        @keyframes celebrate {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2) rotate(360deg); opacity: 0; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="score">Points: <span id="scoreValue">0</span></div>
+        
+        <div class="mode-buttons">
+            <button class="mode-btn active" onclick="switchMode('learning')">📚 Learn</button>
+            <button class="mode-btn" onclick="switchMode('quiz')">🎯 Quiz</button>
+            <button class="mode-btn" onclick="switchMode('memory')">🧠 Memory</button>
+            <button class="mode-btn" onclick="switchMode('wordsearch')">🔍 Word Search</button>
+            <button class="mode-btn" onclick="switchMode('whatsGone')">❓ What's Missing?</button>
+            <button class="mode-btn" onclick="switchMode('hangman')">🎪 Hangman</button>
+            <button class="mode-btn" onclick="switchMode('challenge')">🎲 Challenge</button>
+        </div>
+        
+        <div class="section active" id="learning">
+            <h2>Click on the pictures to hear the words!</h2>
+            <div class="vocab-grid" id="vocabGrid"></div>
+        </div>
+        
+        <div class="section" id="quiz">
+            <div class="quiz-container">
+                <div class="quiz-settings">
+                    <div class="toggle-container">
+                        <span style="font-size: 18px; font-weight: bold;">🔊 Auto-read questions:</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="autoReadToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="quiz-question" id="quizQuestion">Click on: house</div>
+                <div class="quiz-grid" id="quizGrid"></div>
+                <div class="quiz-progress">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progressBar"></div>
+                    </div>
+                    <div class="quiz-stats">
+                        Question: <span id="questionNumber">1</span>/10
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Memory Game -->
+        <div class="section" id="memory">
+            <div id="memorySetup">
+                <h2>🧠 Memory Game Setup</h2>
+                <div class="settings-panel">
+                    <div class="setting-row">
+                        <span class="setting-label">Number of pairs:</span>
+                        <select id="memoryPairsSelect" class="number-input">
+                            <option value="8">8 pairs (4x4)</option>
+                            <option value="12">12 pairs (6x4)</option>
+                            <option value="18">18 pairs (6x6)</option>
+                        </select>
+                    </div>
+                    <button class="control-btn" onclick="startMemoryGame()">Start Game</button>
+                </div>
+            </div>
+            <div id="memoryGame" style="display: none;">
+                <div class="memory-stats">
+                    <div>⏱️ Time: <span id="memoryTime">0:00</span></div>
+                    <div>🔄 Moves: <span id="memoryMoves">0</span></div>
+                </div>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <div class="control-buttons">
+                    <button class="control-btn" onclick="resetMemoryGame()">🔄 New Game</button>
+                    <button class="control-btn" onclick="showMemorySetup()">⚙️ Settings</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Word Search -->
+        <div class="section" id="wordsearch">
+            <div id="wordsearchSetup">
+                <h2>🔍 Word Search Setup</h2>
+                <div class="settings-panel">
+                    <div class="setting-row">
+                        <span class="setting-label">Number of words:</span>
+                        <input type="number" id="wordsearchCount" class="number-input" min="3" max="15" value="8">
+                    </div>
+                    <div class="setting-row">
+                        <span class="setting-label">Grid size:</span>
+                        <select id="gridSizeSelect" class="number-input">
+                            <option value="10">Small (10x10)</option>
+                            <option value="12">Medium (12x12)</option>
+                            <option value="15" selected>Large (15x15)</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <span class="setting-label">Word directions:</span>
+                    </div>
+                    <div class="direction-toggles">
+                        <div class="direction-toggle">
+                            <input type="checkbox" id="dir-lr" checked>
+                            <label for="dir-lr">→ Left to Right</label>
+                        </div>
+                        <div class="direction-toggle">
+                            <input type="checkbox" id="dir-rl">
+                            <label for="dir-rl">← Right to Left</label>
+                        </div>
+                        <div class="direction-toggle">
+                            <input type="checkbox" id="dir-tb" checked>
+                            <label for="dir-tb">↓ Top to Bottom</label>
+                        </div>
+                        <div class="direction-toggle">
+                            <input type="checkbox" id="dir-bt">
+                            <label for="dir-bt">↑ Bottom to Top</label>
+                        </div>
+                        <div class="direction-toggle">
+                            <input type="checkbox" id="dir-diag">
+                            <label for="dir-diag">↘ Diagonal</label>
+                        </div>
+                        <div class="direction-toggle">
+                            <input type="checkbox" id="dir-diagrev">
+                            <label for="dir-diagrev">↙ Diagonal Reverse</label>
+                        </div>
+                    </div>
+                    <button class="control-btn" onclick="startWordSearch()">Start Game</button>
+                </div>
+            </div>
+            <div id="wordsearchGame" style="display: none;">
+                <div class="wordsearch-container">
+                    <div class="wordsearch-grid" id="wordsearchGrid"></div>
+                    <div class="word-list">
+                        <h3>Find these words:</h3>
+                        <div id="wordsearchWordList"></div>
+                    </div>
+                </div>
+                <div class="control-buttons">
+                    <button class="control-btn" onclick="resetWordSearch()">🔄 New Game</button>
+                    <button class="control-btn" onclick="showWordSearchSetup()">⚙️ Settings</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section" id="whatsGone">
+            <div class="question-box" id="whatsGoneQuestionBox">Remember all the items!</div>
+            <div class="game-settings">
+                <label for="difficultySlider">Memory time: <span id="difficultyValue">10</span>s</label>
+                <input type="range" id="difficultySlider" min="3" max="15" value="10" oninput="updateDifficulty(this.value)">
+            </div>
+            <div class="game-grid" id="gameGrid"></div>
+            <div class="answer-buttons" id="answerButtons"></div>
+            <div class="control-buttons">
+                <button class="control-btn" onclick="startWhatsGone()">🎮 New Game</button>
+            </div>
+        </div>
+        
+        <div class="section" id="hangman">
+            <div class="hangman-container">
+                <div class="hangman-settings">
+                    <label for="lettersToHide">Letters to hide:</label>
+                    <input type="number" id="lettersToHide" min="1" max="5" value="1">
+                    <button class="control-btn" style="padding: 10px 20px; font-size: 16px;" onclick="updateHangmanDifficulty()">Apply</button>
+                </div>
+                
+                <div class="hangman-visual">
+                    <div class="hangman-drawing" id="hangmanFace">😊</div>
+                    <div class="lives-container">
+                        Lives:
+                        <div class="lives-hearts" id="livesDisplay">❤️❤️❤️❤️❤️❤️</div>
+                    </div>
+                </div>
+                
+                <div class="hint-box">
+                    <div class="hint-icon" id="hintIcon">💡</div>
+                    <div class="hint-text" id="hintText">Guess the missing letters!</div>
+                </div>
+                
+                <div class="word-display" id="wordDisplay">_ _ _</div>
+                
+                <div class="letters-grid" id="lettersGrid"></div>
+                
+                <div class="control-buttons">
+                    <button class="control-btn" onclick="startHangman()">🔄 New Word</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section" id="challenge">
+            <div class="challenge-container">
+                <div class="student-setup" id="studentSetup">
+                    <h2>🎓 Set Up Your Class</h2>
+                    <p>Enter student names (one per line):</p>
+                    <textarea class="student-input" id="studentInput" placeholder="John&#10;Sarah&#10;Mike&#10;Emma&#10;..."></textarea>
+                    
+                    <div class="file-upload-container">
+                        <p>Or upload a text file with student names:</p>
+                        <div class="file-input-wrapper">
+                            <label for="fileInput" class="file-input-label">
+                                📁 Choose File
+                            </label>
+                            <input type="file" id="fileInput" accept=".txt" onchange="handleFileUpload(event)">
+                        </div>
+                        <div id="fileStatus" style="margin-top: 10px; color: #27ae60;"></div>
+                    </div>
+                    
+                    <button class="control-btn" onclick="setupStudents()">Start Challenge</button>
+                </div>
+                
+                <div id="challengeGame" style="display: none;">
+                    <div class="student-list" id="studentList"></div>
+                    <div class="wheel-container" id="wheelContainer" style="display: none;">
+                        <div class="spinning-wheel" id="spinningWheel"></div>
+                        <div class="selected-student" id="selectedStudent" style="display: none;"></div>
+                    </div>
+                    
+                    <div class="challenge-display" id="challengeDisplay" style="display: none;">
+                        <div class="challenge-item" id="challengeItem"></div>
+                        <div class="challenge-question" id="challengeQuestion"></div>
+                        <div class="knowledge-buttons" id="knowledgeButtons" style="display: none;">
+                            <button class="knowledge-btn know" onclick="handleKnowledge(true)">✓ I know</button>
+                            <button class="knowledge-btn not-sure" onclick="handleKnowledge(false)">? I'm not sure</button>
+                        </div>
+                        <div class="audio-choice-buttons" id="audioChoiceButtons" style="display: none;"></div>
+                        <div class="true-false-buttons" id="trueFalseButtons" style="display: none;">
+                            <button class="tf-btn true" onclick="checkTrueFalse(true)">✓ TRUE</button>
+                            <button class="tf-btn false" onclick="checkTrueFalse(false)">✗ FALSE</button>
+                        </div>
+                    </div>
+                    
+                    <div class="control-buttons">
+                        <button class="control-btn" onclick="spinForStudent()">🎲 Pick a Student</button>
+                        <button class="control-btn" onclick="resetChallenge()">🔄 Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="celebration" id="celebration">🎉</div>
+    </div>
+
+    <script>
+// const vocabulary = [
+//     { icon: '🏠', english: 'house', polish: 'dom', category: 'Place' },
+//     { icon: '🍳', english: 'kitchen', polish: 'kuchnia', category: 'Room' },
+//     { icon: '🛋️', english: 'living room', polish: 'salon', category: 'Room' },
+//     { icon: '🥚', english: 'fridge', polish: 'lodówka', category: 'Appliance' },
+//     { icon: '🏍️', english: 'motorbike', polish: 'motocykl', category: 'Vehicle' },
+//     { icon: '🍽️', english: 'dining room', polish: 'jadalnia', category: 'Room' },
+//     { icon: '🪜', english: 'attic', polish: 'poddaszе', category: 'Room' },
+//     { icon: '🚗', english: 'garage', polish: 'garaż', category: 'Room' },
+//     { icon: '🛏️', english: 'bed', polish: 'łóżko', category: 'Furniture' },
+//     { icon: '🛁', english: 'bath', polish: 'wanna', category: 'Furniture' },
+//     { icon: '🧰', english: 'chest', polish: 'skrzynia', category: 'Furniture' },
+//     { icon: '🛌', english: 'bedroom', polish: 'sypialnia', category: 'Room' },
+//     { icon: '✅', english: 'There is a bed in the bedroom.', polish: 'W sypialni jest łóżko.', category: 'Sentence' },
+//     { icon: '❌', english: "There isn't a chest in the attic.", polish: 'Nie ma skrzyni na poddaszе.', category: 'Sentence' },
+//     { icon: '⬇️', english: 'under', polish: 'pod', category: 'Preposition' },
+//     { icon: '📍', english: 'on', polish: 'na', category: 'Preposition' },
+//     { icon: '📥', english: 'in', polish: 'w', category: 'Preposition' },
+//     { icon: '⬅️', english: 'behind', polish: 'za', category: 'Preposition' },
+//     { icon: '1️⃣', english: 'one', polish: 'jeden', category: 'Number' },
+//     { icon: '2️⃣', english: 'two', polish: 'dwa', category: 'Number' },
+//     { icon: '3️⃣', english: 'three', polish: 'trzy', category: 'Number' },
+//     { icon: '4️⃣', english: 'four', polish: 'cztery', category: 'Number' },
+//     { icon: '5️⃣', english: 'five', polish: 'pięć', category: 'Number' },
+//     { icon: '6️⃣', english: 'six', polish: 'sześć', category: 'Number' },
+//     { icon: '7️⃣', english: 'seven', polish: 'siedem', category: 'Number' },
+//     { icon: '8️⃣', english: 'eight', polish: 'osiem', category: 'Number' },
+//     { icon: '9️⃣', english: 'nine', polish: 'dziewięć', category: 'Number' },
+//     { icon: '🔟', english: 'ten', polish: 'dziesięć', category: 'Number' },
+//     { icon: '1️⃣1️⃣', english: 'eleven', polish: 'jedenaście', category: 'Number' },
+//     { icon: '1️⃣2️⃣', english: 'twelve', polish: 'dwanaście', category: 'Number' },
+//     { icon: '1️⃣3️⃣', english: 'thirteen', polish: 'trzynaście', category: 'Number' },
+//     { icon: '1️⃣4️⃣', english: 'fourteen', polish: 'czternaście', category: 'Number' },
+//     { icon: '1️⃣5️⃣', english: 'fifteen', polish: 'piętnaście', category: 'Number' }
+// ];
+
+        const vocabulary = [
+    { icon: '🧑', english: 'head', polish: 'głowa', category: 'Body Part' },
+    { icon: '👃', english: 'nose', polish: 'nos', category: 'Body Part' },
+    { icon: '👀', english: 'eyes', polish: 'oczy', category: 'Body Part' },
+    { icon: '👄', english: 'mouth', polish: 'usta', category: 'Body Part' },
+    { icon: '💪', english: 'arms', polish: 'ramiona', category: 'Body Part' },
+    { icon: '🤲', english: 'hands', polish: 'ręce', category: 'Body Part' },
+    { icon: '🦵', english: 'legs', polish: 'nogi', category: 'Body Part' },
+    { icon: '👂', english: 'ears', polish: 'uszy', category: 'Body Part' },
+    { icon: '☝️', english: 'fingers', polish: 'palce', category: 'Body Part' },
+    { icon: '🦶', english: 'toes', polish: 'palce u nóg', category: 'Body Part' }
+];
+
+</script>
+    
+    <script>
+        
+        let score = 0;
+        let currentMode = 'learning';
+        let whatsGoneItems = [], hiddenItem = null, countdownInterval = null, whatsGoneDisappearTime = 10;
+        let hangmanWord = null, hangmanGuessed = [], hangmanLives = 6, hangmanGameOver = false, hangmanHiddenCount = 1;
+        let hangmanHiddenPositions = [];
+        let quizQuestion = null, quizRound = 0, quizCorrect = 0;
+        let students = [], currentStudent = null, challengeType = null, challengeItem = null;
+        let quizPool = [], whatsGonePool = [], hangmanPool = [];
+        let autoReadQuestions = true;
+        
+        // Memory game variables
+        let memoryCards = [], memoryFlipped = [], memoryMatched = [], memoryMoves = 0, memoryTimer = null, memorySeconds = 0;
+        
+        // Word search variables
+        let wordSearchGrid = [], wordSearchWords = [], wordSearchFound = [], wordSearchSelecting = false, wordSearchStart = null;
+        
+        function getUniqueItem(pool, sourceArray) {
+            if (pool.length === 0) {
+                pool.push(...sourceArray);
+            }
+            const index = Math.floor(Math.random() * pool.length);
+            const item = pool[index];
+            pool.splice(index, 1);
+            return item;
+        }
+        
+        function init() {
+            createVocabularyCards();
+            document.getElementById('difficultySlider').addEventListener('input', (e) => {
+                whatsGoneDisappearTime = parseInt(e.target.value, 10);
+                document.getElementById('difficultyValue').textContent = whatsGoneDisappearTime;
+            });
+            document.getElementById('autoReadToggle').addEventListener('change', (e) => {
+                autoReadQuestions = e.target.checked;
+            });
+            window.addEventListener('keydown', handleKeyPress);
+        }
+        
+        function handleKeyPress(e) {
+            if (currentMode !== 'hangman' || hangmanGameOver) return;
+            const letter = e.key.toLowerCase();
+            if ('abcdefghijklmnopqrstuvwxyz'.includes(letter)) {
+                const buttons = document.querySelectorAll('.letter-btn');
+                const targetButton = Array.from(buttons).find(btn => btn.textContent.toLowerCase() === letter);
+                if (targetButton && !targetButton.disabled) {
+                    targetButton.click();
+                }
+            }
+        }
+        
+        function switchMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.section').forEach(section => section.classList.remove('active'));
+            document.querySelector(`button[onclick="switchMode('${mode}')"]`).classList.add('active');
+            document.getElementById(mode).classList.add('active');
+            
+            if (mode === 'quiz') startQuiz();
+            else if (mode === 'memory') showMemorySetup();
+            else if (mode === 'wordsearch') showWordSearchSetup();
+            else if (mode === 'whatsGone') startWhatsGone();
+            else if (mode === 'hangman') startHangman();
+            else if (mode === 'challenge') showChallengeSetup();
+        }
+        
+        function createVocabularyCards() {
+            const grid = document.getElementById('vocabGrid');
+            grid.innerHTML = '';
+            vocabulary.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+                card.innerHTML = `
+                    <div class="vocab-icon">${item.icon}</div>
+                    <div class="vocab-english">${item.english}</div>
+                    <div class="vocab-polish">${item.polish}</div>
+                    <div class="vocab-category">${item.category}</div>
+                `;
+                card.onclick = (e) => playWord(item, e.currentTarget);
+                grid.appendChild(card);
+            });
+        }
+        
+        function playWord(item, element) {
+            const utterance = new SpeechSynthesisUtterance(typeof item === 'string' ? item : item.english);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.8;
+            utterance.pitch = 1.1;
+            speechSynthesis.speak(utterance);
+            
+            if (element) {
+                element.style.transform = 'scale(1.1)';
+                setTimeout(() => { element.style.transform = 'scale(1)'; }, 300);
+            }
+        }
+        
+        // Memory Game Functions
+        function showMemorySetup() {
+            document.getElementById('memorySetup').style.display = 'block';
+            document.getElementById('memoryGame').style.display = 'none';
+        }
+        
+        function startMemoryGame() {
+            const pairCount = parseInt(document.getElementById('memoryPairsSelect').value);
+            const gridClass = pairCount === 8 ? 'size-4x4' : pairCount === 12 ? 'size-6x4' : 'size-6x6';
+            
+            // Select random vocabulary items
+            let selectedItems = [];
+            let tempVocab = vocabulary.filter(v => v.category !== 'Sentence');
+            for (let i = 0; i < pairCount; i++) {
+                const idx = Math.floor(Math.random() * tempVocab.length);
+                selectedItems.push(tempVocab[idx]);
+                tempVocab.splice(idx, 1);
+            }
+            
+            // Create pairs (emoji + word)
+            memoryCards = [];
+            selectedItems.forEach(item => {
+                memoryCards.push({ type: 'icon', content: item.icon, item: item });
+                memoryCards.push({ type: 'text', content: item.english, item: item });
+            });
+            
+            // Shuffle
+            memoryCards.sort(() => Math.random() - 0.5);
+            
+            memoryFlipped = [];
+            memoryMatched = [];
+            memoryMoves = 0;
+            memorySeconds = 0;
+            
+            document.getElementById('memorySetup').style.display = 'none';
+            document.getElementById('memoryGame').style.display = 'block';
+            
+            const grid = document.getElementById('memoryGrid');
+            grid.className = `memory-grid ${gridClass}`;
+            grid.innerHTML = '';
+            
+            memoryCards.forEach((card, idx) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'memory-card';
+                cardEl.textContent = '?';
+                cardEl.dataset.index = idx;
+                cardEl.onclick = () => flipMemoryCard(idx);
+                grid.appendChild(cardEl);
+            });
+            
+            document.getElementById('memoryMoves').textContent = '0';
+            document.getElementById('memoryTime').textContent = '0:00';
+            
+            // Start timer
+            memoryTimer = setInterval(() => {
+                memorySeconds++;
+                const mins = Math.floor(memorySeconds / 60);
+                const secs = memorySeconds % 60;
+                document.getElementById('memoryTime').textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+        
+        function flipMemoryCard(index) {
+            if (memoryFlipped.length >= 2 || memoryFlipped.includes(index) || memoryMatched.includes(index)) return;
+            
+            const cardEl = document.querySelectorAll('.memory-card')[index];
+            cardEl.classList.add('flipped');
+            cardEl.textContent = memoryCards[index].content;
+            memoryFlipped.push(index);
+            
+            if (memoryFlipped.length === 2) {
+                memoryMoves++;
+                document.getElementById('memoryMoves').textContent = memoryMoves;
+                
+                const [idx1, idx2] = memoryFlipped;
+                const card1 = memoryCards[idx1];
+                const card2 = memoryCards[idx2];
+                
+                if (card1.item === card2.item) {
+                    // Match!
+                    setTimeout(() => {
+                        document.querySelectorAll('.memory-card')[idx1].classList.add('matched');
+                        document.querySelectorAll('.memory-card')[idx2].classList.add('matched');
+                        memoryMatched.push(idx1, idx2);
+                        memoryFlipped = [];
+                        
+                        if (memoryMatched.length === memoryCards.length) {
+                            clearInterval(memoryTimer);
+                            setTimeout(() => {
+                                alert(`Congratulations! You won in ${memoryMoves} moves and ${Math.floor(memorySeconds / 60)}:${(memorySeconds % 60).toString().padStart(2, '0')}!`);
+                                score += 50;
+                                updateScore();
+                                showCelebration();
+                            }, 500);
+                        }
+                    }, 500);
+                } else {
+                    // No match
+                    setTimeout(() => {
+                        document.querySelectorAll('.memory-card')[idx1].classList.remove('flipped');
+                        document.querySelectorAll('.memory-card')[idx2].classList.remove('flipped');
+                        document.querySelectorAll('.memory-card')[idx1].textContent = '?';
+                        document.querySelectorAll('.memory-card')[idx2].textContent = '?';
+                        memoryFlipped = [];
+                    }, 1000);
+                }
+            }
+        }
+        
+        function resetMemoryGame() {
+            clearInterval(memoryTimer);
+            startMemoryGame();
+        }
+        
+        // Word Search Functions
+        function showWordSearchSetup() {
+            document.getElementById('wordsearchSetup').style.display = 'block';
+            document.getElementById('wordsearchGame').style.display = 'none';
+        }
+        
+        function startWordSearch() {
+            const wordCount = parseInt(document.getElementById('wordsearchCount').value);
+            
+            // Get selected directions
+            const directions = [];
+            if (document.getElementById('dir-lr').checked) directions.push({dx: 1, dy: 0, name: 'LR'});
+            if (document.getElementById('dir-rl').checked) directions.push({dx: -1, dy: 0, name: 'RL'});
+            if (document.getElementById('dir-tb').checked) directions.push({dx: 0, dy: 1, name: 'TB'});
+            if (document.getElementById('dir-bt').checked) directions.push({dx: 0, dy: -1, name: 'BT'});
+            if (document.getElementById('dir-diag').checked) directions.push({dx: 1, dy: 1, name: 'DIAG'});
+            if (document.getElementById('dir-diagrev').checked) directions.push({dx: -1, dy: 1, name: 'DIAGREV'});
+            
+            if (directions.length === 0) {
+                alert('Please select at least one direction!');
+                return;
+            }
+            
+            // Select random words
+            wordSearchWords = [];
+            let tempVocab = vocabulary.filter(v => v.category !== 'Sentence');
+            for (let i = 0; i < Math.min(wordCount, tempVocab.length); i++) {
+                const idx = Math.floor(Math.random() * tempVocab.length);
+                wordSearchWords.push(tempVocab[idx]);
+                tempVocab.splice(idx, 1);
+            }
+            
+            // Distribute words evenly across directions
+            const shuffledDirections = [...directions].sort(() => Math.random() - 0.5);
+            const base = Math.floor(wordSearchWords.length / shuffledDirections.length);
+            const remainder = wordSearchWords.length % shuffledDirections.length;
+            
+            const directionAssignments = [];
+            shuffledDirections.forEach((dir, i) => {
+                const count = base + (i < remainder ? 1 : 0);
+                for (let j = 0; j < count; j++) {
+                    directionAssignments.push(dir);
+                }
+            });
+            
+            // Create grid
+            const gridSize = parseInt(document.getElementById('gridSizeSelect').value);
+            wordSearchGrid = Array(gridSize).fill().map(() => Array(gridSize).fill(''));
+            
+            // Place words
+            wordSearchWords.forEach((word, idx) => {
+                const dir = directionAssignments[idx];
+                let placed = false;
+                let attempts = 0;
+                
+                while (!placed && attempts < 100) {
+                    const wordText = word.english.toUpperCase().replace(/\s/g, '');
+                    const len = wordText.length;
+                    
+                    let startX = Math.floor(Math.random() * gridSize);
+                    let startY = Math.floor(Math.random() * gridSize);
+                    
+                    // Check if word fits
+                    let canPlace = true;
+                    for (let i = 0; i < len; i++) {
+                        const x = startX + dir.dx * i;
+                        const y = startY + dir.dy * i;
+                        if (x < 0 || x >= gridSize || y < 0 || y >= gridSize) {
+                            canPlace = false;
+                            break;
+                        }
+                        if (wordSearchGrid[y][x] !== '' && wordSearchGrid[y][x] !== wordText[i]) {
+                            canPlace = false;
+                            break;
+                        }
+                    }
+                    
+                    if (canPlace) {
+                        for (let i = 0; i < len; i++) {
+                            const x = startX + dir.dx * i;
+                            const y = startY + dir.dy * i;
+                            wordSearchGrid[y][x] = wordText[i];
+                        }
+                        word.position = {startX, startY, dir};
+                        placed = true;
+                    }
+                    
+                    attempts++;
+                }
+            });
+            
+            // Fill empty spaces with random letters
+            for (let y = 0; y < gridSize; y++) {
+                for (let x = 0; x < gridSize; x++) {
+                    if (wordSearchGrid[y][x] === '') {
+                        wordSearchGrid[y][x] = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+                    }
+                }
+            }
+            
+            wordSearchFound = [];
+            
+            document.getElementById('wordsearchSetup').style.display = 'none';
+            document.getElementById('wordsearchGame').style.display = 'block';
+            
+            const grid = document.getElementById('wordsearchGrid');
+            grid.style.gridTemplateColumns = `repeat(${gridSize}, 35px)`;
+            grid.innerHTML = '';
+            
+            for (let y = 0; y < gridSize; y++) {
+                for (let x = 0; x < gridSize; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'wordsearch-cell';
+                    cell.textContent = wordSearchGrid[y][x];
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    cell.onmousedown = () => startWordSelection(x, y);
+                    cell.onmouseenter = () => continueWordSelection(x, y);
+                    cell.onmouseup = () => endWordSelection();
+                    grid.appendChild(cell);
+                }
+            }
+            
+            const wordList = document.getElementById('wordsearchWordList');
+            wordList.innerHTML = '';
+            wordSearchWords.forEach(word => {
+                const item = document.createElement('div');
+                item.className = 'word-item';
+                item.textContent = word.english;
+                item.dataset.word = word.english;
+                wordList.appendChild(item);
+            });
+        }
+        
+        function startWordSelection(x, y) {
+            wordSearchSelecting = true;
+            wordSearchStart = {x, y};
+            document.querySelector(`[data-x="${x}"][data-y="${y}"]`).classList.add('selected');
+        }
+        
+        function continueWordSelection(x, y) {
+            if (!wordSearchSelecting) return;
+            // Clear previous selection
+            document.querySelectorAll('.wordsearch-cell.selected').forEach(c => c.classList.remove('selected'));
+            
+            // Highlight path from start to current
+            const dx = Math.sign(x - wordSearchStart.x);
+            const dy = Math.sign(y - wordSearchStart.y);
+            let cx = wordSearchStart.x;
+            let cy = wordSearchStart.y;
+            
+            while (cx !== x || cy !== y) {
+                document.querySelector(`[data-x="${cx}"][data-y="${cy}"]`).classList.add('selected');
+                if (cx !== x) cx += dx;
+                if (cy !== y) cy += dy;
+            }
+            document.querySelector(`[data-x="${x}"][data-y="${y}"]`).classList.add('selected');
+        }
+        
+        function endWordSelection() {
+            if (!wordSearchSelecting) return;
+            wordSearchSelecting = false;
+            
+            // Check if selected cells form a word
+            const selectedCells = Array.from(document.querySelectorAll('.wordsearch-cell.selected'));
+            const selectedText = selectedCells.map(c => c.textContent).join('');
+            
+            const found = wordSearchWords.find(w => {
+                const wordText = w.english.toUpperCase().replace(/\s/g, '');
+                return wordText === selectedText || wordText === selectedText.split('').reverse().join('');
+            });
+            
+            if (found && !wordSearchFound.includes(found)) {
+                wordSearchFound.push(found);
+                selectedCells.forEach(c => c.classList.add('found'));
+                document.querySelector(`[data-word="${found.english}"]`).classList.add('found');
+                score += 10;
+                updateScore();
+                playWord(found.english);
+                
+                if (wordSearchFound.length === wordSearchWords.length) {
+                    setTimeout(() => {
+                        alert('Congratulations! You found all words!');
+                        score += 30;
+                        updateScore();
+                        showCelebration();
+                    }, 500);
+                }
+            }
+            
+            document.querySelectorAll('.wordsearch-cell.selected').forEach(c => c.classList.remove('selected'));
+        }
+        
+        function resetWordSearch() {
+            startWordSearch();
+        }
+        
+        // Quiz functions (unchanged)
+        function startQuiz() {
+            quizRound = 0;
+            quizCorrect = 0;
+            quizPool = [];
+            nextQuizQuestion();
+        }
+        
+        function nextQuizQuestion() {
+            quizRound++;
+            if (quizRound > 10) {
+                const percentage = (quizCorrect / 10) * 100;
+                document.getElementById('quizQuestion').textContent = `Quiz complete! Score: ${quizCorrect}/10 (${percentage}%)`;
+                document.getElementById('quizGrid').innerHTML = `<button class="control-btn" onclick="startQuiz()">🔄 Play Again</button>`;
+                if (percentage >= 80) {
+                    showCelebration();
+                    score += 50;
+                    updateScore();
+                }
+                return;
+            }
+            
+            document.getElementById('questionNumber').textContent = quizRound;
+            document.getElementById('progressBar').style.width = (quizRound * 10) + '%';
+            
+            quizQuestion = getUniqueItem(quizPool, vocabulary);
+            document.getElementById('quizQuestion').textContent = `Click on: ${quizQuestion.english}`;
+            
+            if (autoReadQuestions) {
+                setTimeout(() => playWord('Click on: ' + quizQuestion.english), 500);
+            }
+            
+            const grid = document.getElementById('quizGrid');
+            grid.innerHTML = '';
+            let options = [quizQuestion];
+            let availableItems = vocabulary.filter(v => v !== quizQuestion);
+            
+            for (let i = 0; i < 3; i++) {
+                const randomIndex = Math.floor(Math.random() * availableItems.length);
+                options.push(availableItems[randomIndex]);
+                availableItems.splice(randomIndex, 1);
+            }
+            
+            options.sort(() => Math.random() - 0.5);
+            
+            options.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.textContent = item.icon;
+                card.dataset.itemEnglish = item.english;
+                card.onclick = () => checkQuizAnswer(item, card);
+                grid.appendChild(card);
+            });
+        }
+        
+        function checkQuizAnswer(item, card) {
+            document.querySelectorAll('.quiz-card').forEach(c => c.style.pointerEvents = 'none');
+            
+            if (item === quizQuestion) {
+                card.classList.add('correct');
+                quizCorrect++;
+                score += 10;
+                updateScore();
+                playWord('Correct! ' + item.english);
+                setTimeout(() => nextQuizQuestion(), 1500);
+            } else {
+                card.classList.add('wrong');
+                const correctCard = document.querySelector(`.quiz-card[data-item-english="${quizQuestion.english}"]`);
+                if (correctCard) correctCard.classList.add('correct');
+                playWord('Try again');
+                setTimeout(() => nextQuizQuestion(), 2000);
+            }
+        }
+        
+        // Other game functions remain the same...
+        function updateDifficulty(value) {
+            whatsGoneDisappearTime = parseInt(value, 10);
+            document.getElementById('difficultyValue').textContent = value;
+        }
+        
+        function startWhatsGone() {
+            clearInterval(countdownInterval);
+            const grid = document.getElementById('gameGrid');
+            const answerButtons = document.getElementById('answerButtons');
+            const questionBox = document.getElementById('whatsGoneQuestionBox');
+            
+            grid.innerHTML = '';
+            answerButtons.innerHTML = '';
+            let timeLeft = whatsGoneDisappearTime;
+            questionBox.textContent = `Remember! Time: ${timeLeft}s`;
+            whatsGoneItems = [];
+            let tempPool = [...vocabulary];
+            
+            for(let i=0; i<8; i++){
+                const idx = Math.floor(Math.random() * tempPool.length);
+                whatsGoneItems.push(tempPool[idx]);
+                tempPool.splice(idx, 1);
+            }
+            
+            whatsGoneItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `<div class="game-icon">${item.icon}</div><div class="game-text">${item.english}</div>`;
+                grid.appendChild(card);
+            });
+            
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                questionBox.textContent = `Remember! Time: ${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    hideOneItemAndAsk();
+                }
+            }, 1000);
+        }
+        
+        function hideOneItemAndAsk() {
+            hiddenItem = whatsGoneItems[Math.floor(Math.random() * whatsGoneItems.length)];
+            const grid = document.getElementById('gameGrid');
+            const cards = grid.querySelectorAll('.game-card');
+            
+            cards.forEach((card, index) => {
+                if (whatsGoneItems[index] === hiddenItem) {
+                    card.classList.add('hidden');
+                }
+            });
+            
+            document.getElementById('whatsGoneQuestionBox').textContent = 'What disappeared?';
+            
+            const options = [hiddenItem];
+            let otherItems = vocabulary.filter(v => v !== hiddenItem && !whatsGoneItems.includes(v));
+            otherItems.sort(() => Math.random() - 0.5);
+            
+            for (let i = 0; i < 3 && i < otherItems.length; i++) {
+                options.push(otherItems[i]);
+            }
+            options.sort(() => Math.random() - 0.5);
+            
+            const answerButtons = document.getElementById('answerButtons');
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.innerHTML = `${option.icon} ${option.english}`;
+                btn.onclick = () => checkWhatsGoneAnswer(option, btn);
+                answerButtons.appendChild(btn);
+            });
+        }
+        
+        function checkWhatsGoneAnswer(item, btn) {
+            document.querySelectorAll('.answer-btn').forEach(b => b.disabled = true);
+            if (item === hiddenItem) {
+                btn.classList.add('correct');
+                score += 15;
+                updateScore();
+                showCelebration();
+                playWord('Excellent! ' + item.english);
+                setTimeout(startWhatsGone, 2000);
+            } else {
+                btn.classList.add('wrong');
+                document.querySelectorAll('.answer-btn').forEach(b => {
+                    if(b.textContent.includes(hiddenItem.english)){
+                        b.classList.add('correct');
+                    }
+                });
+                setTimeout(startWhatsGone, 3000);
+            }
+        }
+        
+        function updateHangmanDifficulty() {
+            const input = document.getElementById('lettersToHide');
+            hangmanHiddenCount = Math.max(1, Math.min(5, parseInt(input.value) || 1));
+            input.value = hangmanHiddenCount;
+            startHangman();
+        }
+        
+        function startHangman() {
+            hangmanGameOver = false;
+            hangmanWord = getUniqueItem(hangmanPool, vocabulary);
+            hangmanGuessed = [];
+            hangmanLives = 6;
+            
+            const wordLength = hangmanWord.english.replace(/\s/g, '').length;
+            hangmanHiddenCount = Math.min(hangmanHiddenCount, wordLength);
+            
+            hangmanHiddenPositions = generateHiddenPositions(hangmanWord.english);
+            
+            updateHangmanDisplay();
+            createLetterButtons();
+            
+            document.getElementById('hintIcon').textContent = hangmanWord.icon;
+            document.getElementById('hintText').textContent = `Guess ${hangmanHiddenCount} missing letter${hangmanHiddenCount > 1 ? 's' : ''}!`;
+        }
+        
+        function generateHiddenPositions(word) {
+            const cleanWord = word.replace(/\s/g, '');
+            const positions = [];
+            const available = [...Array(cleanWord.length).keys()];
+            
+            for (let i = 0; i < hangmanHiddenCount && available.length > 0; i++) {
+                const idx = Math.floor(Math.random() * available.length);
+                positions.push(available[idx]);
+                available.splice(idx, 1);
+            }
+            
+            return positions.sort((a, b) => a - b);
+        }
+        
+        function createLetterButtons() {
+            const grid = document.getElementById('lettersGrid');
+            grid.innerHTML = '';
+            'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(letter => {
+                const btn = document.createElement('button');
+                btn.className = 'letter-btn';
+                btn.textContent = letter;
+                btn.onclick = () => guessLetter(letter.toLowerCase(), btn);
+                grid.appendChild(btn);
+            });
+        }
+        
+        function disableLetterButtons() {
+            document.querySelectorAll('.letter-btn').forEach(btn => btn.disabled = true);
+        }
+        
+        function guessLetter(letter, btn) {
+            if (hangmanGameOver) return;
+            btn.disabled = true;
+            
+            if (hangmanWord.english.toLowerCase().includes(letter)) {
+                btn.style.background = '#4CAF50';
+                btn.style.color = 'white';
+                hangmanGuessed.push(letter);
+            } else {
+                btn.style.background = '#e74c3c';
+                btn.style.color = 'white';
+                hangmanLives--;
+            }
+            
+            updateHangmanDisplay();
+            checkGameState();
+        }
+        
+        function checkGameState() {
+            const wordDisplay = document.getElementById('wordDisplay');
+            const cleanWord = hangmanWord.english.replace(/\s/g, '');
+            
+            let allGuessed = true;
+            hangmanHiddenPositions.forEach(pos => {
+                if (!hangmanGuessed.includes(cleanWord[pos].toLowerCase())) {
+                    allGuessed = false;
+                }
+            });
+            
+            if (allGuessed) {
+                hangmanGameOver = true;
+                wordDisplay.textContent = "YOU WIN!";
+                wordDisplay.style.color = "#4CAF50";
+                score += 25;
+                updateScore();
+                showCelebration();
+                playWord('Well done! The word was ' + hangmanWord.english);
+                disableLetterButtons();
+                setTimeout(startHangman, 4000);
+                return;
+            }
+            if (hangmanLives <= 0) {
+                hangmanGameOver = true;
+                wordDisplay.innerHTML = `GAME OVER! <br><span style="font-size: 24px;">The word was: ${hangmanWord.english.toUpperCase()}</span>`;
+                wordDisplay.style.color = "#e74c3c";
+                disableLetterButtons();
+                setTimeout(startHangman, 4000);
+            }
+        }
+        
+        function updateHangmanDisplay() {
+            document.getElementById('livesDisplay').textContent = '❤️'.repeat(hangmanLives) + '💔'.repeat(6 - hangmanLives);
+            const faces = ['😵', '😰', '😨', '😟', '😕', '🙂', '😊'];
+            document.getElementById('hangmanFace').textContent = faces[hangmanLives] || '😵';
+            
+            const wordDisplay = document.getElementById('wordDisplay');
+            wordDisplay.style.color = "#2c3e50";
+            
+            let display = '';
+            let charIndex = 0;
+            
+            for (let i = 0; i < hangmanWord.english.length; i++) {
+                const char = hangmanWord.english[i];
+                if (char === ' ') {
+                    display += '  ';
+                } else {
+                    if (hangmanHiddenPositions.includes(charIndex)) {
+                        if (hangmanGuessed.includes(char.toLowerCase())) {
+                            display += char.toUpperCase();
+                        } else {
+                            display += '_';
+                        }
+                    } else {
+                        display += char.toUpperCase();
+                    }
+                    charIndex++;
+                }
+            }
+            wordDisplay.textContent = display.split('').join(' ');
+        }
+        
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type === 'text/plain') {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const content = e.target.result;
+                    const studentNames = content.split('\n').filter(name => name.trim() !== '');
+                    document.getElementById('studentInput').value = studentNames.join('\n');
+                    document.getElementById('fileStatus').textContent = `✓ Loaded ${studentNames.length} students from ${file.name}`;
+                };
+                reader.readAsText(file);
+            } else {
+                alert('Please select a valid text file.');
+            }
+        }
+        
+        function showChallengeSetup() {
+            document.getElementById('studentSetup').style.display = 'block';
+            document.getElementById('challengeGame').style.display = 'none';
+            document.getElementById('fileStatus').textContent = '';
+        }
+        
+        function setupStudents() {
+            const input = document.getElementById('studentInput').value.trim();
+            if (!input) {
+                alert('Please enter at least one student name!');
+                return;
+            }
+            
+            students = input.split('\n').filter(name => name.trim() !== '');
+            if (students.length === 0) {
+                alert('Please enter at least one student name!');
+                return;
+            }
+            
+            document.getElementById('studentSetup').style.display = 'none';
+            document.getElementById('challengeGame').style.display = 'block';
+            displayStudentList();
+        }
+        
+        function displayStudentList() {
+            const listContainer = document.getElementById('studentList');
+            listContainer.innerHTML = '<h3>Students in class:</h3>';
+            students.forEach(student => {
+                const tag = document.createElement('span');
+                tag.className = 'student-tag';
+                tag.textContent = student;
+                tag.id = `student-${student.replace(/\s/g, '')}`;
+                listContainer.appendChild(tag);
+            });
+        }
+        
+        function spinForStudent() {
+            if (students.length === 0) {
+                alert('Please set up students first!');
+                return;
+            }
+            
+            document.querySelectorAll('.student-tag').forEach(tag => tag.classList.remove('selected'));
+            document.getElementById('challengeDisplay').style.display = 'none';
+            document.getElementById('knowledgeButtons').style.display = 'none';
+            document.getElementById('audioChoiceButtons').style.display = 'none';
+            document.getElementById('trueFalseButtons').style.display = 'none';
+            
+            const wheelContainer = document.getElementById('wheelContainer');
+            const wheel = document.getElementById('spinningWheel');
+            const selectedDisplay = document.getElementById('selectedStudent');
+            
+            wheelContainer.style.display = 'block';
+            selectedDisplay.style.display = 'none';
+            wheel.style.animation = 'none';
+            
+            setTimeout(() => {
+                wheel.style.animation = 'spin 3s ease-out';
+                
+                setTimeout(() => {
+                    currentStudent = students[Math.floor(Math.random() * students.length)];
+                    selectedDisplay.textContent = currentStudent;
+                    selectedDisplay.style.display = 'block';
+                    
+                    const studentTag = document.getElementById(`student-${currentStudent.replace(/\s/g, '')}`);
+                    if (studentTag) studentTag.classList.add('selected');
+                    
+                    setTimeout(() => createChallenge(), 1500);
+                }, 3000);
+            }, 10);
+        }
+        
+        function createChallenge() {
+            const challengeDisplay = document.getElementById('challengeDisplay');
+            const challengeItemEl = document.getElementById('challengeItem');
+            const challengeQuestion = document.getElementById('challengeQuestion');
+            const knowledgeButtons = document.getElementById('knowledgeButtons');
+            const trueFalseButtons = document.getElementById('trueFalseButtons');
+            
+            challengeType = Math.random() < 0.5 ? 'naming' : 'truefalse';
+            
+            if (challengeType === 'naming') {
+                challengeItem = vocabulary[Math.floor(Math.random() * vocabulary.length)];
+                challengeItemEl.textContent = challengeItem.icon;
+                challengeQuestion.textContent = `${currentStudent}, what is this?`;
+                knowledgeButtons.style.display = 'flex';
+                trueFalseButtons.style.display = 'none';
+            } else {
+                challengeItem = vocabulary[Math.floor(Math.random() * vocabulary.length)];
+                const isTrue = Math.random() < 0.5;
+                let displayWord;
+                
+                if (isTrue) {
+                    displayWord = challengeItem.english;
+                } else {
+                    let wrongItem = vocabulary[Math.floor(Math.random() * vocabulary.length)];
+                    while (wrongItem === challengeItem) {
+                        wrongItem = vocabulary[Math.floor(Math.random() * vocabulary.length)];
+                    }
+                    displayWord = wrongItem.english;
+                }
+                
+                challengeItemEl.textContent = challengeItem.icon;
+                challengeQuestion.textContent = `${currentStudent}, is this ${displayWord}?`;
+                trueFalseButtons.style.display = 'flex';
+                knowledgeButtons.style.display = 'none';
+                window.currentChallengeAnswer = isTrue;
+            }
+            
+            challengeDisplay.style.display = 'block';
+        }
+        
+        function handleKnowledge(knows) {
+            document.getElementById('knowledgeButtons').style.display = 'none';
+            
+            if (knows) {
+                document.getElementById('challengeQuestion').textContent = `Correct! It's: ${challengeItem.english}`;
+                playWord(challengeItem.english);
+                score += 20;
+                updateScore();
+                showCelebration();
+                
+                setTimeout(() => {
+                    document.getElementById('wheelContainer').style.display = 'none';
+                    document.getElementById('challengeDisplay').style.display = 'none';
+                }, 3000);
+            } else {
+                document.getElementById('challengeQuestion').textContent = `Listen and choose the correct answer:`;
+                showAudioChoices();
+            }
+        }
+        
+        function showAudioChoices() {
+            const audioChoiceButtons = document.getElementById('audioChoiceButtons');
+            audioChoiceButtons.innerHTML = '';
+            audioChoiceButtons.style.display = 'flex';
+            
+            let options = [challengeItem];
+            let availableItems = vocabulary.filter(v => v !== challengeItem);
+            
+            for (let i = 0; i < 3; i++) {
+                const randomIndex = Math.floor(Math.random() * availableItems.length);
+                options.push(availableItems[randomIndex]);
+                availableItems.splice(randomIndex, 1);
+            }
+            
+            options.sort(() => Math.random() - 0.5);
+            
+            options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.className = 'audio-choice-btn';
+                btn.innerHTML = `<span class="speaker-icon">🔊</span><span>${option.english}</span>`;
+                btn.onclick = () => {
+                    playWord(option.english);
+                    setTimeout(() => checkAudioChoice(option, btn), 1000);
+                };
+                audioChoiceButtons.appendChild(btn);
+            });
+        }
+        
+        function checkAudioChoice(item, btn) {
+            document.querySelectorAll('.audio-choice-btn').forEach(b => b.style.pointerEvents = 'none');
+            
+            if (item === challengeItem) {
+                btn.classList.add('correct');
+                score += 10;
+                updateScore();
+                showCelebration();
+                playWord('Correct! ' + item.english);
+                
+                setTimeout(() => {
+                    document.getElementById('wheelContainer').style.display = 'none';
+                    document.getElementById('challengeDisplay').style.display = 'none';
+                    document.getElementById('audioChoiceButtons').style.display = 'none';
+                }, 2000);
+            } else {
+                btn.classList.add('wrong');
+                document.querySelectorAll('.audio-choice-btn').forEach(b => {
+                    if(b.textContent.includes(challengeItem.english)){
+                        b.classList.add('correct');
+                    }
+                });
+                playWord('Try again. The answer is ' + challengeItem.english);
+                
+                setTimeout(() => {
+                    document.getElementById('wheelContainer').style.display = 'none';
+                    document.getElementById('challengeDisplay').style.display = 'none';
+                    document.getElementById('audioChoiceButtons').style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        function checkTrueFalse(answer) {
+            const isCorrect = answer === window.currentChallengeAnswer;
+            
+            if (isCorrect) {
+                score += 15;
+                updateScore();
+                showCelebration();
+                playWord('Correct! Well done ' + currentStudent);
+            } else {
+                playWord('Not quite. The correct answer is ' + (window.currentChallengeAnswer ? 'True' : 'False'));
+            }
+            
+            setTimeout(() => {
+                document.getElementById('wheelContainer').style.display = 'none';
+                document.getElementById('challengeDisplay').style.display = 'none';
+                document.getElementById('trueFalseButtons').style.display = 'none';
+            }, 2000);
+        }
+        
+        function resetChallenge() {
+            showChallengeSetup();
+            students = [];
+            currentStudent = null;
+            document.getElementById('studentInput').value = '';
+            document.getElementById('fileStatus').textContent = '';
+        }
+        
+        function updateScore() {
+            document.getElementById('scoreValue').textContent = score;
+        }
+        
+        function showCelebration() {
+            const celebration = document.getElementById('celebration');
+            const emojis = ['🎉', '🎊', '⭐', '🌟', '🎈', '🏆', '✨', '🥳'];
+            celebration.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            celebration.style.display = 'block';
+            setTimeout(() => { celebration.style.display = 'none'; }, 1000);
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex and Mia's Weekend - Likes & Dislikes</title>
+    <style>
+        /* Wszystkie style CSS pozostają bez zmian - są identyczne jak w poprzednim pliku */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Comic Sans MS', cursive, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #333; line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
+        .main-content { background: white; border-radius: 15px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .sidebar { background: #f8f9fa; border-radius: 15px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); height: fit-content; position: sticky; top: 20px; }
+        h1 { text-align: center; color: #4a90e2; margin-bottom: 10px; font-size: 2.5em; }
+        .lesson-info { text-align: center; margin-bottom: 30px; padding: 15px; background: #e3f2fd; border-radius: 10px; border: 2px solid #4a90e2; }
+        .story-section { background: #fff3e0; padding: 25px; border-radius: 10px; margin-bottom: 30px; border-left: 5px solid #ff9800; }
+        .story-text { font-size: 1.2em; line-height: 1.8; text-align: justify; }
+        .task-section { background: #f1f8e9; padding: 25px; border-radius: 10px; margin-bottom: 25px; border: 2px solid #4caf50; display: none; }
+        .task-section.active { display: block; }
+        .task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .task-title { color: #2e7d32; font-size: 1.5em; font-weight: bold; }
+        .timer { background: #ff5722; color: white; padding: 10px 15px; border-radius: 20px; font-weight: bold; font-size: 1.1em; }
+        .highlight-word { cursor: pointer; padding: 2px 4px; border-radius: 3px; transition: all 0.3s; }
+        .highlight-word:hover { background: #ffeb3b; }
+        .highlight-word.highlighted-feeling { background: #f44336; color: white; }
+        .highlight-word.highlighted-activity { background: #9c27b0; color: white; }
+        .drag-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+        .drag-source { background: #e1f5fe; padding: 15px; border-radius: 10px; border: 2px dashed #0288d1; min-height: 150px; }
+        .drag-targets { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .drop-zone { background: #f3e5f5; padding: 20px; border-radius: 10px; border: 2px dashed #7b1fa2; min-height: 100px; transition: all 0.3s; text-align: center; }
+        .drop-zone.drag-over { background: #e8f5e8; border-color: #4caf50; }
+        .draggable-item { background: #42a5f5; color: white; padding: 8px 12px; margin: 5px; border-radius: 20px; cursor: move; display: inline-block; transition: all 0.3s; }
+        .draggable-item:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .grammar-grid { display: grid; grid-template-columns: 1fr; gap: 15px; margin: 20px 0; font-size: 1.1em; }
+        .grammar-grid p { line-height: 2; }
+        .grammar-input { padding: 5px 8px; border: 2px solid #4caf50; border-radius: 5px; font-size: 1em; font-family: inherit; width: 150px; }
+        .btn { background: #4caf50; color: white; border: none; padding: 12px 24px; border-radius: 25px; cursor: pointer; font-size: 1em; font-weight: bold; transition: all 0.3s; margin: 5px; }
+        .btn:hover { background: #45a049; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .btn-check { background: #2196f3; }
+        .btn-check:hover { background: #1976d2; }
+        .btn-next { background: #ff9800; }
+        .btn-next:hover { background: #f57c00; }
+        .feedback { padding: 15px; border-radius: 10px; margin: 15px 0; font-weight: bold; text-align: center; display: none; }
+        .feedback.success { background: #c8e6c9; color: #2e7d32; border: 2px solid #4caf50; }
+        .feedback.error { background: #ffcdd2; color: #c62828; border: 2px solid #f44336; }
+        .progress-bar { background: #e0e0e0; border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+        .progress-fill { background: linear-gradient(90deg, #4caf50, #8bc34a); height: 20px; transition: width 0.5s ease; width: 0%; }
+        .teacher-controls { background: #fff; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 2px solid #ff5722; }
+        .personal-input { padding: 5px 8px; border: none; border-bottom: 2px solid #4caf50; font-size: 1em; font-family: inherit; width: 200px; background: transparent; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <h1>👍 Alex and Mia's Weekend 👎</h1>
+            
+            <div class="lesson-info">
+                <h3>🎯 Dzisiejsze cele:</h3>
+                <p>Naucz się mówić o tym, co lubisz i czego nie lubisz, używając czasu Present Simple!</p>
+                <p><strong>Czas:</strong> 45 minut | <strong>Poziom:</strong> Podstawowy (A1/A2)</p>
+            </div>
+
+            <div class="story-section">
+                <h3>📖 Przeczytaj opowiadanie o Aleksie i Mii:</h3>
+                <div class="story-text" id="storyText">
+                    Alex and Mia are friends. Alex <span class="highlight-word" data-type="feeling">loves</span> weekends! He <span class="highlight-word" data-type="feeling">likes</span> to be active. On Saturday, he wants to play <span class="highlight-word" data-type="activity">football</span> in the park. Mia is different. She <span class="highlight-word" data-type="feeling">doesn't like</span> sports very much. She <span class="highlight-word" data-type="feeling">hates</span> running. She <span class="highlight-word" data-type="feeling">prefers</span> to stay at home and <span class="highlight-word" data-type="activity">draw pictures</span>.
+
+                    <br><br>For lunch, Alex wants to eat <span class="highlight-word" data-type="activity">pizza</span>. He <span class="highlight-word" data-type="feeling">likes</span> pepperoni on his pizza. But Mia <span class="highlight-word" data-type="feeling">doesn't like</span> greasy food. She <span class="highlight-word" data-type="feeling">prefers</span> a fresh <span class="highlight-word" data-type="activity">salad</span>. It is hard to choose food they both like!
+
+                    <br><br>In the evening, they want to watch <span class="highlight-word" data-type="activity">movies</span>. Alex <span class="highlight-word" data-type="feeling">loves</span> action movies with cars and explosions. Mia <span class="highlight-word" data-type="feeling">hates</span> loud noises. She <span class="highlight-word" data-type="feeling">likes</span> funny <span class="highlight-word" data-type="activity">comedies</span>. They also like to listen to <span class="highlight-word" data-type="activity">music</span>, but Alex <span class="highlight-word" data-type="feeling">likes</span> rock music and Mia <span class="highlight-word" data-type="feeling">prefers</span> pop music. Even though they are different, they are still good friends.
+                </div>
+            </div>
+
+            <!-- Task 1: Vocabulary Quiz -->
+            <div class="task-section active" id="task1">
+                <div class="task-header"><h3 class="task-title">🧠 Zadanie 1: Rozgrzewka Słowna</h3></div>
+                <p><strong>Instrukcja:</strong> Wybierz poprawne tłumaczenie dla każdego słowa.</p>
+                <div class="quiz-container" style="margin-top: 20px; font-size: 1.1em; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="quiz-question"><p><strong>1. "lubić"</strong> to:</p><input type="radio" id="q1a" name="q1" value="A"><label for="q1a"> A) live</label><br><input type="radio" id="q1b" name="q1" value="B"><label for="q1b"> B) like</label><br><input type="radio" id="q1c" name="q1" value="C"><label for="q1c"> C) leave</label></div>
+                    <div class="quiz-question"><p><strong>2. "kochać"</strong> to:</p><input type="radio" id="q2a" name="q2" value="A"><label for="q2a"> A) laugh</label><br><input type="radio" id="q2b" name="q2" value="B"><label for="q2b"> B) low</label><br><input type="radio" id="q2c" name="q2" value="C"><label for="q2c"> C) love</label></div>
+                    <div class="quiz-question"><p><strong>3. "nienawidzić"</strong> to:</p><input type="radio" id="q3a" name="q3" value="A"><label for="q3a"> A) have</label><br><input type="radio" id="q3b" name="q3" value="B"><label for="q3b"> B) hate</label><br><input type="radio" id="q3c" name="q3" value="C"><label for="q3c"> C) hide</label></div>
+                    <div class="quiz-question"><p><strong>4. "wolić"</strong> to:</p><input type="radio" id="q4a" name="q4" value="A"><label for="q4a"> A) prefer</label><br><input type="radio" id="q4b" name="q4" value="B"><label for="q4b"> B) prepare</label><br><input type="radio" id="q4c" name="q4" value="C"><label for="q4c"> C) protect</label></div>
+                    <div class="quiz-question"><p><strong>5. "piłka nożna"</strong> to:</p><input type="radio" id="q5a" name="q5" value="A"><label for="q5a"> A) basketball</label><br><input type="radio" id="q5b" name="q5" value="B"><label for="q5b"> B) football</label><br><input type="radio" id="q5c" name="q5" value="C"><label for="q5c"> C) handball</label></div>
+                    <div class="quiz-question"><p><strong>6. "rysować obrazki"</strong> to:</p><input type="radio" id="q6a" name="q6" value="A"><label for="q6a"> A) write stories</label><br><input type="radio" id="q6b" name="q6" value="B"><label for="q6b"> B) take photos</label><br><input type="radio" id="q6c" name="q6" value="C"><label for="q6c"> C) draw pictures</label></div>
+                </div>
+                <div class="feedback" id="feedback1"></div>
+                <div style="text-align: center; margin-top: 20px;"><button class="btn btn-check" onclick="checkTask1()">Sprawdź</button><button class="btn btn-next" onclick="nextTask(2)">Następne zadanie</button></div>
+            </div>
+
+            <!-- Task 2: Highlight Feelings -->
+            <div class="task-section" id="task2">
+                <div class="task-header"><h3 class="task-title">❤️ Zadanie 2: Znajdź uczucia</h3></div>
+                <p><strong>Instrukcja:</strong> Kliknij wszystkie słowa opisujące uczucia i preferencje (np. likes, hates). Zmienią kolor na czerwony.</p>
+                <div class="feedback" id="feedback2"></div>
+                <div style="text-align: center; margin-top: 20px;"><button class="btn btn-check" onclick="checkTask2()">Sprawdź</button><button class="btn btn-next" onclick="nextTask(3)">Następne zadanie</button></div>
+            </div>
+
+            <!-- Task 3: Highlight Activities -->
+            <div class="task-section" id="task3">
+                <div class="task-header"><h3 class="task-title">🎨 Zadanie 3: Znajdź aktywności</h3></div>
+                <p><strong>Instrukcja:</strong> Kliknij wszystkie słowa oznaczające aktywności, jedzenie lub rzeczy (np. football, pizza). Zmienią kolor na fioletowy.</p>
+                <div class="feedback" id="feedback3"></div>
+                <div style="text-align: center; margin-top: 20px;"><button class="btn btn-check" onclick="checkTask3()">Sprawdź</button><button class="btn btn-next" onclick="nextTask(4)">Następne zadanie</button></div>
+            </div>
+
+            <!-- Task 4: Drag and Drop -->
+            <div class="task-section" id="task4">
+                <div class="task-header"><h3 class="task-title">👍 Zadanie 4: Co kto lubi? 👎</h3></div>
+                <p><strong>Instrukcja:</strong> Przeciągnij aktywności do odpowiedniej osoby.</p>
+                <div class="drag-container">
+                    <div class="drag-source">
+                        <h4>Aktywności i jedzenie:</h4>
+                        <div id="dragItems">
+                            <div class="draggable-item" draggable="true">football</div><div class="draggable-item" draggable="true">pizza</div>
+                            <div class="draggable-item" draggable="true">draw pictures</div><div class="draggable-item" draggable="true">salad</div>
+                            <div class="draggable-item" draggable="true">action movies</div><div class="draggable-item" draggable="true">comedies</div>
+                            <div class="draggable-item" draggable="true">rock music</div><div class="draggable-item" draggable="true">pop music</div>
+                        </div>
+                    </div>
+                    <div class="drag-targets">
+                        <div class="drop-zone" data-person="alex"><h4>Alex Likes 👍</h4></div>
+                        <div class="drop-zone" data-person="mia"><h4>Mia Likes 👍</h4></div>
+                    </div>
+                </div>
+                <div class="feedback" id="feedback4"></div>
+                <div style="text-align: center; margin-top: 20px;"><button class="btn btn-check" onclick="checkTask4()">Sprawdź</button><button class="btn btn-next" onclick="nextTask(5)">Następne zadanie</button></div>
+            </div>
+
+            <!-- Task 5: Grammar Fill-in-the-blanks -->
+            <div class="task-section" id="task5">
+                <div class="task-header"><h3 class="task-title">✍️ Zadanie 5: Uzupełnij zdania</h3></div>
+                <p><strong>Instrukcja:</strong> Wpisz poprawną formę czasownika z nawiasu w czasie Present Simple.</p>
+                <div class="grammar-grid">
+                    <p>1. Alex <input type="text" class="grammar-input" id="g1"> (love) weekends.</p>
+                    <p>2. Mia <input type="text" class="grammar-input" id="g2"> (not like) sports.</p>
+                    <p>3. They <input type="text" class="grammar-input" id="g3"> (be) good friends.</p>
+                    <p>4. He <input type="text" class="grammar-input" id="g4"> (like) pizza.</p>
+                    <p>5. She <input type="text" class="grammar-input" id="g5"> (hate) running.</p>
+                    <p>6. I <input type="text" class="grammar-input" id="g6"> (not like) loud noises.</p>
+                </div>
+                <div class="feedback" id="feedback5"></div>
+                <div style="text-align: center; margin-top: 20px;"><button class="btn btn-check" onclick="checkTask5()">Sprawdź</button><button class="btn btn-next" onclick="nextTask(6)">Następne zadanie</button></div>
+            </div>
+
+            <!-- Task 6: Personalization -->
+            <div class="task-section" id="task6">
+                <div class="task-header"><h3 class="task-title">😊 Zadanie 6: A co Ty lubisz?</h3></div>
+                <p><strong>Instrukcja:</strong> Uzupełnij zdania o sobie.</p>
+                <div class="grammar-grid">
+                    <p>1. I like <input type="text" class="personal-input" placeholder="np. swimming, books..."></p>
+                    <p>2. I love <input type="text" class="personal-input" placeholder="np. chocolate, dogs..."></p>
+                    <p>3. I don't like <input type="text" class="personal-input" placeholder="np. spiders, getting up early..."></p>
+                    <p>4. I hate <input type="text" class="personal-input" placeholder="np. cleaning my room..."></p>
+                    <p>5. My friend <input type="text" class="personal-input" placeholder="wpisz imię"> likes <input type="text" class="personal-input" placeholder="np. video games..."></p>
+                </div>
+                <div class="feedback" id="feedback6"></div>
+                <div style="text-align: center; margin-top: 20px;"><button class="btn btn-check" onclick="checkTask6()">Sprawdź i zakończ</button></div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="teacher-controls">
+                <h3 style="color: #ff5722; margin-bottom: 15px;">👩‍🏫 Panel Nauczyciela</h3>
+                <button class="btn" onclick="startLesson()" style="background: #4caf50; width: 100%;">▶️ Rozpocznij lekcję</button>
+                <button class="btn" onclick="showAnswers()" style="background: #2196f3; width: 100%;">👁️ Pokaż odpowiedzi</button>
+            </div>
+            <h3>📊 Postęp</h3>
+            <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+            <p id="progressText">Zadanie 1 z 6</p>
+            <h3 style="margin-top: 20px;">🎯 Lista słówek (Vocabulary)</h3>
+            <div style="background: white; padding: 15px; border-radius: 10px; font-size: 0.9em;">
+                <strong>Feelings:</strong> like, love, hate, prefer, don't/doesn't like<br><br>
+                <strong>Activities:</strong> football, draw pictures, watch movies, listen to music<br><br>
+                <strong>Food/Things:</strong> pizza, salad, comedies, action movies, rock music, pop music
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTask = 1;
+        
+        function startLesson() {
+            document.querySelector('.task-section.active').style.display = 'block';
+            updateProgress();
+        }
+
+        function nextTask(taskNum) {
+            document.getElementById(`task${currentTask}`).classList.remove('active');
+            currentTask = taskNum;
+            document.getElementById(`task${currentTask}`).classList.add('active');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalTasks = 6;
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const progress = (currentTask / totalTasks) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `Zadanie ${currentTask} z ${totalTasks}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.highlight-word').forEach(word => {
+                word.addEventListener('click', function() {
+                    const type = this.dataset.type;
+                    if (this.classList.contains('highlighted-feeling') || this.classList.contains('highlighted-activity')) return;
+                    
+                    if (type === 'feeling' && currentTask === 2) this.classList.add('highlighted-feeling');
+                    else if (type === 'activity' && currentTask === 3) this.classList.add('highlighted-activity');
+                });
+            });
+            setupDragAndDrop();
+        });
+
+        function showFeedback(elementId, message, type) {
+            const feedback = document.getElementById(elementId);
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+            feedback.style.display = 'block';
+        }
+
+        function checkTask1() {
+            const answers = { q1: 'B', q2: 'C', q3: 'B', q4: 'A', q5: 'B', q6: 'C' };
+            let correctCount = 0;
+            for (const q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected && selected.value === answers[q]) correctCount++;
+            }
+            if (correctCount === Object.keys(answers).length) {
+                showFeedback('feedback1', 'Świetnie! Wszystkie odpowiedzi są poprawne! 👍', 'success');
+            } else {
+                showFeedback('feedback1', `Masz ${correctCount} z ${Object.keys(answers).length} poprawnych odpowiedzi. Spróbuj jeszcze raz!`, 'error');
+            }
+        }
+
+        function checkTask2() {
+            const highlighted = document.querySelectorAll('.highlighted-feeling').length;
+            const total = document.querySelectorAll('.highlight-word[data-type="feeling"]').length;
+            if (highlighted === total) {
+                showFeedback('feedback2', `Doskonale! Znalazłeś wszystkie ${total} słów! ❤️`, 'success');
+            } else {
+                showFeedback('feedback2', `Znalazłeś ${highlighted} z ${total} słów. Szukaj dalej!`, 'error');
+            }
+        }
+
+        function checkTask3() {
+            const highlighted = document.querySelectorAll('.highlighted-activity').length;
+            const total = document.querySelectorAll('.highlight-word[data-type="activity"]').length;
+            if (highlighted === total) {
+                showFeedback('feedback3', `Super! Znalazłeś wszystkie ${total} aktywności! 🎨`, 'success');
+            } else {
+                showFeedback('feedback3', `Znalazłeś ${highlighted} z ${total} aktywności. Szukaj dalej!`, 'error');
+            }
+        }
+
+        function setupDragAndDrop() {
+            document.querySelectorAll('.draggable-item').forEach(item => {
+                item.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', e.target.textContent));
+            });
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+                zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+                zone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    const itemText = e.dataTransfer.getData('text/plain');
+                    const originalItem = Array.from(document.querySelectorAll('#dragItems .draggable-item')).find(i => i.textContent === itemText);
+                    if (originalItem) zone.appendChild(originalItem);
+                });
+            });
+        }
+
+        function checkTask4() {
+            const correctAnswers = {
+                alex: ['football', 'pizza', 'action movies', 'rock music'],
+                mia: ['draw pictures', 'salad', 'comedies', 'pop music']
+            };
+            let allCorrect = true;
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                const person = zone.dataset.person;
+                zone.querySelectorAll('.draggable-item').forEach(item => {
+                    if (!correctAnswers[person].includes(item.textContent)) {
+                        allCorrect = false;
+                    }
+                });
+            });
+            const itemsLeft = document.querySelectorAll('#dragItems .draggable-item').length;
+            if (itemsLeft === 0 && allCorrect) {
+                showFeedback('feedback4', 'Perfekcyjnie! Wiesz, co kto lubi!', 'success');
+            } else {
+                showFeedback('feedback4', 'Coś się nie zgadza. Sprawdź w tekście i spróbuj jeszcze raz!', 'error');
+            }
+        }
+
+        function checkTask5() {
+            const answers = { g1: 'loves', g2: "doesn't like", g3: 'are', g4: 'likes', g5: 'hates', g6: "don't like" };
+            let correctCount = 0;
+            Object.keys(answers).forEach(id => {
+                const input = document.getElementById(id);
+                if (input.value.toLowerCase().trim() === answers[id]) {
+                    correctCount++;
+                    input.style.borderColor = '#4caf50';
+                } else {
+                    input.style.borderColor = '#f44336';
+                }
+            });
+            if (correctCount === Object.keys(answers).length) {
+                showFeedback('feedback5', 'Gramatyka opanowana! Wszystko poprawnie!', 'success');
+            } else {
+                showFeedback('feedback5', `Masz ${correctCount} z ${Object.keys(answers).length} poprawnych odpowiedzi. Pamiętaj o końcówce "-s" dla he/she/it!`, 'error');
+            }
+        }
+        
+        function checkTask6() {
+            showFeedback('feedback6', 'Świetna robota! Ukończyłeś lekcję! 🎉', 'success');
+            document.querySelector('#task6 .btn-check').disabled = true;
+            alert('Gratulacje! Teraz potrafisz mówić o tym, co lubisz i czego nie lubisz po angielsku!');
+        }
+
+        function showAnswers() {
+            alert("Odpowiedzi:\nTask 1: 1-B, 2-C, 3-B, 4-A, 5-B, 6-C\nTask 4: Alex lubi football, pizza, action movies, rock music. Mia lubi draw pictures, salad, comedies, pop music.\nTask 5: 1. loves, 2. doesn't like, 3. are, 4. likes, 5. hates, 6. don't like");
+        }
+    </script>
+</body>
+</html>

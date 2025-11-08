@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countries and Languages - Around the World!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #48c9b0 0%, #5dade2 50%, #af7ac5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .title {
+            text-align: center;
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: wave 3s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        
+        .world-map {
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .world-map::before {
+            content: '🌍';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .countries-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .country-card {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .country-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .country-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+        
+        .flag-container {
+            width: 80px;
+            height: 60px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .country-card:hover .flag-container {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .country-info {
+            flex: 1;
+        }
+        
+        .country-name {
+            font-size: 1.8em;
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .country-native {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .language-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+            position: relative;
+        }
+        
+        .language-label {
+            font-size: 0.9em;
+            color: #5d6d7e;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .language-name {
+            font-size: 1.4em;
+            color: #34495e;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hello-bubble {
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 20px;
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #e74c3c;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            animation: bounce 2s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(0.9) rotate(5deg); }
+        }
+        
+        .flying-plane {
+            position: fixed;
+            font-size: 3em;
+            animation: fly 15s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        @keyframes fly {
+            from {
+                left: -100px;
+                transform: translateY(0) rotate(0deg);
+            }
+            to {
+                left: 100%;
+                transform: translateY(-50px) rotate(10deg);
+            }
+        }
+        
+        .sparkle-star {
+            position: absolute;
+            color: #f1c40f;
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .greeting-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-align: center;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .greeting-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .greeting-text {
+            font-size: 3em;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            animation: wave 0.5s ease-in-out infinite alternate;
+        }
+        
+        .close-popup {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .close-popup:hover {
+            transform: scale(1.1);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.show {
+            display: block;
+        }
+        
+        .speaker-icon {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 2em;
+            cursor: pointer;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="flying-plane" style="top: 20%; animation-delay: 0s;">✈️</div>
+    <div class="flying-plane" style="top: 60%; animation-delay: 7s;">🚁</div>
+    
+    <div class="container">
+        <h1 class="title">Around the World! 🌎</h1>
+        
+        <div class="world-map">
+            <div class="sparkle-star" style="top: 20%; left: 10%; font-size: 1.5em;">⭐</div>
+            <div class="sparkle-star" style="top: 40%; right: 20%; font-size: 2em; animation-delay: 0.5s;">✨</div>
+            <div class="sparkle-star" style="bottom: 30%; left: 30%; font-size: 1.8em; animation-delay: 1s;">⭐</div>
+            
+            <div class="countries-wrapper">
+                <div class="country-card" onclick="showGreeting('¡Hola!', 'Spain', 'es')">
+                    <div class="hello-bubble">¡Hola!</div>
+                    <div class="country-header">
+                        <div class="flag-container">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="100" height="25" fill="#c60b1e"/>
+                                <rect x="0" y="25" width="100" height="50" fill="#ffc400"/>
+                                <rect x="0" y="75" width="100" height="25" fill="#c60b1e"/>
+                            </svg>
+                        </div>
+                        <div class="country-info">
+                            <div class="country-name">Spain</div>
+                            <div class="country-native">Hiszpania</div>
+                        </div>
+                    </div>
+                    <div class="language-section">
+                        <div class="language-label">Narodowość:</div>
+                        <div class="language-name">
+                            Spanish
+                            <span style="color: #7f8c8d; font-size: 0.8em;">(Hiszpan)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="country-card" onclick="showGreeting('Hello!', 'USA', 'en-US')">
+                    <div class="hello-bubble">Hello!</div>
+                    <div class="country-header">
+                        <div class="flag-container">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="100" height="100" fill="#b22234"/>
+                                <rect x="0" y="8" width="100" height="8" fill="#fff"/>
+                                <rect x="0" y="24" width="100" height="8" fill="#fff"/>
+                                <rect x="0" y="40" width="100" height="8" fill="#fff"/>
+                                <rect x="0" y="56" width="100" height="8" fill="#fff"/>
+                                <rect x="0" y="72" width="100" height="8" fill="#fff"/>
+                                <rect x="0" y="88" width="100" height="8" fill="#fff"/>
+                                <rect x="0" y="0" width="40" height="56" fill="#3c3b6e"/>
+                                <text x="20" y="30" font-size="20" text-anchor="middle" fill="#fff">★</text>
+                            </svg>
+                        </div>
+                        <div class="country-info">
+                            <div class="country-name">the USA</div>
+                            <div class="country-native">Stany Zjednoczone</div>
+                        </div>
+                    </div>
+                    <div class="language-section">
+                        <div class="language-label">Narodowość:</div>
+                        <div class="language-name">
+                            American
+                            <span style="color: #7f8c8d; font-size: 0.8em;">(Amerykanin)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="country-card" onclick="showGreeting('Ciao!', 'Italy', 'it')">
+                    <div class="hello-bubble">Ciao!</div>
+                    <div class="country-header">
+                        <div class="flag-container">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="33" height="100" fill="#009246"/>
+                                <rect x="33" y="0" width="34" height="100" fill="#fff"/>
+                                <rect x="67" y="0" width="33" height="100" fill="#ce2b37"/>
+                            </svg>
+                        </div>
+                        <div class="country-info">
+                            <div class="country-name">Italy</div>
+                            <div class="country-native">Włochy</div>
+                        </div>
+                    </div>
+                    <div class="language-section">
+                        <div class="language-label">Narodowość:</div>
+                        <div class="language-name">
+                            Italian
+                            <span style="color: #7f8c8d; font-size: 0.8em;">(Włoch)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="country-card" onclick="showGreeting('こんにちは!', 'Japan', 'ja')">
+                    <div class="hello-bubble">こんにちは!</div>
+                    <div class="country-header">
+                        <div class="flag-container">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="100" height="100" fill="#fff"/>
+                                <circle cx="50" cy="50" r="20" fill="#bc002d"/>
+                            </svg>
+                        </div>
+                        <div class="country-info">
+                            <div class="country-name">Japan</div>
+                            <div class="country-native">Japonia</div>
+                        </div>
+                    </div>
+                    <div class="language-section">
+                        <div class="language-label">Narodowość:</div>
+                        <div class="language-name">
+                            Japanese
+                            <span style="color: #7f8c8d; font-size: 0.8em;">(Japończyk)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="country-card" onclick="showGreeting('Hello!', 'Great Britain', 'en-GB')">
+                    <div class="hello-bubble">Hello!</div>
+                    <div class="country-header">
+                        <div class="flag-container">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="100" height="100" fill="#012169"/>
+                                <path d="M 0 0 L 100 100 M 100 0 L 0 100" stroke="#fff" stroke-width="10"/>
+                                <path d="M 0 0 L 100 100 M 100 0 L 0 100" stroke="#c8102e" stroke-width="6"/>
+                                <path d="M 50 0 L 50 100 M 0 50 L 100 50" stroke="#fff" stroke-width="16"/>
+                                <path d="M 50 0 L 50 100 M 0 50 L 100 50" stroke="#c8102e" stroke-width="10"/>
+                            </svg>
+                        </div>
+                        <div class="country-info">
+                            <div class="country-name">Great Britain</div>
+                            <div class="country-native">Wielka Brytania</div>
+                        </div>
+                    </div>
+                    <div class="language-section">
+                        <div class="language-label">Narodowość:</div>
+                        <div class="language-name">
+                            British
+                            <span style="color: #7f8c8d; font-size: 0.8em;">(Brytyjczyk)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="country-card" onclick="showGreeting('Γεια σας!', 'Greece', 'el')">
+                    <div class="hello-bubble">Γεια σας!</div>
+                    <div class="country-header">
+                        <div class="flag-container">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="100" height="100" fill="#0d5eaf"/>
+                                <rect x="0" y="11" width="100" height="11" fill="#fff"/>
+                                <rect x="0" y="33" width="100" height="11" fill="#fff"/>
+                                <rect x="0" y="55" width="100" height="11" fill="#fff"/>
+                                <rect x="0" y="77" width="100" height="11" fill="#fff"/>
+                                <rect x="0" y="0" width="40" height="44" fill="#0d5eaf"/>
+                                <rect x="17" y="0" width="6" height="44" fill="#fff"/>
+                                <rect x="0" y="19" width="40" height="6" fill="#fff"/>
+                            </svg>
+                        </div>
+                        <div class="country-info">
+                            <div class="country-name">Greece</div>
+                            <div class="country-native">Grecja</div>
+                        </div>
+                    </div>
+                    <div class="language-section">
+                        <div class="language-label">Narodowość:</div>
+                        <div class="language-name">
+                            Greek
+                            <span style="color: #7f8c8d; font-size: 0.8em;">(Grek)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="country-card" onclick="showGreeting('Cześć!', 'Poland', 'pl')">
+                    <div class="hello-bubble">Cześć!</div>
+                    <div class="country-header">
+                        <div class="flag-container">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="0" y="0" width="100" height="50" fill="#fff"/>
+                                <rect x="0" y="50" width="100" height="50" fill="#dc143c"/>
+                            </svg>
+                        </div>
+                        <div class="country-info">
+                            <div class="country-name">Poland</div>
+                            <div class="country-native">Polska</div>
+                        </div>
+                    </div>
+                    <div class="language-section">
+                        <div class="language-label">Narodowość:</div>
+                        <div class="language-name">
+                            Polish
+                            <span style="color: #7f8c8d; font-size: 0.8em;">(Polak)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <div class="greeting-popup" id="greetingPopup">
+        <div class="greeting-text" id="greetingText">Hello!</div>
+        <p style="font-size: 1.5em; color: #34495e; margin-bottom: 20px;">
+            Welcome to <span id="countryName" style="font-weight: bold; color: #3498db;">Country</span>!
+        </p>
+        <div class="speaker-icon" onclick="speakGreeting()">🔊</div>
+        <button class="close-popup" onclick="closeGreeting()">OK! 👍</button>
+    </div>
+    
+    <script>
+        let currentGreeting = '';
+        let currentLanguage = '';
+        
+        function showGreeting(greeting, country, language) {
+            const popup = document.getElementById('greetingPopup');
+            const overlay = document.getElementById('overlay');
+            const greetingText = document.getElementById('greetingText');
+            const countryName = document.getElementById('countryName');
+            
+            currentGreeting = greeting;
+            currentLanguage = language;
+            
+            greetingText.textContent = greeting;
+            countryName.textContent = country;
+            
+            overlay.classList.add('show');
+            popup.classList.add('show');
+            
+            // Dodaj konfetti
+            createConfetti();
+            
+            // Automatycznie odtwórz powitanie
+            setTimeout(() => speakGreeting(), 500);
+        }
+        
+        function speakGreeting() {
+            if ('speechSynthesis' in window) {
+                // Zatrzymaj poprzednie odtwarzanie
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(currentGreeting);
+                utterance.lang = currentLanguage;
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                utterance.volume = 1.0;
+                
+                // Poczekaj na załadowanie głosów
+                if (speechSynthesis.getVoices().length === 0) {
+                    speechSynthesis.addEventListener('voiceschanged', () => {
+                        setVoiceForLanguage(utterance, currentLanguage);
+                        window.speechSynthesis.speak(utterance);
+                    }, {once: true});
+                } else {
+                    setVoiceForLanguage(utterance, currentLanguage);
+                    window.speechSynthesis.speak(utterance);
+                }
+                
+                // Animacja ikony głośnika
+                const speaker = document.querySelector('.speaker-icon');
+                speaker.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    speaker.style.transform = 'scale(1)';
+                }, 300);
+            }
+        }
+        
+        function setVoiceForLanguage(utterance, language) {
+            const voices = speechSynthesis.getVoices();
+            
+            // Znajdź głos dla danego języka
+            const voice = voices.find(v => v.lang.startsWith(language)) || 
+                         voices.find(v => v.lang.includes(language.split('-')[0]));
+            
+            if (voice) {
+                utterance.voice = voice;
+            }
+        }
+        
+        function closeGreeting() {
+            const popup = document.getElementById('greetingPopup');
+            const overlay = document.getElementById('overlay');
+            
+            // Zatrzymaj mowę
+            window.speechSynthesis.cancel();
+            
+            popup.classList.remove('show');
+            overlay.classList.remove('show');
+        }
+        
+        function createConfetti() {
+            const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c'];
+            
+            for(let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.zIndex = '1001';
+                confetti.style.pointerEvents = 'none';
+                
+                document.body.appendChild(confetti);
+                
+                const duration = Math.random() * 3 + 2;
+                const xMovement = (Math.random() - 0.5) * 200;
+                const rotation = Math.random() * 360;
+                
+                confetti.animate([
+                    { 
+                        transform: 'translateY(0) translateX(0) rotate(0deg)',
+                        opacity: 1
+                    },
+                    { 
+                        transform: `translateY(100vh) translateX(${xMovement}px) rotate(${rotation}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+                
+                setTimeout(() => confetti.remove(), duration * 1000);
+            }
+        }
+        
+        // Animacja powitalna
+        window.addEventListener('load', () => {
+            const cards = document.querySelectorAll('.country-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+            
+            // Wczytaj głosy TTS
+            if ('speechSynthesis' in window) {
+                speechSynthesis.getVoices();
+            }
+        });
+        
+        // Dodaj losowe gwiazdki
+        setInterval(() => {
+            const star = document.createElement('div');
+            star.className = 'sparkle-star';
+            star.textContent = '✨';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.fontSize = Math.random() * 1.5 + 1 + 'em';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.querySelector('.world-map').appendChild(star);
+            
+            setTimeout(() => star.remove(), 3000);
+        }, 2000);
+    </script>
+</body>
+</html>

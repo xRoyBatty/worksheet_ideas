@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Człowiek Unit 1 - Trening Kompletny</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .mode-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .mode-btn {
+            padding: 20px;
+            border: 3px solid #667eea;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .mode-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .mode-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .exercise-area {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .exercise-area.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid #667eea;
+        }
+        
+        .question-text {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .input-area {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.3em;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .option-btn {
+            padding: 20px;
+            border: 3px solid #667eea;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .option-btn:hover {
+            background: #f0f4ff;
+            transform: scale(1.05);
+        }
+        
+        .option-btn.correct {
+            background: #4ade80;
+            border-color: #22c55e;
+            color: white;
+        }
+        
+        .option-btn.incorrect {
+            background: #f87171;
+            border-color: #ef4444;
+            color: white;
+        }
+        
+        .check-btn {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .check-btn:hover {
+            background: #764ba2;
+            transform: scale(1.02);
+        }
+        
+        .check-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #4ade80;
+            color: white;
+            display: block;
+        }
+        
+        .feedback.incorrect {
+            background: #f87171;
+            color: white;
+            display: block;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e5e7eb;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4ade80 0%, #22c55e 100%);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .final-score {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            border-radius: 15px;
+            color: white;
+            margin: 20px 0;
+        }
+        
+        .final-score h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .final-score p {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .restart-btn {
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .skip-btn {
+            padding: 10px 20px;
+            background: #94a3b8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+        
+        .audio-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .audio-btn {
+            padding: 15px 30px;
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .audio-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .audio-btn.recording {
+            background: #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .recording-area {
+            background: #fef3c7;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #fbbf24;
+        }
+        
+        .recording-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .playback-btn {
+            padding: 12px 25px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .playback-btn:hover {
+            background: #2563eb;
+        }
+        
+        .playback-btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+        
+        .translation-hint {
+            background: #e0e7ff;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-style: italic;
+            color: #4c1d95;
+        }
+        
+        .sentence-display {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 1.4em;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+        
+        .listen-btn {
+            padding: 12px 25px;
+            background: #fbbf24;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s;
+        }
+        
+        .listen-btn:hover {
+            background: #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👤 Człowiek Unit 1</h1>
+        <p class="subtitle">Vocabulary 1c + Everyday English 1g - Trening Kompletny</p>
+        
+        <div class="mode-selector" id="modeSelector">
+            <button class="mode-btn" data-mode="vocab-pl-en">
+                📚 Słówka PL→EN
+            </button>
+            <button class="mode-btn" data-mode="vocab-en-pl">
+                📚 Słówka EN→PL
+            </button>
+            <button class="mode-btn" data-mode="pronunciation">
+                🎤 Ćwiczenia Wymowy
+            </button>
+            <button class="mode-btn" data-mode="phrases-complete">
+                💬 Uzupełnij zwroty
+            </button>
+            <button class="mode-btn" data-mode="phrases-translate">
+                💬 Tłumacz zwroty
+            </button>
+            <button class="mode-btn" data-mode="sentence-practice">
+                🗣️ Zdania pełne
+            </button>
+            <button class="mode-btn" data-mode="mixed-test">
+                🎯 Test Mieszany
+            </button>
+        </div>
+        
+        <div class="exercise-area" id="exerciseArea">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="currentQuestion">0</div>
+                    <div class="stat-label">Pytanie</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="correctAnswers">0</div>
+                    <div class="stat-label">Poprawne</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="accuracy">0%</div>
+                    <div class="stat-label">Celność</div>
+                </div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+            
+            <div id="questionContainer"></div>
+            
+            <div class="final-score" id="finalScore" style="display: none;">
+                <h2>🎉 Gratulacje!</h2>
+                <p id="finalScoreText"></p>
+                <p id="finalMessage"></p>
+                <button class="restart-btn" onclick="location.reload()">🔄 Rozpocznij ponownie</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const vocabulary = {
+            "beard": {"pl": "broda"},
+            "blonde hair": {"pl": "włosy blond"},
+            "blue eyes": {"pl": "niebieskie oczy"},
+            "curly hair": {"pl": "kręcone włosy"},
+            "ears": {"pl": "uszy"},
+            "friendly": {"pl": "przyjazny"},
+            "long hair": {"pl": "długie włosy"},
+            "naughty": {"pl": "niegrzeczny"},
+            "noisy": {"pl": "hałaśliwy"},
+            "quiet": {"pl": "cichy"},
+            "short hair": {"pl": "krótkie włosy"},
+            "sporty": {"pl": "wysportowany"},
+            "straight hair": {"pl": "proste włosy"}
+        };
+        
+        const grammarStructures = [
+            {"en": "I'm", "pl": "Jestem"},
+            {"en": "I've got", "pl": "Mam"},
+            {"en": "She's", "pl": "Ona jest"},
+            {"en": "He's", "pl": "On jest"},
+            {"en": "She has got", "pl": "Ona ma"},
+            {"en": "He has got", "pl": "On ma"},
+            {"en": "They are", "pl": "Oni są"},
+            {"en": "They have got", "pl": "Oni mają"}
+        ];
+        
+        const fullSentences = [
+            {
+                "en": "What do you look like?",
+                "pl": "Jak wyglądasz?"
+            },
+            {
+                "en": "I've got long curly hair, ears, and brown eyes.",
+                "pl": "Mam długie kręcone włosy, uszy i brązowe oczy."
+            },
+            {
+                "en": "What does Kasia look like?",
+                "pl": "Jak wygląda Kasia?"
+            },
+            {
+                "en": "Kasia has got straight hair, green eyes.",
+                "pl": "Kasia ma proste włosy, zielone oczy."
+            },
+            {
+                "en": "What do they look like?",
+                "pl": "Jak oni wyglądają?"
+            },
+            {
+                "en": "They have got a beard, short hair, pink eyes.",
+                "pl": "Oni mają brodę, krótkie włosy, różowe oczy."
+            },
+            {
+                "en": "What are you like?",
+                "pl": "Jaka jesteś?"
+            },
+            {
+                "en": "What is she like?",
+                "pl": "Jaka ona jest?"
+            },
+            {
+                "en": "What are they like?",
+                "pl": "Jacy oni są?"
+            }
+        ];
+        
+const phrases = [
+    {
+        "en": "Can I introduce Emma?",
+        "pl": "Czy mogę przedstawić ci Emma?"
+    },
+    {
+        "en": "Can I introduce Tom?", 
+        "pl": "Czy mogę przedstawić ci Toma?"
+    },
+    {
+        "en": "Good morning. I'm Lucy.",
+        "pl": "Dzień dobry. Jestem Lucy."
+    },
+    {
+        "en": "Good morning. I'm Ben.",
+        "pl": "Dzień dobry. Jestem Ben."
+    },
+    {
+        "en": "Hello. My name's Anna and this is Sam.",
+        "pl": "Cześć. Mam na imię Anna, a to jest Sam."
+    },
+    {
+        "en": "Hello. My name's Jack and this is Grace.",
+        "pl": "Cześć. Mam na imię Jack, a to jest Grace."
+    },
+    {
+        "en": "Pleased to meet you.",
+        "pl": "Miło mi cię poznać."
+    }
+];
+
+        
+        let currentMode = null;
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let correctCount = 0;
+        let totalAttempts = 0;
+        let userAnswer = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let userRecording = null;
+        let synth = window.speechSynthesis;
+        
+        // Mode selection
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentMode = this.dataset.mode;
+                startExercise();
+            });
+        });
+        
+        function startExercise() {
+            document.getElementById('exerciseArea').classList.add('active');
+            currentQuestionIndex = 0;
+            correctCount = 0;
+            totalAttempts = 0;
+            
+            generateQuestions();
+            showQuestion();
+        }
+        
+        function generateQuestions() {
+            questions = [];
+            const vocabEntries = Object.entries(vocabulary);
+            
+            switch(currentMode) {
+                case 'vocab-pl-en':
+                    vocabEntries.forEach(([en, data]) => {
+                        questions.push({
+                            type: 'multiple-choice',
+                            question: `Jak przetłumaczyć: <strong>${data.pl}</strong>?`,
+                            correctAnswer: en,
+                            options: getRandomOptions(en, vocabEntries.map(v => v[0]))
+                        });
+                    });
+                    break;
+                    
+                case 'vocab-en-pl':
+                    vocabEntries.forEach(([en, data]) => {
+                        questions.push({
+                            type: 'multiple-choice',
+                            question: `Co oznacza: <strong>${en}</strong>?`,
+                            correctAnswer: data.pl,
+                            options: getRandomOptions(data.pl, vocabEntries.map(v => v[1].pl)),
+                            audioText: en
+                        });
+                    });
+                    break;
+                    
+                case 'pronunciation':
+                    // Grammar structures
+                    grammarStructures.forEach(structure => {
+                        questions.push({
+                            type: 'pronunciation',
+                            sentence: structure.en,
+                            translation: structure.pl
+                        });
+                    });
+                    
+                    // Full sentences
+                    fullSentences.forEach(sentence => {
+                        questions.push({
+                            type: 'pronunciation',
+                            sentence: sentence.en,
+                            translation: sentence.pl
+                        });
+                    });
+                    
+                    // Phrases
+                    phrases.forEach(phrase => {
+                        questions.push({
+                            type: 'pronunciation',
+                            sentence: phrase.en,
+                            translation: phrase.pl
+                        });
+                    });
+                    break;
+                    
+                case 'phrases-complete':
+                    phrases.forEach(phrase => {
+                        const words = phrase.en.split(' ');
+                        const blankIndex = Math.floor(Math.random() * words.length);
+                        const blankWord = words[blankIndex];
+                        const questionText = words.map((w, i) => i === blankIndex ? '<strong>_____</strong>' : w).join(' ');
+                        
+                        questions.push({
+                            type: 'input',
+                            question: `Uzupełnij zwrot:<br>${questionText}<br><small>${phrase.pl}</small>`,
+                            correctAnswer: blankWord.replace(/[.?]/g, '').toLowerCase(),
+                            audioText: phrase.en
+                        });
+                    });
+                    break;
+                    
+                case 'phrases-translate':
+                    phrases.forEach(phrase => {
+                        questions.push({
+                            type: 'input',
+                            question: `Przetłumacz na angielski:<br><strong>${phrase.pl}</strong>`,
+                            correctAnswer: phrase.en.toLowerCase(),
+                            audioText: phrase.en,
+                            acceptPartial: true
+                        });
+                    });
+                    break;
+                    
+                case 'sentence-practice':
+                    fullSentences.forEach(sentence => {
+                        questions.push({
+                            type: 'pronunciation',
+                            sentence: sentence.en,
+                            translation: sentence.pl
+                        });
+                    });
+                    break;
+                    
+                case 'mixed-test':
+                    // Vocabulary
+                    vocabEntries.slice(0, 5).forEach(([en, data]) => {
+                        questions.push({
+                            type: 'multiple-choice',
+                            question: `Co oznacza: <strong>${en}</strong>?`,
+                            correctAnswer: data.pl,
+                            options: getRandomOptions(data.pl, vocabEntries.map(v => v[1].pl)),
+                            audioText: en
+                        });
+                    });
+                    
+                    // Pronunciation
+                    [...grammarStructures.slice(0, 3), ...fullSentences.slice(0, 2)].forEach(item => {
+                        questions.push({
+                            type: 'pronunciation',
+                            sentence: item.en,
+                            translation: item.pl
+                        });
+                    });
+                    
+                    // Phrases
+                    phrases.slice(0, 2).forEach(phrase => {
+                        questions.push({
+                            type: 'input',
+                            question: `Przetłumacz: <strong>${phrase.pl}</strong>`,
+                            correctAnswer: phrase.en.toLowerCase(),
+                            audioText: phrase.en,
+                            acceptPartial: true
+                        });
+                    });
+                    break;
+            }
+            
+            shuffleArray(questions);
+        }
+        
+        function getRandomOptions(correct, allOptions, count = 4) {
+            const options = [correct];
+            const available = allOptions.filter(opt => opt !== correct);
+            
+            while(options.length < count && available.length > 0) {
+                const randomIndex = Math.floor(Math.random() * available.length);
+                options.push(available.splice(randomIndex, 1)[0]);
+            }
+            
+            return shuffleArray(options);
+        }
+        
+        function shuffleArray(array) {
+            for(let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function showQuestion() {
+            if(currentQuestionIndex >= questions.length) {
+                showFinalScore();
+                return;
+            }
+            
+            const question = questions[currentQuestionIndex];
+            const container = document.getElementById('questionContainer');
+            userAnswer = null;
+            userRecording = null;
+            
+            updateStats();
+            
+            let html = `<div class="question-card">`;
+            
+            if(question.type === 'pronunciation') {
+                html += `
+                    <div class="question-text">🎤 Powtórz zdanie po angielsku:</div>
+                    <div class="sentence-display">${question.sentence}</div>
+                    <div class="translation-hint">${question.translation}</div>
+                    
+                    <div class="audio-controls">
+                        <button class="audio-btn" onclick="playOriginal()">
+                            🔊 Posłuchaj oryginału
+                        </button>
+                    </div>
+                    
+                    <div class="recording-area">
+                        <p style="text-align: center; margin-bottom: 15px; font-weight: bold;">
+                            📱 Nagraj swoją wersję:
+                        </p>
+                        <div class="recording-controls">
+                            <button class="audio-btn" id="recordBtn" onclick="startRecording()">
+                                🎙️ Rozpocznij nagrywanie
+                            </button>
+                            <button class="playback-btn" id="playUserBtn" onclick="playUserRecording()" disabled>
+                                ▶️ Odtwórz moje nagranie
+                            </button>
+                            <button class="playback-btn" id="compareBtn" onclick="compareRecordings()" disabled>
+                                🔄 Porównaj oba
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `<div class="question-text">${question.question}</div>`;
+                
+                if(question.audioText) {
+                    html += `<button class="listen-btn" onclick="speakText('${escapeHtml(question.audioText)}')">🔊 Odsłuchaj</button>`;
+                }
+                
+                if(question.type === 'multiple-choice') {
+                    html += `<div class="options-grid">`;
+                    question.options.forEach(option => {
+                        html += `<button class="option-btn" onclick="selectOption('${escapeHtml(option)}')">${option}</button>`;
+                    });
+                    html += `</div>`;
+                } else if(question.type === 'input') {
+                    html += `<input type="text" class="input-area" id="userInput" placeholder="Wpisz odpowiedź...">`;
+                }
+            }
+            
+            html += `<div class="feedback" id="feedback"></div>`;
+            
+            if(question.type !== 'pronunciation') {
+                html += `<button class="check-btn" onclick="checkAnswer()">Sprawdź odpowiedź</button>`;
+            } else {
+                html += `<button class="check-btn" onclick="nextQuestion()">Przejdź dalej</button>`;
+            }
+            
+            html += `<button class="skip-btn" onclick="skipQuestion()">Pomiń</button>
+            </div>`;
+            
+            container.innerHTML = html;
+            
+            if(question.type === 'input') {
+                document.getElementById('userInput').focus();
+                document.getElementById('userInput').addEventListener('keypress', function(e) {
+                    if(e.key === 'Enter') checkAnswer();
+                });
+            }
+        }
+        
+        function speakText(text) {
+            if(synth.speaking) {
+                synth.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            synth.speak(utterance);
+        }
+        
+        function playOriginal() {
+            const question = questions[currentQuestionIndex];
+            speakText(question.sentence);
+        }
+        
+        async function startRecording() {
+            const recordBtn = document.getElementById('recordBtn');
+            
+            if(mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                recordBtn.textContent = '🎙️ Rozpocznij nagrywanie';
+                recordBtn.classList.remove('recording');
+                return;
+            }
+            
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioChunks = [];
+                mediaRecorder = new MediaRecorder(stream);
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    userRecording = URL.createObjectURL(audioBlob);
+                    document.getElementById('playUserBtn').disabled = false;
+                    document.getElementById('compareBtn').disabled = false;
+                    
+                    stream.getTracks().forEach(track => track.stop());
+                };
+                
+                mediaRecorder.start();
+                recordBtn.textContent = '⏹️ Zatrzymaj nagrywanie';
+                recordBtn.classList.add('recording');
+                
+            } catch(err) {
+                alert('Nie można uzyskać dostępu do mikrofonu. Sprawdź uprawnienia przeglądarki.');
+            }
+        }
+        
+        function playUserRecording() {
+            if(userRecording) {
+                const audio = new Audio(userRecording);
+                audio.play();
+            }
+        }
+        
+        function compareRecordings() {
+            playOriginal();
+            setTimeout(() => {
+                playUserRecording();
+            }, 2000);
+        }
+        
+        function selectOption(option) {
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.style.background = 'white';
+                btn.style.color = '#667eea';
+            });
+            
+            event.target.style.background = '#667eea';
+            event.target.style.color = 'white';
+            userAnswer = option;
+        }
+        
+        function checkAnswer() {
+            const question = questions[currentQuestionIndex];
+            const feedback = document.getElementById('feedback');
+            
+            if(question.type === 'input') {
+                userAnswer = document.getElementById('userInput').value.trim().toLowerCase();
+            }
+            
+            if(!userAnswer) {
+                alert('Proszę wybrać lub wpisać odpowiedź!');
+                return;
+            }
+            
+            totalAttempts++;
+            let isCorrect = false;
+            
+            if(question.acceptPartial) {
+                const correctWords = question.correctAnswer.toLowerCase().split(' ');
+                const userWords = userAnswer.toLowerCase().split(' ');
+                const matchCount = correctWords.filter(word => userWords.includes(word)).length;
+                isCorrect = matchCount >= correctWords.length * 0.7;
+            } else {
+                isCorrect = userAnswer.toLowerCase() === question.correctAnswer.toLowerCase();
+            }
+            
+            if(isCorrect) {
+                correctCount++;
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✅ Świetnie! Prawidłowa odpowiedź!';
+                
+                if(question.type === 'multiple-choice') {
+                    document.querySelectorAll('.option-btn').forEach(btn => {
+                        if(btn.textContent === question.correctAnswer) {
+                            btn.classList.add('correct');
+                        }
+                    });
+                }
+                
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    showQuestion();
+                }, 1500);
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `❌ Niepoprawnie. Prawidłowa odpowiedź to: ${question.correctAnswer}`;
+                
+                if(question.type === 'multiple-choice') {
+                    document.querySelectorAll('.option-btn').forEach(btn => {
+                        if(btn.textContent === userAnswer) {
+                            btn.classList.add('incorrect');
+                        }
+                        if(btn.textContent === question.correctAnswer) {
+                            btn.classList.add('correct');
+                        }
+                    });
+                }
+                
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    showQuestion();
+                }, 3000);
+            }
+        }
+        
+        function nextQuestion() {
+            totalAttempts++;
+            correctCount++;
+            currentQuestionIndex++;
+            showQuestion();
+        }
+        
+        function skipQuestion() {
+            totalAttempts++;
+            currentQuestionIndex++;
+            showQuestion();
+        }
+        
+        function updateStats() {
+            document.getElementById('currentQuestion').textContent = `${currentQuestionIndex + 1}/${questions.length}`;
+            document.getElementById('correctAnswers').textContent = correctCount;
+            
+            const accuracy = totalAttempts > 0 ? Math.round((correctCount / totalAttempts) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+            
+            const progress = Math.round((currentQuestionIndex / questions.length) * 100);
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = progress + '%';
+            progressFill.textContent = progress + '%';
+        }
+        
+        function showFinalScore() {
+            document.getElementById('questionContainer').style.display = 'none';
+            const finalScore = document.getElementById('finalScore');
+            finalScore.style.display = 'block';
+            
+            const percentage = Math.round((correctCount / totalAttempts) * 100);
+            document.getElementById('finalScoreText').textContent = 
+                `Poprawne odpowiedzi: ${correctCount}/${totalAttempts} (${percentage}%)`;
+            
+            let message = '';
+            if(percentage >= 90) {
+                message = '🌟 DOSKONALE! Temat opanowany perfekcyjnie!';
+                finalScore.style.background = 'linear-gradient(135deg, #4ade80 0%, #22c55e 100%)';
+            } else if(percentage >= 75) {
+                message = '👍 Bardzo dobrze! Jeszcze kilka powtórek i będzie idealnie!';
+                finalScore.style.background = 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)';
+            } else if(percentage >= 60) {
+                message = '💪 Dobrze! Spróbuj jeszcze raz, aby utrwalić wiedzę.';
+                finalScore.style.background = 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)';
+            } else {
+                message = '📚 Warto powtórzyć materiał i spróbować ponownie!';
+                finalScore.style.background = 'linear-gradient(135deg, #f87171 0%, #ef4444 100%)';
+            }
+            
+            document.getElementById('finalMessage').textContent = message;
+        }
+        
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+    </script>
+</body>
+</html>

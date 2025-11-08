@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A1 ESL Lesson - Transportation & Work (Improved)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .subtitle {
+            font-size: 1.3em;
+            color: #7f8c8d;
+            font-weight: 400;
+        }
+
+        .section {
+            margin: 50px 0;
+            padding: 35px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 6px solid #667eea;
+        }
+
+        .section-title {
+            font-size: 1.9em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2em;
+            color: #e74c3c;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .activity {
+            margin: 30px 0;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .activity-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 600;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .instruction {
+            background: #e8f4f8;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .vocab-card {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+
+        .vocab-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        .vocab-word {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .vocab-definition {
+            font-size: 0.95em;
+            color: #7f8c8d;
+            line-height: 1.5;
+        }
+
+        .exercise-box {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #ecf0f1;
+        }
+
+        .fill-blank {
+            display: inline-block;
+            min-width: 150px;
+            border-bottom: 2px solid #667eea;
+            margin: 0 5px;
+            padding: 2px 8px;
+        }
+
+        .word-box {
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .word-option {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 2px solid #ffc107;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .grammar-box {
+            background: #e8f5e9;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border: 3px solid #4caf50;
+        }
+
+        .grammar-rule {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .example {
+            background: white;
+            padding: 12px 18px;
+            margin: 8px 0;
+            border-left: 4px solid #4caf50;
+            font-style: italic;
+            color: #2c3e50;
+        }
+
+        .pronoun-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.15em;
+        }
+
+        .pronoun-table td {
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            text-align: center;
+        }
+
+        .pronoun-col {
+            background: #e3f2fd;
+            font-weight: 600;
+            color: #1976d2;
+            width: 40%;
+        }
+
+        .verb-col {
+            background: #f3e5f5;
+            font-weight: 600;
+            color: #7b1fa2;
+        }
+
+        .question-list {
+            counter-reset: question;
+            list-style: none;
+            padding: 0;
+        }
+
+        .question-list li {
+            counter-increment: question;
+            margin: 18px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            font-size: 1.1em;
+        }
+
+        .question-list li::before {
+            content: counter(question) ". ";
+            font-weight: 700;
+            color: #667eea;
+            margin-right: 8px;
+        }
+
+        .checkpoint {
+            background: #fff3e0;
+            border: 3px solid #ff9800;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .checkpoint-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #e65100;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkpoint-title::before {
+            content: "✓";
+            background: #ff9800;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+        }
+
+        .role-card {
+            background: white;
+            border: 3px solid #9c27b0;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .role-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .role-info {
+            font-size: 1.15em;
+            line-height: 2;
+        }
+
+        .role-label {
+            font-weight: 700;
+            color: #9c27b0;
+            min-width: 100px;
+            display: inline-block;
+        }
+
+        .answer-key {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        .answer-key-title {
+            font-weight: 700;
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .icon-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .icon-symbol {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .icon-word {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .icon-meaning {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        .writing-model {
+            background: #f3e5f5;
+            border: 3px solid #9c27b0;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .writing-line {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 12px 0;
+            font-size: 1.15em;
+        }
+
+        .writing-icon {
+            font-size: 1.8em;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 TRANSPORTATION & WORK 💼</h1>
+            <div class="subtitle">A1 English Lesson | 90 Minutes | Level: Beginner</div>
+        </div>
+
+        <!-- SECTION 1: WARM-UP -->
+        <div class="section">
+            <div class="section-title">📝 SECTION 1: WARM-UP (10 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Check what you already know</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 1A: About You</div>
+                <div class="instruction">Complete these sentences about YOU. Write your answers.</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>My name is <span class="fill-blank"></span></li>
+                        <li>I work in a <span class="fill-blank"></span></li>
+                        <li>I go to work by <span class="fill-blank"></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 1B: Transport Words</div>
+                <div class="instruction">Look at these transport pictures. Say the words you know.</div>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/33e7a5e7-1bbd-4239-a6fd-517b31857df5.png" alt="Car">
+                        <div class="vocab-word">?</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/ee0238aa-fb3f-4c86-bf99-6eda07191555.png" alt="Bus">
+                        <div class="vocab-word">?</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/4677b07c-9a45-4625-a916-df0e86cefc42.png" alt="Train">
+                        <div class="vocab-word">?</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/a706d9f7-69c1-4149-9a41-5171ea8b9f48.png" alt="Bicycle">
+                        <div class="vocab-word">?</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/1900a5d4-cb06-4252-8db0-5aa80d3ccf03.png" alt="Motorbike">
+                        <div class="vocab-word">?</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: VOCABULARY BLOCK 1 -->
+        <div class="section">
+            <div class="section-title">📚 SECTION 2: LEARN 5 TRANSPORT WORDS (15 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Learn and use 5 new words</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 2A: Study These 5 Words</div>
+                <div class="instruction">Look at the pictures. Read the words and meanings. REPEAT each word 3 times.</div>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/33e7a5e7-1bbd-4239-a6fd-517b31857df5.png" alt="Car">
+                        <div class="vocab-word">car</div>
+                        <div class="vocab-definition">a vehicle with 4 wheels for 1-5 people</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/ee0238aa-fb3f-4c86-bf99-6eda07191555.png" alt="Bus">
+                        <div class="vocab-word">bus</div>
+                        <div class="vocab-definition">a big vehicle for many people</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/4677b07c-9a45-4625-a916-df0e86cefc42.png" alt="Train">
+                        <div class="vocab-word">train</div>
+                        <div class="vocab-definition">a long vehicle on tracks</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/a706d9f7-69c1-4149-9a41-5171ea8b9f48.png" alt="Bicycle">
+                        <div class="vocab-word">bicycle</div>
+                        <div class="vocab-definition">a vehicle with 2 wheels, you use legs</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/1900a5d4-cb06-4252-8db0-5aa80d3ccf03.png" alt="Motorbike">
+                        <div class="vocab-word">motorbike</div>
+                        <div class="vocab-definition">a fast vehicle with 2 wheels + engine</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 2B: Memory Check (60 seconds, NO NOTES!)</div>
+                <div class="instruction">Teacher says the meaning. You say the word. Example: Teacher says "a big vehicle for many people" → You say "bus"</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>A long vehicle on tracks = <span class="fill-blank"></span></li>
+                        <li>A vehicle with 4 wheels for 1-5 people = <span class="fill-blank"></span></li>
+                        <li>A fast vehicle with 2 wheels and engine = <span class="fill-blank"></span></li>
+                        <li>A vehicle with 2 wheels, you use legs = <span class="fill-blank"></span></li>
+                        <li>A big vehicle for many people = <span class="fill-blank"></span></li>
+                    </ul>
+                </div>
+                <div class="checkpoint">
+                    <div class="checkpoint-title">SUCCESS CHECK</div>
+                    <p>✓ You need 4 out of 5 correct to continue. If you get 3 or less, study the words again!</p>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 2C: Use the Words</div>
+                <div class="instruction">Complete these sentences with YOUR information. Use the 5 words: car, bus, train, bicycle, motorbike</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>I go to work by <span class="fill-blank"></span></li>
+                        <li>My friend has a <span class="fill-blank"></span></li>
+                        <li>I can see a <span class="fill-blank"></span> from my window.</li>
+                        <li>I want to buy a <span class="fill-blank"></span></li>
+                        <li>In my city, the <span class="fill-blank"></span> is very expensive.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: VOCABULARY BLOCK 2 -->
+        <div class="section">
+            <div class="section-title">📚 SECTION 3: LEARN 5 MORE WORDS (15 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Now you know 10 transport words!</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 3A: Study 5 More Words</div>
+                <div class="instruction">Look, read, and REPEAT 3 times.</div>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/ba80c0b5-7199-4bbe-b4cf-e404d1457b64.png" alt="Plane">
+                        <div class="vocab-word">plane</div>
+                        <div class="vocab-definition">a vehicle that flies in the sky</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/9f6b321c-d8c5-4bf5-8611-f42f0e18c7b4.png" alt="Van">
+                        <div class="vocab-word">van</div>
+                        <div class="vocab-definition">a big car for carrying things</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/500ead7e-8bc3-42e7-b7ec-37e65487f860.png" alt="Lorry">
+                        <div class="vocab-word">lorry</div>
+                        <div class="vocab-definition">a very big vehicle for transporting goods</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/a84b15ae-6663-476e-b48e-3bbabdf95440.png" alt="Scooter">
+                        <div class="vocab-word">scooter</div>
+                        <div class="vocab-definition">a small vehicle with 2 wheels + platform</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/9e8a2906-f9f3-494e-9728-cf800b62a848.png" alt="Helicopter">
+                        <div class="vocab-word">helicopter</div>
+                        <div class="vocab-definition">a flying vehicle with rotating blades</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 3B: Test ALL 10 Words (90 seconds)</div>
+                <div class="instruction">Match the meaning to the correct word. Write the word on the line.</div>
+                <div class="word-box">
+                    <span class="word-option">helicopter</span>
+                    <span class="word-option">scooter</span>
+                    <span class="word-option">train</span>
+                    <span class="word-option">car</span>
+                    <span class="word-option">motorbike</span>
+                    <span class="word-option">van</span>
+                    <span class="word-option">bus</span>
+                    <span class="word-option">lorry</span>
+                    <span class="word-option">bicycle</span>
+                    <span class="word-option">plane</span>
+                </div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>A big vehicle for many people = <span class="fill-blank"></span></li>
+                        <li>A vehicle that flies in the sky = <span class="fill-blank"></span></li>
+                        <li>A very big vehicle for transporting goods = <span class="fill-blank"></span></li>
+                        <li>A small vehicle with 2 wheels and a platform = <span class="fill-blank"></span></li>
+                        <li>A vehicle with 2 wheels, you use legs = <span class="fill-blank"></span></li>
+                        <li>A flying vehicle with rotating blades = <span class="fill-blank"></span></li>
+                        <li>A long vehicle on tracks = <span class="fill-blank"></span></li>
+                        <li>A fast vehicle with 2 wheels and engine = <span class="fill-blank"></span></li>
+                        <li>A big car for carrying things = <span class="fill-blank"></span></li>
+                        <li>A vehicle with 4 wheels for 1-5 people = <span class="fill-blank"></span></li>
+                    </ul>
+                </div>
+                <div class="checkpoint">
+                    <div class="checkpoint-title">SUCCESS CHECK</div>
+                    <p>✓ You need 8 out of 10 correct. Check your answers with the teacher!</p>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 3C: Put Words in Groups</div>
+                <div class="instruction">Write the 10 transport words in the correct category. Some words can be in more than one group!</div>
+                <div class="exercise-box">
+                    <table style="width:100%; border-collapse: collapse; margin: 20px 0;">
+                        <tr>
+                            <th style="border: 2px solid #667eea; padding: 15px; background: #e3f2fd; font-size: 1.2em;">On the road</th>
+                            <th style="border: 2px solid #667eea; padding: 15px; background: #e3f2fd; font-size: 1.2em;">In the air</th>
+                            <th style="border: 2px solid #667eea; padding: 15px; background: #e3f2fd; font-size: 1.2em;">On tracks</th>
+                            <th style="border: 2px solid #667eea; padding: 15px; background: #e3f2fd; font-size: 1.2em;">Two wheels</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 2px solid #e0e0e0; padding: 20px; vertical-align: top; min-height: 150px;">
+                                <div>1. <span class="fill-blank"></span></div>
+                                <div>2. <span class="fill-blank"></span></div>
+                                <div>3. <span class="fill-blank"></span></div>
+                                <div>4. <span class="fill-blank"></span></div>
+                            </td>
+                            <td style="border: 2px solid #e0e0e0; padding: 20px; vertical-align: top;">
+                                <div>1. <span class="fill-blank"></span></div>
+                                <div>2. <span class="fill-blank"></span></div>
+                            </td>
+                            <td style="border: 2px solid #e0e0e0; padding: 20px; vertical-align: top;">
+                                <div>1. <span class="fill-blank"></span></div>
+                            </td>
+                            <td style="border: 2px solid #e0e0e0; padding: 20px; vertical-align: top;">
+                                <div>1. <span class="fill-blank"></span></div>
+                                <div>2. <span class="fill-blank"></span></div>
+                                <div>3. <span class="fill-blank"></span></div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: VIDEO LISTENING -->
+        <div class="section">
+            <div class="section-title">🎥 SECTION 4: VIDEO LISTENING (15 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Understand transport words in a real video</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 4A: Before Watching - Predict</div>
+                <div class="instruction">You will watch a BBC video about transport (3 minutes). Which 5 transports do you think are in the video? Guess and write:</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>I think the video has: <span class="fill-blank"></span></li>
+                        <li>I think the video has: <span class="fill-blank"></span></li>
+                        <li>I think the video has: <span class="fill-blank"></span></li>
+                        <li>I think the video has: <span class="fill-blank"></span></li>
+                        <li>I think the video has: <span class="fill-blank"></span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 4B: While Watching - Check (✓) What You See</div>
+                <div class="instruction">🎥 Watch the BBC video "10 Easy English Words - Transport" (0:00-3:09). Check (✓) the transport you SEE and HEAR:</div>
+                <div class="exercise-box" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; padding: 25px;">
+                    <div style="font-size: 1.1em;">☐ car</div>
+                    <div style="font-size: 1.1em;">☐ bus</div>
+                    <div style="font-size: 1.1em;">☐ train</div>
+                    <div style="font-size: 1.1em;">☐ bicycle</div>
+                    <div style="font-size: 1.1em;">☐ motorbike</div>
+                    <div style="font-size: 1.1em;">☐ plane</div>
+                    <div style="font-size: 1.1em;">☐ helicopter</div>
+                    <div style="font-size: 1.1em;">☐ scooter</div>
+                    <div style="font-size: 1.1em;">☐ van</div>
+                    <div style="font-size: 1.1em;">☐ lorry</div>
+                    <div style="font-size: 1.1em;">☐ boat</div>
+                    <div style="font-size: 1.1em;">☐ taxi</div>
+                </div>
+                <div class="checkpoint">
+                    <div class="checkpoint-title">SUCCESS CHECK</div>
+                    <p>✓ You need at least 8 correct. If you get less than 6, watch the video again!</p>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 4C: After Watching - Complete the Sentences</div>
+                <div class="instruction">Write the missing words from the video. Then check your answers below.</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>Can you <span class="fill-blank"></span> a car? (verb)</li>
+                        <li>The bus is <span class="fill-blank"></span>. (color)</li>
+                        <li>This plane is very <span class="fill-blank"></span>. (adjective)</li>
+                        <li>I got a bicycle for my <span class="fill-blank"></span>. (event)</li>
+                        <li>John loves his <span class="fill-blank"></span>. (transport)</li>
+                        <li>The train is always <span class="fill-blank"></span>. (adjective)</li>
+                        <li>This helicopter is <span class="fill-blank"></span>. (adjective)</li>
+                        <li>I got a new scooter this <span class="fill-blank"></span>. (time word)</li>
+                        <li>This van is <span class="fill-blank"></span>. (color)</li>
+                        <li>Alex is a lorry <span class="fill-blank"></span>. (job)</li>
+                    </ul>
+                </div>
+                <div class="answer-key">
+                    <div class="answer-key-title">✓ CHECK YOUR ANSWERS:</div>
+                    <p><strong>1.</strong> drive | <strong>2.</strong> red | <strong>3.</strong> big | <strong>4.</strong> birthday | <strong>5.</strong> motorbike | <strong>6.</strong> late | <strong>7.</strong> new | <strong>8.</strong> week | <strong>9.</strong> white | <strong>10.</strong> driver</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: WORK VOCABULARY -->
+        <div class="section">
+            <div class="section-title">💼 SECTION 5: WORK WORDS (10 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Learn 6 words about work and workplaces</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 5A: Study These 6 Work Words</div>
+                <div class="instruction">Look at the pictures. Read and REPEAT 3 times.</div>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/eb1ee30f-f33d-4131-8667-7f74b658d738.png" alt="Office">
+                        <div class="vocab-word">office</div>
+                        <div class="vocab-definition">a place where people work at desks</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/9b8921d5-ee1b-4272-9dc0-874fe93cefab.png" alt="Factory">
+                        <div class="vocab-word">factory</div>
+                        <div class="vocab-definition">a building where people make products</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/8900272a-f28a-45b6-83b7-7096e3a678a6.png" alt="Warehouse">
+                        <div class="vocab-word">warehouse</div>
+                        <div class="vocab-definition">a large building for storing things</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f43640df-e8bf-4137-9132-af446a41a103.png" alt="Site">
+                        <div class="vocab-word">site</div>
+                        <div class="vocab-definition">a place where people build things</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/dff78e58-09c6-4b01-b786-371eb13e1af8.png" alt="Drive">
+                        <div class="vocab-word">drive</div>
+                        <div class="vocab-definition">to control a car/bus/lorry</div>
+                    </div>
+                    <div class="vocab-card">
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/7cba58d0-2b30-4b80-ad9b-c3d07603ea2c.png" alt="Deliver">
+                        <div class="vocab-word">deliver</div>
+                        <div class="vocab-definition">to bring things to people</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 5B: Connect Work + Transport</div>
+                <div class="instruction">Complete the sentences. Use words from the boxes. Example: A lorry driver works with a lorry.</div>
+                <div class="word-box">
+                    <span class="word-option">office</span>
+                    <span class="word-option">factory</span>
+                    <span class="word-option">warehouse</span>
+                    <span class="word-option">site</span>
+                    <span class="word-option">drive</span>
+                    <span class="word-option">deliver</span>
+                </div>
+                <div class="word-box" style="background: #e8f4f8; border-color: #3498db;">
+                    <span class="word-option">car</span>
+                    <span class="word-option">bus</span>
+                    <span class="word-option">train</span>
+                    <span class="word-option">van</span>
+                    <span class="word-option">lorry</span>
+                </div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>An office worker goes to a(n) <span class="fill-blank"></span> by <span class="fill-blank"></span>.</li>
+                        <li>A factory worker goes to a(n) <span class="fill-blank"></span> by <span class="fill-blank"></span>.</li>
+                        <li>A delivery driver uses a <span class="fill-blank"></span> to <span class="fill-blank"></span> things.</li>
+                        <li>A bus driver <span class="fill-blank"></span> a <span class="fill-blank"></span> every day.</li>
+                        <li>A construction worker goes to the <span class="fill-blank"></span> by <span class="fill-blank"></span>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: GRAMMAR - PRESENT SIMPLE -->
+        <div class="section">
+            <div class="section-title">📖 SECTION 6: GRAMMAR - PRESENT SIMPLE (20 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Use Present Simple correctly (I work, he works)</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 6A: Discover the Pattern</div>
+                <div class="instruction">Look at these sentences from the video. What is different? Discuss with your teacher.</div>
+                <div class="grammar-box">
+                    <div class="example">I go to work by bus.</div>
+                    <div class="example">I have a bicycle.</div>
+                    <div class="example">John loves his motorbike. ← Why "loves" not "love"?</div>
+                    <div class="example">Alex is a lorry driver.</div>
+                    <div class="example">The bus is red.</div>
+                </div>
+                <p style="margin: 20px 0; font-size: 1.2em;"><strong>What is different between "I work" and "John works"?</strong></p>
+                <div class="exercise-box">
+                    <p>Answer: <span class="fill-blank" style="min-width: 400px;"></span></p>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 6B: Grammar Rules</div>
+                <div class="instruction">Study these rules. This is how we talk about routines, facts, and habits.</div>
+
+                <div class="grammar-box">
+                    <div class="grammar-rule">RULE 1: PRESENT SIMPLE - REGULAR VERBS</div>
+                    <table class="pronoun-table">
+                        <tr>
+                            <td class="pronoun-col">I<br>You<br>We<br>They</td>
+                            <td class="verb-col">work<br>go<br>drive<br>deliver</td>
+                        </tr>
+                        <tr>
+                            <td class="pronoun-col">He<br>She<br>It</td>
+                            <td class="verb-col">work<strong>s</strong><br>go<strong>es</strong><br>drive<strong>s</strong><br>deliver<strong>s</strong></td>
+                        </tr>
+                    </table>
+                    <div class="example">➜ Add <strong>-s</strong> or <strong>-es</strong> for he/she/it</div>
+                </div>
+
+                <div class="grammar-box">
+                    <div class="grammar-rule">RULE 2: PRESENT SIMPLE - VERB "TO BE"</div>
+                    <table class="pronoun-table">
+                        <tr>
+                            <td class="pronoun-col">I</td>
+                            <td class="verb-col">am</td>
+                            <td style="padding: 15px; border: 2px solid #e0e0e0;">a teacher</td>
+                        </tr>
+                        <tr>
+                            <td class="pronoun-col">You / We / They</td>
+                            <td class="verb-col">are</td>
+                            <td style="padding: 15px; border: 2px solid #e0e0e0;">students</td>
+                        </tr>
+                        <tr>
+                            <td class="pronoun-col">He / She / It</td>
+                            <td class="verb-col">is</td>
+                            <td style="padding: 15px; border: 2px solid #e0e0e0;">a driver</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 6C: Practice (30 items)</div>
+                <div class="instruction"><strong>PART 1:</strong> Choose the correct form. Circle your answer.</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>I (work / works) in an office.</li>
+                        <li>They (go / goes) to work by train.</li>
+                        <li>She (drive / drives) a bus.</li>
+                        <li>He (deliver / delivers) packages.</li>
+                        <li>We (work / works) in a factory.</li>
+                        <li>My friend (have / has) a motorbike.</li>
+                        <li>You (am / are) a good student.</li>
+                        <li>I (am / is) a teacher.</li>
+                        <li>He (am / is) a lorry driver.</li>
+                        <li>The bus (am / is) red.</li>
+                    </ul>
+                </div>
+
+                <div class="instruction"><strong>PART 2:</strong> Write the correct form of the verb in ( ).</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>My sister <span class="fill-blank"></span> (work) in a warehouse.</li>
+                        <li>I <span class="fill-blank"></span> (go) to work by bicycle.</li>
+                        <li>They <span class="fill-blank"></span> (be) factory workers.</li>
+                        <li>He <span class="fill-blank"></span> (drive) a van.</li>
+                        <li>We <span class="fill-blank"></span> (have) a car.</li>
+                        <li>She <span class="fill-blank"></span> (deliver) food.</li>
+                        <li>The train <span class="fill-blank"></span> (be) always late.</li>
+                        <li>I <span class="fill-blank"></span> (want) a new scooter.</li>
+                        <li>John <span class="fill-blank"></span> (love) his motorbike.</li>
+                        <li>My brother <span class="fill-blank"></span> (work) at a construction site.</li>
+                    </ul>
+                </div>
+
+                <div class="instruction"><strong>PART 3:</strong> Fix the errors. Write the correct sentence.</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>She work in an office. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>I works at a factory. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>They drives lorries. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>He go to work by bus. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>My friend have a car. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>He are a driver. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>We goes by train. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>I is a teacher. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>She deliver packages. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                        <li>The plane are big. → <span class="fill-blank" style="min-width: 300px;"></span></li>
+                    </ul>
+                </div>
+
+                <div class="answer-key">
+                    <div class="answer-key-title">✓ CHECK YOUR ANSWERS:</div>
+                    <p><strong>Part 1:</strong> 1-work 2-go 3-drives 4-delivers 5-work 6-has 7-are 8-am 9-is 10-is</p>
+                    <p><strong>Part 2:</strong> 11-works 12-go 13-are 14-drives 15-have 16-delivers 17-is 18-want 19-loves 20-works</p>
+                    <p><strong>Part 3:</strong> 21-She works in an office 22-I work at a factory 23-They drive lorries 24-He goes to work by bus 25-My friend has a car 26-He is a driver 27-We go by train 28-I am a teacher 29-She delivers packages 30-The plane is big</p>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">SUCCESS CHECK</div>
+                    <p>✓ You need 24 out of 30 correct (80%). If you get less, practice more before continuing!</p>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 6D: Write About YOU</div>
+                <div class="instruction">Write TRUE sentences about your life. Use the verbs in ( ).</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>I <span class="fill-blank"></span> (work/study) in/at <span class="fill-blank"></span>.</li>
+                        <li>I <span class="fill-blank"></span> (go) to work/school by <span class="fill-blank"></span>.</li>
+                        <li>My father/mother <span class="fill-blank"></span> (work) in/at <span class="fill-blank"></span>.</li>
+                        <li>He/She <span class="fill-blank"></span> (go) to work by <span class="fill-blank"></span>.</li>
+                        <li>My friend <span class="fill-blank"></span> (have) a <span class="fill-blank"></span>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 7: QUESTIONS -->
+        <div class="section">
+            <div class="section-title">❓ SECTION 7: ASKING QUESTIONS (15 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Ask questions with do/does and question words</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 7A: Discover Question Pattern</div>
+                <div class="instruction">Look at these questions. What comes first? Discuss with your teacher.</div>
+                <div class="grammar-box">
+                    <div class="example">Do you drive a car?</div>
+                    <div class="example">Does he work in an office?</div>
+                    <div class="example">Where do you work?</div>
+                    <div class="example">What does she drive?</div>
+                </div>
+                <p style="margin: 20px 0; font-size: 1.2em;"><strong>Pattern: __________ + subject + verb</strong></p>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 7B: Question Rules</div>
+                <div class="instruction">Study these rules for making questions.</div>
+
+                <div class="grammar-box">
+                    <div class="grammar-rule">RULE 1: YES/NO QUESTIONS</div>
+                    <table class="pronoun-table">
+                        <tr>
+                            <td class="pronoun-col">DO</td>
+                            <td class="verb-col">I / you / we / they</td>
+                            <td style="padding: 15px; border: 2px solid #e0e0e0;">work in an office?</td>
+                        </tr>
+                        <tr>
+                            <td class="pronoun-col">DOES</td>
+                            <td class="verb-col">he / she / it</td>
+                            <td style="padding: 15px; border: 2px solid #e0e0e0;">work in an office?</td>
+                        </tr>
+                    </table>
+                    <div class="example">Do you go by bus? → Yes, I do. / No, I don't.</div>
+                    <div class="example">Does she drive a car? → Yes, she does. / No, she doesn't.</div>
+                </div>
+
+                <div class="grammar-box">
+                    <div class="grammar-rule">RULE 2: QUESTION WORDS (WH- QUESTIONS)</div>
+                    <div class="icon-grid">
+                        <div class="icon-card">
+                            <div class="icon-symbol">👤</div>
+                            <div class="icon-word">WHO</div>
+                            <div class="icon-meaning">Which person?</div>
+                            <div class="example" style="font-size: 0.9em; margin-top: 10px;">Who drives the bus?</div>
+                        </div>
+                        <div class="icon-card">
+                            <div class="icon-symbol">❓</div>
+                            <div class="icon-word">WHAT</div>
+                            <div class="icon-meaning">Which thing?</div>
+                            <div class="example" style="font-size: 0.9em; margin-top: 10px;">What do you do?</div>
+                        </div>
+                        <div class="icon-card">
+                            <div class="icon-symbol">📍</div>
+                            <div class="icon-word">WHERE</div>
+                            <div class="icon-meaning">Which place?</div>
+                            <div class="example" style="font-size: 0.9em; margin-top: 10px;">Where do you work?</div>
+                        </div>
+                        <div class="icon-card">
+                            <div class="icon-symbol">🕐</div>
+                            <div class="icon-word">WHEN</div>
+                            <div class="icon-meaning">Which time?</div>
+                            <div class="example" style="font-size: 0.9em; margin-top: 10px;">When do you start?</div>
+                        </div>
+                        <div class="icon-card">
+                            <div class="icon-symbol">🛤️</div>
+                            <div class="icon-word">HOW</div>
+                            <div class="icon-meaning">Which way?</div>
+                            <div class="example" style="font-size: 0.9em; margin-top: 10px;">How do you go to work?</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 7C: Practice Questions</div>
+                <div class="instruction"><strong>PART 1:</strong> Make yes/no questions. Follow the example.</div>
+                <div class="exercise-box">
+                    <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #4caf50;">
+                        <strong>Example:</strong> you / work / in an office → <strong>Do you work in an office?</strong>
+                    </div>
+                    <ul class="question-list">
+                        <li>she / drive / a bus → <span class="fill-blank" style="min-width: 400px;"></span></li>
+                        <li>you / have / a car → <span class="fill-blank" style="min-width: 400px;"></span></li>
+                        <li>they / go / by train → <span class="fill-blank" style="min-width: 400px;"></span></li>
+                        <li>he / work / in a factory → <span class="fill-blank" style="min-width: 400px;"></span></li>
+                        <li>your friend / work / in an office → <span class="fill-blank" style="min-width: 400px;"></span></li>
+                        <li>she / deliver / packages → <span class="fill-blank" style="min-width: 400px;"></span></li>
+                        <li>your parents / go / by bus → <span class="fill-blank" style="min-width: 400px;"></span></li>
+                    </ul>
+                </div>
+
+                <div class="instruction"><strong>PART 2:</strong> Choose the correct question word.</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>(What / Where) do you work?</li>
+                        <li>(How / Who) do you go to work?</li>
+                        <li>(When / What) do you start work?</li>
+                        <li>(Who / Where) is your office?</li>
+                        <li>(What / How) does she do?</li>
+                        <li>(Where / When) does he work?</li>
+                    </ul>
+                </div>
+
+                <div class="instruction"><strong>PART 3:</strong> Write the correct question word (who, what, where, when, how).</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li><span class="fill-blank"></span> do you work? (asking about place)</li>
+                        <li><span class="fill-blank"></span> do you go to work? (asking about method)</li>
+                        <li><span class="fill-blank"></span> does she work? (asking about place)</li>
+                        <li><span class="fill-blank"></span> does he drive? (asking about thing)</li>
+                        <li><span class="fill-blank"></span> do you start work? (asking about time)</li>
+                        <li><span class="fill-blank"></span> works in your office? (asking about person)</li>
+                    </ul>
+                </div>
+
+                <div class="answer-key">
+                    <div class="answer-key-title">✓ CHECK YOUR ANSWERS:</div>
+                    <p><strong>Part 1:</strong> 1-Does she drive a bus? 2-Do you have a car? 3-Do they go by train? 4-Does he work in a factory? 5-Does your friend work in an office? 6-Does she deliver packages? 7-Do your parents go by bus?</p>
+                    <p><strong>Part 2:</strong> 8-Where 9-How 10-When 11-Where 12-What 13-Where</p>
+                    <p><strong>Part 3:</strong> 14-Where 15-How 16-Where 17-What 18-When 19-Who</p>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">SUCCESS CHECK</div>
+                    <p>✓ You need 16 out of 19 correct (80%). Check with your teacher!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 8: SPEAKING -->
+        <div class="section">
+            <div class="section-title">🗣️ SECTION 8: SPEAKING PRACTICE (15 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Use ALL the words and grammar in conversation</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 8A: Role-Play - Choose a Job Card</div>
+                <div class="instruction">Look at the job cards below. CHOOSE ONE. Your teacher will ask you questions. Answer using the information on the card.</div>
+
+                <div class="role-card">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/54a2aa41-4c01-44ac-b1b3-a20dbc65aa05.png" alt="Teacher">
+                    <div class="role-info">
+                        <div><span class="role-label">Job:</span> Teacher</div>
+                        <div><span class="role-label">Place:</span> School</div>
+                        <div><span class="role-label">Transport:</span> Car</div>
+                        <div><span class="role-label">Start time:</span> 8:00 AM</div>
+                    </div>
+                </div>
+
+                <div class="role-card">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/f6812ef4-5248-4e85-aad2-06b289b44a7f.png" alt="Delivery Driver">
+                    <div class="role-info">
+                        <div><span class="role-label">Job:</span> Delivery driver</div>
+                        <div><span class="role-label">Place:</span> Warehouse</div>
+                        <div><span class="role-label">Transport:</span> Van</div>
+                        <div><span class="role-label">Start time:</span> 6:00 AM</div>
+                    </div>
+                </div>
+
+                <div class="role-card">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/ea397c39-b74a-42a7-ac03-7589ef14eeb3.png" alt="Factory Worker">
+                    <div class="role-info">
+                        <div><span class="role-label">Job:</span> Factory worker</div>
+                        <div><span class="role-label">Place:</span> Factory</div>
+                        <div><span class="role-label">Transport:</span> Bus</div>
+                        <div><span class="role-label">Start time:</span> 7:00 AM</div>
+                    </div>
+                </div>
+
+                <div class="role-card">
+                    <img src="https://user-gen-media-assets.s3.amazonaws.com/seedream_images/fdc3942e-0ea2-46f4-b843-7a229c379a11.png" alt="Office Manager">
+                    <div class="role-info">
+                        <div><span class="role-label">Job:</span> Office manager</div>
+                        <div><span class="role-label">Place:</span> Office</div>
+                        <div><span class="role-label">Transport:</span> Train</div>
+                        <div><span class="role-label">Start time:</span> 9:00 AM</div>
+                    </div>
+                </div>
+
+                <div class="instruction" style="margin-top: 30px;">Your teacher will ask you these questions. Answer using your job card information:</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>What do you do?</li>
+                        <li>Where do you work?</li>
+                        <li>How do you go to work?</li>
+                        <li>When do you start work?</li>
+                        <li>Do you like your job?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 8B: Now YOU Ask Questions</div>
+                <div class="instruction">Ask YOUR TEACHER these 5 questions about their real job:</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>What do you do?</li>
+                        <li>Where do you work?</li>
+                        <li>How do you go to work?</li>
+                        <li>When do you start work?</li>
+                        <li>Do you drive a car?</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 9: WRITING -->
+        <div class="section">
+            <div class="section-title">✍️ SECTION 9: WRITING TASK (10 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Write a paragraph using everything you learned</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 9A: Read the Model</div>
+                <div class="instruction">First, read this example paragraph. Notice the structure.</div>
+
+                <div class="writing-model">
+                    <div class="writing-line">
+                        <span class="writing-icon">👤</span>
+                        <span>My name is Carlos.</span>
+                    </div>
+                    <div class="writing-line">
+                        <span class="writing-icon">💼</span>
+                        <span>I work in a factory. I am a factory worker.</span>
+                    </div>
+                    <div class="writing-line">
+                        <span class="writing-icon">📍</span>
+                        <span>My factory is in Madrid.</span>
+                    </div>
+                    <div class="writing-line">
+                        <span class="writing-icon">🚌</span>
+                        <span>I go to work by bus.</span>
+                    </div>
+                    <div class="writing-line">
+                        <span class="writing-icon">🕐</span>
+                        <span>I start work at 7:00 AM.</span>
+                    </div>
+                    <div class="writing-line">
+                        <span class="writing-icon">❤️</span>
+                        <span>I like my job.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 9B: Now YOU Write</div>
+                <div class="instruction">Write 5-7 sentences about YOUR work or study. Follow this plan:</div>
+
+                <div class="exercise-box">
+                    <div style="background: #e8f4f8; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 2px dashed #3498db;">
+                        <div style="font-weight: 600; font-size: 1.1em; margin-bottom: 10px;">SENTENCE PLAN:</div>
+                        <div style="line-height: 2.2;">
+                            <div>1. My name is __________.</div>
+                            <div>2. I work/study in/at __________.</div>
+                            <div>3. I am a __________.</div>
+                            <div>4. My __________ is in __________ (place/city).</div>
+                            <div>5. I go to work/school by __________.</div>
+                            <div>6. I start work/school at __________.</div>
+                            <div>7. I like/don't like __________ because __________.</div>
+                        </div>
+                    </div>
+
+                    <div style="padding: 20px; border: 2px solid #667eea; border-radius: 8px; min-height: 300px; line-height: 2.5; background: white;">
+                        <!-- Writing space -->
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                        <div>_____________________________________________________________________________</div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">BEFORE YOU FINISH - CHECK:</div>
+                    <div style="font-size: 1.1em; line-height: 2;">
+                        <div>☐ I used Present Simple correctly (I work, he/she works)</div>
+                        <div>☐ I used "by + transport" (by bus, by car)</div>
+                        <div>☐ I wrote 5-7 sentences</div>
+                        <div>☐ I checked my spelling</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 10: FINAL CHECK -->
+        <div class="section">
+            <div class="section-title">✅ SECTION 10: FINAL CHECK (5 minutes)</div>
+            <div class="section-subtitle">🎯 Goal: Show you learned everything!</div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 10A: Exit Ticket (3 minutes - Fast!)</div>
+                <div class="instruction">Complete these 3 tasks quickly to show what you learned today.</div>
+
+                <div class="exercise-box">
+                    <div style="background: #fff3e0; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 6px solid #ff9800;">
+                        <div style="font-weight: 700; font-size: 1.2em; color: #e65100; margin-bottom: 10px;">TASK 1: Write 3 transport words you learned today</div>
+                        <div style="font-size: 1.1em; margin: 10px 0;">
+                            <div>1. <span class="fill-blank"></span></div>
+                            <div>2. <span class="fill-blank"></span></div>
+                            <div>3. <span class="fill-blank"></span></div>
+                        </div>
+                    </div>
+
+                    <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 6px solid #4caf50;">
+                        <div style="font-weight: 700; font-size: 1.2em; color: #2e7d32; margin-bottom: 10px;">TASK 2: Write 1 sentence with Present Simple (about work)</div>
+                        <div style="font-size: 1.1em; margin: 10px 0;">
+                            <span class="fill-blank" style="min-width: 500px;"></span>
+                        </div>
+                    </div>
+
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 8px; margin: 15px 0; border-left: 6px solid #2196f3;">
+                        <div style="font-weight: 700; font-size: 1.2em; color: #1565c0; margin-bottom: 10px;">TASK 3: Write 1 question with "do" or "does" (about transport)</div>
+                        <div style="font-size: 1.1em; margin: 10px 0;">
+                            <span class="fill-blank" style="min-width: 500px;"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkpoint">
+                    <div class="checkpoint-title">SUCCESS CHECK</div>
+                    <p>✓ All 3 tasks correct = GREAT! You mastered the lesson!</p>
+                    <p>✓ 2 tasks correct = GOOD! Review the parts you missed.</p>
+                    <p>✓ 0-1 tasks correct = Need more practice. Your teacher will help you!</p>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Activity 10B: Self-Check - How Do You Feel?</div>
+                <div class="instruction">Circle the face that shows how you feel about each skill.</div>
+
+                <div class="exercise-box">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #667eea; color: white;">
+                                <th style="padding: 15px; text-align: left; border: 2px solid #667eea;">Can you do this?</th>
+                                <th style="padding: 15px; text-align: center; border: 2px solid #667eea; width: 150px;">😊 Yes!</th>
+                                <th style="padding: 15px; text-align: center; border: 2px solid #667eea; width: 150px;">😐 Sometimes</th>
+                                <th style="padding: 15px; text-align: center; border: 2px solid #667eea; width: 150px;">☹️ Need help</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0;">I can name 10 types of transport</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 15px; border: 2px solid #e0e0e0;">I can use Present Simple correctly</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0;">I can make questions with do/does</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                            </tr>
+                            <tr style="background: #f8f9fa;">
+                                <td style="padding: 15px; border: 2px solid #e0e0e0;">I can talk about my work</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0;">I can write about work and transport</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                                <td style="padding: 15px; border: 2px solid #e0e0e0; text-align: center;">○</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOMEWORK -->
+        <div class="section" style="border-left-color: #9c27b0;">
+            <div class="section-title" style="color: #9c27b0;">🏠 HOMEWORK (Optional)</div>
+            <div class="section-subtitle">Choose ONE task to do before the next lesson</div>
+
+            <div class="activity">
+                <div class="activity-title">Option 1: Grammar Practice (20 minutes)</div>
+                <div class="instruction">Write 10 sentences about your family's jobs and transport.</div>
+                <div class="exercise-box">
+                    <div style="background: #f3e5f5; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                        <strong>Example:</strong> My father works in an office. He goes to work by car.
+                    </div>
+                    <div style="background: #fff3cd; padding: 15px; border-radius: 8px;">
+                        <strong>Use these words:</strong> father, mother, brother, sister, friend • work, go, drive, deliver, have • office, factory, warehouse, site • car, bus, train, bicycle, motorbike
+                    </div>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Option 2: Speaking Practice (15 minutes)</div>
+                <div class="instruction">Record yourself (audio or video) answering these 5 questions. Send the recording to your teacher.</div>
+                <div class="exercise-box">
+                    <ul class="question-list">
+                        <li>What do you do?</li>
+                        <li>Where do you work/study?</li>
+                        <li>How do you go to work/school?</li>
+                        <li>When do you start?</li>
+                        <li>Do you like it?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-title">Option 3: Vocabulary Review</div>
+                <div class="instruction">Watch the BBC video again (3 minutes). Write down 10 sentences you hear. Practice saying them.</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+            <h2 style="font-size: 2em; margin-bottom: 10px;">🎉 CONGRATULATIONS! 🎉</h2>
+            <p style="font-size: 1.3em;">You completed the Transportation & Work lesson!</p>
+            <p style="font-size: 1.1em; margin-top: 15px;">Keep practicing and see you next time! 😊</p>
+        </div>
+
+    </div>
+</body>
+</html>

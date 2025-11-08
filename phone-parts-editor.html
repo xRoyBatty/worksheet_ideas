@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Parts Labeling Exercise Creator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        h1, h2 {
+            color: #333;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        
+        .tab.active {
+            background-color: #fff;
+            border-bottom: 1px solid #fff;
+            margin-bottom: -1px;
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .editor-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .phone-container {
+            position: relative;
+            width: 500px;
+            height: 600px;
+            border: 1px solid #ddd;
+            overflow: hidden;
+            background-color: #fff;
+        }
+        
+        .phone-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .marker {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border: 2px solid #2196F3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: move;
+            z-index: 10;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .settings-panel {
+            flex: 1;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            overflow-y: auto;
+            max-height: 600px;
+        }
+        
+        .marker-settings {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        
+        .marker-settings h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #2196F3;
+        }
+        
+        .control-group {
+            margin-bottom: 10px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 10px 15px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        button:hover {
+            background-color: #0b7dda;
+        }
+        
+        button.danger {
+            background-color: #f44336;
+        }
+        
+        button.danger:hover {
+            background-color: #d32f2f;
+        }
+        
+        button.success {
+            background-color: #4CAF50;
+        }
+        
+        button.success:hover {
+            background-color: #3e8e41;
+        }
+        
+        .label-manager {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .label-list {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .label-item {
+            background-color: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .delete-label {
+            background-color: #f44336;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .preview-container {
+            position: relative;
+            width: 500px;
+            height: 600px;
+            margin: 0 auto;
+            border: 1px solid #ddd;
+            overflow: hidden;
+        }
+        
+        .export-code {
+            width: 100%;
+            height: 300px;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            background-color: #f5f5f5;
+            white-space: pre;
+            overflow: auto;
+            box-sizing: border-box;
+        }
+        
+        .instructions {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .instructions h3 {
+            margin-top: 0;
+            color: #2e7d32;
+        }
+        
+        .instructions ul {
+            margin-bottom: 0;
+        }
+        
+        /* Preview exercise styles */
+        .exercise-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .label-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        
+        .exercise-label {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .exercise-label:hover {
+            background-color: #3e8e41;
+        }
+        
+        .exercise-label.used {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .exercise-dropzone {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 2px dashed #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+        
+        .exercise-dropzone.filled {
+            background-color: rgba(76, 175, 80, 0.8);
+            border: 2px solid #3e8e41;
+        }
+        
+        .exercise-placed-label {
+            position: absolute;
+            background-color: #4CAF50;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 10;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .exercise-line {
+            position: absolute;
+            background-color: #333;
+            height: 2px;
+            transform-origin: 0 50%;
+            z-index: 5;
+        }
+        
+        .exercise-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Phone Parts Labeling Exercise Creator</h1>
+        
+        <div class="instructions">
+            <h3>How to Create Your Exercise:</h3>
+            <ul>
+                <li><strong>Step 1:</strong> Drag and position the numbered markers on the phone image</li>
+                <li><strong>Step 2:</strong> Set the correct answer for each marker</li>
+                <li><strong>Step 3:</strong> Add or remove labels as needed</li>
+                <li><strong>Step 4:</strong> Preview your exercise to test how it works</li>
+                <li><strong>Step 5:</strong> Export the HTML code for your finished exercise</li>
+            </ul>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="edit">Edit Exercise</div>
+            <div class="tab" data-tab="preview">Preview Exercise</div>
+            <div class="tab" data-tab="export">Export HTML</div>
+        </div>
+        
+        <div class="tab-content active" id="edit">
+            <div class="editor-container">
+                <div class="phone-container" id="phoneContainer">
+                    <img src="https://vasanthandco.in/UploadedFiles/productimages/20240622113325-61p9OByM1kL._SX679_.jpg" class="phone-image" id="phoneImage">
+                    <!-- Markers will be added dynamically -->
+                </div>
+                
+                <div class="settings-panel" id="settingsPanel">
+                    <h2>Marker Settings</h2>
+                    <div id="markerSettingsContainer">
+                        <!-- Marker settings will be added dynamically -->
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="addMarkerBtn" class="success">Add New Marker</button>
+                        <button id="resetMarkersBtn" class="danger">Reset All Markers</button>
+                    </div>
+                    
+                    <div class="label-manager">
+                        <h2>Label Manager</h2>
+                        <div class="control-group">
+                            <label for="newLabelInput">Add New Label:</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="text" id="newLabelInput" placeholder="Enter label name...">
+                                <button id="addLabelBtn" class="success" style="width: 80px;">Add</button>
+                            </div>
+                        </div>
+                        
+                        <div class="label-list" id="labelList">
+                            <!-- Labels will be added dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="preview">
+            <h2>Exercise Preview</h2>
+            <p>This is how your exercise will appear to students. Try it out to make sure everything works as expected.</p>
+            
+            <div class="exercise-container" id="previewContainer">
+                <div class="preview-container">
+                    <img src="https://vasanthandco.in/UploadedFiles/productimages/20240622113325-61p9OByM1kL._SX679_.jpg" class="phone-image">
+                    <!-- Preview elements will be added dynamically -->
+                </div>
+                
+                <div class="label-container" id="previewLabelContainer">
+                    <!-- Preview labels will be added dynamically -->
+                </div>
+                
+                <div class="exercise-controls">
+                    <button id="previewCheckBtn">Check Answers</button>
+                    <button id="previewResetBtn">Reset</button>
+                </div>
+                
+                <div style="margin-top: 20px; text-align: center;">
+                    <p>Your score: <span id="previewScore" style="font-weight: bold; color: #4CAF50;">0</span> / <span id="previewTotal">0</span></p>
+                    <p id="previewFeedback"></p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="refreshPreviewBtn">Refresh Preview</button>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="export">
+            <h2>Export Your Exercise</h2>
+            <p>Copy the HTML code below to use your custom phone parts labeling exercise.</p>
+            
+            <button id="generateExportBtn" class="success">Generate Exercise HTML</button>
+            
+            <textarea id="exportCode" class="export-code" readonly></textarea>
+            
+            <div class="button-group" style="margin-top: 10px;">
+                <button id="copyExportBtn">Copy to Clipboard</button>
+                <button id="downloadExportBtn">Download as HTML File</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Global variables
+            let markers = [];
+            let labels = [
+                'Main Camera', 'Ultra-Wide Camera', 'Depth Camera', 'Flash', 
+                'Front Camera', 'Screen', 'Power Button', 'Volume Buttons', 
+                'Brand Logo', 'Model Name', '5G Indicator', 'Back Panel', 'Frame/Edge'
+            ];
+            let nextMarkerId = 1;
+            let draggedMarker = null;
+            let dragOffsetX = 0;
+            let dragOffsetY = 0;
+            
+            // DOM Elements
+            const phoneContainer = document.getElementById('phoneContainer');
+            const settingsPanel = document.getElementById('settingsPanel');
+            const markerSettingsContainer = document.getElementById('markerSettingsContainer');
+            const addMarkerBtn = document.getElementById('addMarkerBtn');
+            const resetMarkersBtn = document.getElementById('resetMarkersBtn');
+            const newLabelInput = document.getElementById('newLabelInput');
+            const addLabelBtn = document.getElementById('addLabelBtn');
+            const labelList = document.getElementById('labelList');
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const previewContainer = document.getElementById('previewContainer');
+            const previewLabelContainer = document.getElementById('previewLabelContainer');
+            const refreshPreviewBtn = document.getElementById('refreshPreviewBtn');
+            const generateExportBtn = document.getElementById('generateExportBtn');
+            const exportCode = document.getElementById('exportCode');
+            const copyExportBtn = document.getElementById('copyExportBtn');
+            const downloadExportBtn = document.getElementById('downloadExportBtn');
+            const previewCheckBtn = document.getElementById('previewCheckBtn');
+            const previewResetBtn = document.getElementById('previewResetBtn');
+            const previewScore = document.getElementById('previewScore');
+            const previewTotal = document.getElementById('previewTotal');
+            const previewFeedback = document.getElementById('previewFeedback');
+            
+            // Initialize with default markers
+            function initializeDefaultMarkers() {
+                // Default positions (adjust as needed)
+                const defaultPositions = [
+                    { x: 100, y: 90 },   // 1
+                    { x: 100, y: 130 },  // 2
+                    { x: 100, y: 170 },  // 3
+                    { x: 60, y: 70 },    // 4
+                    { x: 400, y: 60 },   // 5
+                    { x: 400, y: 240 },  // 6
+                    { x: 465, y: 180 },  // 7
+                    { x: 465, y: 240 },  // 8
+                    { x: 75, y: 500 },   // 9
+                    { x: 400, y: 500 },  // 10
+                    { x: 440, y: 500 },  // 11
+                    { x: 175, y: 300 },  // 12
+                    { x: 250, y: 30 }    // 13
+                ];
+                
+                for (let i = 0; i < Math.min(13, labels.length); i++) {
+                    const markerId = nextMarkerId++;
+                    const pos = defaultPositions[i] || { x: 50, y: 50 + i * 40 };
+                    
+                    createMarker(markerId, pos.x, pos.y, labels[i] || '');
+                }
+                
+                updateMarkerSettings();
+                updateLabelList();
+            }
+            
+            // Create a new marker
+            function createMarker(id, x, y, correctLabel = '') {
+                const marker = document.createElement('div');
+                marker.className = 'marker';
+                marker.dataset.id = id;
+                marker.textContent = id;
+                marker.style.left = `${x}px`;
+                marker.style.top = `${y}px`;
+                
+                // Make the marker draggable
+                marker.addEventListener('mousedown', startDrag);
+                
+                phoneContainer.appendChild(marker);
+                
+                markers.push({
+                    id: id,
+                    element: marker,
+                    x: x,
+                    y: y,
+                    correctLabel: correctLabel
+                });
+                
+                return marker;
+            }
+            
+            // Drag functionality
+            function startDrag(e) {
+                e.preventDefault();
+                
+                const marker = e.target;
+                draggedMarker = marker;
+                
+                // Calculate the offset of the mouse click relative to the marker position
+                const rect = marker.getBoundingClientRect();
+                dragOffsetX = e.clientX - rect.left;
+                dragOffsetY = e.clientY - rect.top;
+                
+                // Add mouse move and mouse up event listeners
+                document.addEventListener('mousemove', dragMarker);
+                document.addEventListener('mouseup', stopDrag);
+            }
+            
+            function dragMarker(e) {
+                if (!draggedMarker) return;
+                
+                const phoneContainerRect = phoneContainer.getBoundingClientRect();
+                
+                // Calculate new position within the phoneContainer boundaries
+                let newX = e.clientX - phoneContainerRect.left - dragOffsetX;
+                let newY = e.clientY - phoneContainerRect.top - dragOffsetY;
+                
+                // Ensure marker stays within container boundaries
+                newX = Math.max(0, Math.min(newX, phoneContainerRect.width - draggedMarker.offsetWidth));
+                newY = Math.max(0, Math.min(newY, phoneContainerRect.height - draggedMarker.offsetHeight));
+                
+                draggedMarker.style.left = `${newX}px`;
+                draggedMarker.style.top = `${newY}px`;
+                
+                // Update marker position in the markers array
+                const id = parseInt(draggedMarker.dataset.id);
+                const marker = markers.find(m => m.id === id);
+                if (marker) {
+                    marker.x = newX;
+                    marker.y = newY;
+                }
+            }
+            
+            function stopDrag() {
+                draggedMarker = null;
+                document.removeEventListener('mousemove', dragMarker);
+                document.removeEventListener('mouseup', stopDrag);
+                
+                updateMarkerSettings();
+            }
+            
+            // Update marker settings panel
+            function updateMarkerSettings() {
+                markerSettingsContainer.innerHTML = '';
+                
+                markers.sort((a, b) => a.id - b.id).forEach(marker => {
+                    const settingsDiv = document.createElement('div');
+                    settingsDiv.className = 'marker-settings';
+                    
+                    const titleEl = document.createElement('h3');
+                    titleEl.textContent = `Marker ${marker.id}`;
+                    
+                    const correctLabelGroup = document.createElement('div');
+                    correctLabelGroup.className = 'control-group';
+                    
+                    const labelEl = document.createElement('label');
+                    labelEl.textContent = 'Correct Answer:';
+                    labelEl.setAttribute('for', `correctLabel${marker.id}`);
+                    
+                    const selectEl = document.createElement('select');
+                    selectEl.id = `correctLabel${marker.id}`;
+                    selectEl.dataset.id = marker.id;
+                    
+                    // Add empty option
+                    const emptyOption = document.createElement('option');
+                    emptyOption.value = '';
+                    emptyOption.textContent = '-- Select correct label --';
+                    selectEl.appendChild(emptyOption);
+                    
+                    // Add all labels as options
+                    labels.forEach(label => {
+                        const option = document.createElement('option');
+                        option.value = label;
+                        option.textContent = label;
+                        if (label === marker.correctLabel) {
+                            option.selected = true;
+                        }
+                        selectEl.appendChild(option);
+                    });
+                    
+                    // Handle select change
+                    selectEl.addEventListener('change', function() {
+                        const markerId = parseInt(this.dataset.id);
+                        const markerObj = markers.find(m => m.id === markerId);
+                        if (markerObj) {
+                            markerObj.correctLabel = this.value;
+                        }
+                    });
+                    
+                    const deleteBtn = document.createElement('button');
+                    deleteBtn.className = 'danger';
+                    deleteBtn.textContent = 'Delete Marker';
+                    deleteBtn.dataset.id = marker.id;
+                    deleteBtn.addEventListener('click', function() {
+                        const markerId = parseInt(this.dataset.id);
+                        deleteMarker(markerId);
+                    });
+                    
+                    correctLabelGroup.appendChild(labelEl);
+                    correctLabelGroup.appendChild(selectEl);
+                    
+                    settingsDiv.appendChild(titleEl);
+                    settingsDiv.appendChild(correctLabelGroup);
+                    settingsDiv.appendChild(deleteBtn);
+                    
+                    markerSettingsContainer.appendChild(settingsDiv);
+                });
+            }
+            
+            // Delete a marker
+            function deleteMarker(id) {
+                const index = markers.findIndex(m => m.id === id);
+                if (index !== -1) {
+                    // Remove the marker element from the DOM
+                    markers[index].element.remove();
+                    
+                    // Remove the marker from the array
+                    markers.splice(index, 1);
+                    
+                    // Update the settings panel
+                    updateMarkerSettings();
+                }
+            }
+            
+            // Add a new marker
+            addMarkerBtn.addEventListener('click', function() {
+                const id = nextMarkerId++;
+                const marker = createMarker(id, 100, 100, '');
+                updateMarkerSettings();
+            });
+            
+            // Reset all markers
+            resetMarkersBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset all markers? This action cannot be undone.')) {
+                    // Remove all markers from the DOM
+                    markers.forEach(marker => marker.element.remove());
+                    
+                    // Clear the markers array
+                    markers = [];
+                    nextMarkerId = 1;
+                    
+                    // Add default markers
+                    initializeDefaultMarkers();
+                }
+            });
+            
+            // Add a new label
+            addLabelBtn.addEventListener('click', function() {
+                const newLabel = newLabelInput.value.trim();
+                
+                if (newLabel && !labels.includes(newLabel)) {
+                    labels.push(newLabel);
+                    newLabelInput.value = '';
+                    
+                    updateLabelList();
+                    updateMarkerSettings();
+                }
+            });
+            
+            // Update the label list
+            function updateLabelList() {
+                labelList.innerHTML = '';
+                
+                labels.forEach(label => {
+                    const labelDiv = document.createElement('div');
+                    labelDiv.className = 'label-item';
+                    
+                    const labelText = document.createElement('span');
+                    labelText.textContent = label;
+                    
+                    const deleteBtn = document.createElement('div');
+                    deleteBtn.className = 'delete-label';
+                    deleteBtn.textContent = '×';
+                    deleteBtn.dataset.label = label;
+                    deleteBtn.addEventListener('click', function() {
+                        const labelToDelete = this.dataset.label;
+                        deleteLabel(labelToDelete);
+                    });
+                    
+                    labelDiv.appendChild(labelText);
+                    labelDiv.appendChild(deleteBtn);
+                    
+                    labelList.appendChild(labelDiv);
+                });
+            }
+            
+            // Delete a label
+            function deleteLabel(label) {
+                const index = labels.indexOf(label);
+                if (index !== -1) {
+                    if (confirm(`Are you sure you want to delete the label "${label}"?`)) {
+                        // Remove the label from the array
+                        labels.splice(index, 1);
+                        
+                        // Update any markers that used this label
+                        markers.forEach(marker => {
+                            if (marker.correctLabel === label) {
+                                marker.correctLabel = '';
+                            }
+                        });
+                        
+                        updateLabelList();
+                        updateMarkerSettings();
+                    }
+                }
+            }
+            
+            // Tab switching functionality
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Hide all tab contents
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Show the corresponding tab content
+                    const tabId = this.dataset.tab;
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // If preview tab is activated, refresh the preview
+                    if (tabId === 'preview') {
+                        refreshPreview();
+                    }
+                    
+                    // If export tab is activated, generate the export code
+                    if (tabId === 'export') {
+                        generateExportCode();
+                    }
+                });
+            });
+            
+            // Refresh the preview
+            refreshPreviewBtn.addEventListener('click', refreshPreview);
+            
+            function refreshPreview() {
+                const previewContainer = document.querySelector('.preview-container');
+                
+                // Clear existing preview elements
+                const existingDropzones = previewContainer.querySelectorAll('.exercise-dropzone');
+                existingDropzones.forEach(el => el.remove());
+                
+                const existingPlacedLabels = previewContainer.querySelectorAll('.exercise-placed-label');
+                existingPlacedLabels.forEach(el => el.remove());
+                
+                const existingLines = previewContainer.querySelectorAll('.exercise-line');
+                existingLines.forEach(el => el.remove());
+                
+                // Add drop zones
+                markers.forEach(marker => {
+                    const dropZone = document.createElement('div');
+                    dropZone.className = 'exercise-dropzone';
+                    dropZone.dataset.id = marker.id;
+                    dropZone.dataset.correctLabel = marker.correctLabel;
+                    dropZone.textContent = marker.id;
+                    dropZone.style.left = `${marker.x}px`;
+                    dropZone.style.top = `${marker.y}px`;
+                    
+                    previewContainer.querySelector('.preview-container').appendChild(dropZone);
+                });
+                
+                // Update label container
+                previewLabelContainer.innerHTML = '';
+                
+                labels.forEach(label => {
+                    const labelEl = document.createElement('div');
+                    labelEl.className = 'exercise-label';
+                    labelEl.textContent = label;
+                    labelEl.dataset.label = label;
+                    
+                    previewLabelContainer.appendChild(labelEl);
+                });
+                
+                // Update total count
+                previewTotal.textContent = markers.length;
+                previewScore.textContent = '0';
+                previewFeedback.textContent = '';
+                
+                // Initialize preview functionality
+                initializePreviewFunctionality();
+            }
+            
+            // Initialize preview functionality
+            function initializePreviewFunctionality() {
+                const previewLabels = previewLabelContainer.querySelectorAll('.exercise-label');
+                const previewDropzones = document.querySelectorAll('.exercise-dropzone');
+                
+                // Reset variables
+                let selectedPreviewLabel = null;
+                let placedPreviewLabels = {};
+                
+                // Label selection
+                previewLabels.forEach(label => {
+                    label.classList.remove('used');
+                    
+                    label.addEventListener('click', function() {
+                        if (!this.classList.contains('used')) {
+                            // Deselect previously selected label
+                            if (selectedPreviewLabel) {
+                                selectedPreviewLabel.style.transform = 'scale(1)';
+                                selectedPreviewLabel.style.boxShadow = 'none';
+                            }
+                            
+                            // Select this label
+                            selectedPreviewLabel = this;
+                            this.style.transform = 'scale(1.05)';
+                            this.style.boxShadow = '0 0 5px #2196F3';
+                        }
+                    });
+                });
+                
+                // Drop zone click
+                previewDropzones.forEach(zone => {
+                    zone.classList.remove('filled');
+                    
+                    zone.addEventListener('click', function() {
+                        if (selectedPreviewLabel && !this.classList.contains('filled')) {
+                            placedPreviewLabels[this.dataset.id] = selectedPreviewLabel.dataset.label;
+                            this.classList.add('filled');
+                            
+                            // Create and position the placed label
+                            const placedLabel = document.createElement('div');
+                            placedLabel.className = 'exercise-placed-label';
+                            placedLabel.textContent = selectedPreviewLabel.dataset.label;
+                            placedLabel.dataset.id = this.dataset.id;
+                            
+                            // Calculate position for the label (offset from the drop zone)
+                            const offsetX = parseInt(this.dataset.id) % 2 === 0 ? 80 : -80;
+                            
+                            const zoneRect = this.getBoundingClientRect();
+                            const containerRect = previewContainer.querySelector('.preview-container').getBoundingClientRect();
+                            
+                            placedLabel.style.left = `${parseInt(this.style.left) + offsetX}px`;
+                            placedLabel.style.top = this.style.top;
+                            
+                            previewContainer.querySelector('.preview-container').appendChild(placedLabel);
+                            
+                            // Create connecting line
+                            const line = document.createElement('div');
+                            line.className = 'exercise-line';
+                            line.style.left = this.style.left;
+                            line.style.top = this.style.top;
+                            
+                            // Calculate the length and angle of the line
+                            const length = Math.abs(offsetX);
+                            const angle = offsetX > 0 ? 0 : 180;
+                            line.style.width = `${length}px`;
+                            line.style.transform = `rotate(${angle}deg)`;
+                            
+                            previewContainer.querySelector('.preview-container').appendChild(line);
+                            
+                            // Mark the label as used
+                            selectedPreviewLabel.classList.add('used');
+                            selectedPreviewLabel = null;
+                            
+                            // Provide immediate feedback
+                            if (placedPreviewLabels[this.dataset.id] === this.dataset.correctLabel) {
+                                placedLabel.style.backgroundColor = '#4CAF50'; // Green for correct
+                            } else {
+                                placedLabel.style.backgroundColor = '#F44336'; // Red for incorrect
+                            }
+                        }
+                    });
+                });
+                
+                // Check answers button
+                previewCheckBtn.addEventListener('click', function() {
+                    let correctCount = 0;
+                    
+                    previewDropzones.forEach(zone => {
+                        if (zone.classList.contains('filled')) {
+                            if (placedPreviewLabels[zone.dataset.id] === zone.dataset.correctLabel) {
+                                correctCount++;
+                            }
+                        }
+                    });
+                    
+                    previewScore.textContent = correctCount;
+                    
+                    if (correctCount === previewDropzones.length) {
+                        previewFeedback.textContent = 'Perfect! You correctly labeled all smartphone parts.';
+                        previewFeedback.style.color = '#4CAF50';
+                    } else {
+                        previewFeedback.textContent = `You got ${correctCount} out of ${previewDropzones.length} correct. Try again!`;
+                        previewFeedback.style.color = '#F44336';
+                    }
+                });
+                
+                // Reset button
+                previewResetBtn.addEventListener('click', function() {
+                    // Remove all placed labels and lines
+                    const placedLabels = previewContainer.querySelectorAll('.exercise-placed-label');
+                    const lines = previewContainer.querySelectorAll('.exercise-line');
+                    
+                    placedLabels.forEach(el => el.remove());
+                    lines.forEach(el => el.remove());
+                    
+                    // Reset drop zones
+                    previewDropzones.forEach(zone => zone.classList.remove('filled'));
+                    
+                    // Reset labels
+                    previewLabels.forEach(label => {
+                        label.classList.remove('used');
+                        label.style.transform = 'scale(1)';
+                        label.style.boxShadow = 'none';
+                    });
+                    
+                    // Reset variables
+                    selectedPreviewLabel = null;
+                    placedPreviewLabels = {};
+                    previewScore.textContent = '0';
+                    previewFeedback.textContent = '';
+                });
+            }
+            
+            // Generate export code
+            generateExportBtn.addEventListener('click', generateExportCode);
+            
+            function generateExportCode() {
+                // Get all marker data
+                const exportData = markers.map(marker => ({
+                    id: marker.id,
+                    x: marker.x,
+                    y: marker.y,
+                    correctLabel: marker.correctLabel
+                }));
+                
+                // Generate the HTML
+                const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESL Task: Label the Smartphone Parts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .instructions {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .game-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1200px;
+        }
+        
+        .phone-container {
+            position: relative;
+            width: 500px;
+            height: 600px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .phone-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .label-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            min-width: 200px;
+        }
+        
+        .label {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        
+        .label:hover {
+            background-color: #3e8e41;
+        }
+        
+        .label.used {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .drop-zone {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            border: 2px dashed #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .drop-zone.filled {
+            background-color: rgba(76, 175, 80, 0.8);
+            border: 2px solid #3e8e41;
+        }
+        
+        .placed-label {
+            position: absolute;
+            background-color: #4CAF50;
+            color: white;
+            padding: 5px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        button {
+            padding: 10px 15px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background-color: #0b7dda;
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        .score {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        
+        .line {
+            position: absolute;
+            background-color: #333;
+            height: 2px;
+            transform-origin: 0 50%;
+            z-index: 5;
+        }
+        
+        @media (max-width: 900px) {
+            .game-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .phone-container {
+                width: 90vw;
+                height: 90vw;
+                max-width: 500px;
+                max-height: 500px;
+            }
+            
+            .label-container {
+                width: 90vw;
+                max-width: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>ESL Task: Label the Smartphone Parts</h1>
+    
+    <div class="instructions">
+        <p><strong>Instructions:</strong> Click on a label from the right side, then click on the correct part of the phone to place it. Try to label all parts correctly!</p>
+    </div>
+    
+    <div class="game-container">
+        <div class="phone-container" id="phoneContainer">
+            <img src="https://vasanthandco.in/UploadedFiles/productimages/20240622113325-61p9OByM1kL._SX679_.jpg" class="phone-image" id="phoneImage">
+            <!-- Drop zones will be added here by JavaScript -->
+        </div>
+        
+        <div class="label-container" id="labelContainer">
+            ${labels.map(label => `<div class="label" data-label="${label}">${label}</div>`).join('\n            ')}
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button id="checkButton">Check Answers</button>
+        <button id="resetButton">Reset</button>
+    </div>
+    
+    <div class="feedback">
+        <p>Your score: <span class="score" id="score">0</span> / ${markers.length}</p>
+        <p id="feedbackText"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smartphone parts with their positions and correct labels
+            const parts = [
+                ${exportData.map(marker => `{ id: ${marker.id}, name: '${marker.correctLabel}', x: ${marker.x}, y: ${marker.y} }`).join(',\n                ')}
+            ];
+            
+            const phoneContainer = document.getElementById('phoneContainer');
+            const labelElements = document.querySelectorAll('.label');
+            const checkButton = document.getElementById('checkButton');
+            const resetButton = document.getElementById('resetButton');
+            const scoreElement = document.getElementById('score');
+            const feedbackText = document.getElementById('feedbackText');
+            
+            let selectedLabel = null;
+            let placedLabels = {};
+            let score = 0;
+            
+            // Create drop zones
+            parts.forEach(part => {
+                const dropZone = document.createElement('div');
+                dropZone.className = 'drop-zone';
+                dropZone.dataset.id = part.id;
+                dropZone.dataset.name = part.name;
+                dropZone.style.left = \`\${part.x}px\`;
+                dropZone.style.top = \`\${part.y}px\`;
+                dropZone.textContent = part.id;
+                
+                dropZone.addEventListener('click', function() {
+                    if (selectedLabel && !this.classList.contains('filled')) {
+                        placedLabels[this.dataset.id] = selectedLabel.dataset.label;
+                        this.classList.add('filled');
+                        
+                        // Create and position the placed label
+                        const placedLabel = document.createElement('div');
+                        placedLabel.className = 'placed-label';
+                        placedLabel.textContent = selectedLabel.dataset.label;
+                        placedLabel.dataset.id = this.dataset.id;
+                        
+                        // Calculate position for the label (offset from the drop zone)
+                        const offsetX = parseInt(this.dataset.id) % 2 === 0 ? 80 : -80;
+                        placedLabel.style.left = \`calc(\${this.style.left} + \${offsetX}px)\`;
+                        placedLabel.style.top = this.style.top;
+                        phoneContainer.appendChild(placedLabel);
+                        
+                        // Create connecting line
+                        const line = document.createElement('div');
+                        line.className = 'line';
+                        line.style.left = this.style.left;
+                        line.style.top = this.style.top;
+                        
+                        // Calculate the length and angle of the line
+                        const length = Math.abs(offsetX);
+                        const angle = offsetX > 0 ? 0 : 180;
+                        line.style.width = \`\${length}px\`;
+                        line.style.transform = \`rotate(\${angle}deg)\`;
+                        
+                        phoneContainer.appendChild(line);
+                        
+                        // Mark the label as used
+                        selectedLabel.classList.add('used');
+                        selectedLabel = null;
+                        
+                        // Provide immediate feedback
+                        if (placedLabels[this.dataset.id] === this.dataset.name) {
+                            placedLabel.style.backgroundColor = '#4CAF50'; // Green for correct
+                        } else {
+                            placedLabel.style.backgroundColor = '#F44336'; // Red for incorrect
+                        }
+                    }
+                });
+                
+                phoneContainer.appendChild(dropZone);
+            });
+            
+            // Label selection
+            labelElements.forEach(label => {
+                label.addEventListener('click', function() {
+                    if (!this.classList.contains('used')) {
+                        // Deselect previously selected label
+                        if (selectedLabel) {
+                            selectedLabel.style.transform = 'scale(1)';
+                            selectedLabel.style.boxShadow = 'none';
+                        }
+                        
+                        // Select this label
+                        selectedLabel = this;
+                        this.style.transform = 'scale(1.05)';
+                        this.style.boxShadow = '0 0 5px #2196F3';
+                    }
+                });
+            });
+            
+            // Check answers
+            checkButton.addEventListener('click', function() {
+                let correctCount = 0;
+                const dropZones = document.querySelectorAll('.drop-zone');
+                
+                dropZones.forEach(zone => {
+                    if (zone.classList.contains('filled')) {
+                        if (placedLabels[zone.dataset.id] === zone.dataset.name) {
+                            correctCount++;
+                        }
+                    }
+                });
+                
+                score = correctCount;
+                scoreElement.textContent = score;
+                
+                if (score === parts.length) {
+                    feedbackText.textContent = 'Perfect! You correctly labeled all smartphone parts.';
+                    feedbackText.style.color = '#4CAF50';
+                } else {
+                    feedbackText.textContent = \`You got \${score} out of \${parts.length} correct. Try again!\`;
+                    feedbackText.style.color = '#F44336';
+                }
+            });
+            
+            // Reset game
+            resetButton.addEventListener('click', function() {
+                // Remove all placed labels and lines
+                const placedLabelElements = document.querySelectorAll('.placed-label');
+                const lineElements = document.querySelectorAll('.line');
+                
+                placedLabelElements.forEach(el => el.remove());
+                lineElements.forEach(el => el.remove());
+                
+                // Reset drop zones
+                const dropZones = document.querySelectorAll('.drop-zone');
+                dropZones.forEach(zone => zone.classList.remove('filled'));
+                
+                // Reset labels
+                labelElements.forEach(label => {
+                    label.classList.remove('used');
+                    label.style.transform = 'scale(1)';
+                    label.style.boxShadow = 'none';
+                });
+                
+                // Reset variables
+                selectedLabel = null;
+                placedLabels = {};
+                score = 0;
+                scoreElement.textContent = score;
+                feedbackText.textContent = '';
+            });
+        });
+    </script>
+</body>
+</html>`;
+                
+                // Set the export code
+                exportCode.value = html;
+            }
+            
+            // Copy export code to clipboard
+            copyExportBtn.addEventListener('click', function() {
+                exportCode.select();
+                document.execCommand('copy');
+                alert('Export code copied to clipboard!');
+            });
+            
+            // Download export code as HTML file
+            downloadExportBtn.addEventListener('click', function() {
+                const blob = new Blob([exportCode.value], { type: 'text/html' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'phone_parts_labeling_exercise.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            });
+            
+            // Initialize the app
+            initializeDefaultMarkers();
+            updateLabelList();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nauka o jedzeniu - Quantifiers</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --primary-light: #E8F5E9;
+            --secondary-color: #FFC107;
+            --secondary-light: #FFF8E1;
+            --error-color: #F44336;
+            --success-color: #4CAF50;
+            --text-color: #333;
+            --background-color: #f9f9f9;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin: 0;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .section {
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+            background-color: white;
+        }
+        
+        .lesson-title {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .instruction {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--text-color);
+            padding: 10px;
+            background-color: var(--primary-light);
+            border-radius: var(--border-radius);
+        }
+        
+        .examples-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .example-card {
+            width: 180px;
+            padding: 15px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .example-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        
+        .example-text {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .example-translation {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .exercise-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .food-image {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        
+        .food-name {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .option-button {
+            background-color: var(--secondary-light);
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .option-button:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .option-button.selected {
+            background-color: var(--secondary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .option-button.correct {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+        
+        .option-button.incorrect {
+            background-color: var(--error-color);
+            border-color: var(--error-color);
+            color: white;
+        }
+        
+        .word-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .word-tile {
+            background-color: var(--secondary-light);
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .word-tile:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .answer-container {
+            min-height: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 10px;
+            border: 2px dashed #ccc;
+            border-radius: var(--border-radius);
+            background-color: #f9f9f9;
+        }
+        
+        .sentence-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+        
+        .fill-input {
+            width: 100px;
+            height: 40px;
+            font-size: 1.1rem;
+            text-align: center;
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 5px;
+        }
+        
+        .full-sentence-input {
+            width: 100%;
+            height: 40px;
+            font-size: 1.1rem;
+            text-align: center;
+            border: 2px solid var(--secondary-color);
+            border-radius: var(--border-radius);
+            padding: 5px;
+            margin: 15px 0;
+        }
+        
+        .feedback {
+            margin: 15px 0;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .feedback.correct {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--success-color);
+        }
+        
+        .feedback.incorrect {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: var(--error-color);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .nav-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .nav-button:hover {
+            background-color: #388e3c;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .check-button {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 15px auto;
+            display: block;
+        }
+        
+        .check-button:hover {
+            background-color: #FFA000;
+        }
+        
+        .check-button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .score-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 10px;
+            background-color: var(--primary-light);
+            border-radius: var(--border-radius);
+        }
+        
+        .score-text {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .stars-container {
+            display: flex;
+        }
+        
+        .star {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin: 0 3px;
+        }
+        
+        .star.filled {
+            color: gold;
+        }
+        
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            display: none;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--secondary-color);
+            opacity: 0.8;
+            border-radius: 50%;
+            animation: confettiFall linear forwards;
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .hint-button {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 10px auto;
+            display: block;
+        }
+        
+        .hint-button:hover {
+            background-color: #1565C0;
+        }
+        
+        .hint-text {
+            font-size: 1rem;
+            color: #2196F3;
+            text-align: center;
+            margin: 10px 0;
+            font-style: italic;
+            min-height: 20px;
+        }
+        
+        .summary {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--primary-light);
+            border-radius: var(--border-radius);
+        }
+        
+        .summary-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .summary-content {
+            font-size: 1rem;
+        }
+        
+        .summary-item {
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .instruction {
+                font-size: 1rem;
+            }
+            
+            .example-card {
+                width: 130px;
+            }
+            
+            .example-card img {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .food-image {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .option-button, .word-tile {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nauka o jedzeniu</h1>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </header>
+        
+        <main id="mainContent">
+            <!-- Content will be dynamically loaded here -->
+        </main>
+        
+        <div class="navigation">
+            <button class="nav-button" id="prevButton" disabled>Poprzedni</button>
+            <button class="nav-button" id="nextButton" disabled>Następny</button>
+        </div>
+        
+        <div class="score-container">
+            <div class="score-text" id="scoreText">Wynik: 0/0</div>
+            <div class="stars-container" id="starsContainer">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="celebration" id="celebration"></div>
+    
+    <script>
+        // Game state and configuration
+        const gameState = {
+            currentLessonIndex: 0,
+            currentExerciseIndex: 0,
+            score: 0,
+            totalAttempts: 0,
+            maxAttemptsPerQuestion: 2,
+            currentAttempts: 0,
+            completed: false
+        };
+        
+        // Food items with images
+        const foodItems = {
+            countable: [
+                { name: 'apple', image: 'https://t3.ftcdn.net/jpg/09/34/61/30/360_F_934613000_YpZW4sddL9LBRtEFnsOFkhOlbcJ3K6mh.jpg', translation: 'jabłko' },
+                { name: 'banana', image: 'https://t3.ftcdn.net/jpg/02/60/57/66/360_F_260576643_xV9Pl4r2V5iAetBcBO0s1DsGfBzwX5AL.jpg', translation: 'banan' },
+                { name: 'cookies', image: 'https://t4.ftcdn.net/jpg/09/58/88/63/360_F_958886349_cHzzPQVuj8qaT5y1YS7A1cMVtyFbXaJ2.jpg', translation: 'ciastka' },
+                { name: 'sandwich', image: 'https://t3.ftcdn.net/jpg/01/16/76/32/360_F_116763230_EsHGvKZvYNT1AcCU4j55cyNLZvzHqAUQ.jpg', translation: 'kanapka' },
+                { name: 'egg', image: 'https://t4.ftcdn.net/jpg/02/84/62/15/360_F_284621578_GhU4JvCWrAOlnmKjjUEIWyZIRYt66Um2.jpg', translation: 'jajko' },
+                { name: 'orange', image: 'https://t4.ftcdn.net/jpg/01/00/39/47/360_F_100394729_AN7YpWVLBtUDGsvz1sioMC1SVK1pj04.jpg', translation: 'pomarańcza' }
+            ],
+            uncountable: [
+                { name: 'milk', image: 'https://t4.ftcdn.net/jpg/06/01/97/39/360_F_601973971_7C7AShgskTmAUU6WG3oojPfwJgS0PHF8.jpg', translation: 'mleko' },
+                { name: 'rice', image: 'https://t3.ftcdn.net/jpg/09/70/00/82/360_F_970008251_YwEik2Y5O9qYtWtRXMHMQCLZLtSkqGeN.jpg', translation: 'ryż' },
+                { name: 'pasta', image: 'https://t4.ftcdn.net/jpg/04/71/64/11/360_F_471641167_mwxaWPoJDQNAuh4zrncCTg2wOwJtPI7W.jpg', translation: 'makaron' },
+                { name: 'cheese', image: 'https://t3.ftcdn.net/jpg/00/48/23/68/360_F_48236851_FuBolpayROwduyopfR3H37y2QRDvCTAH.jpg', translation: 'ser' },
+                { name: 'bread', image: 'https://t3.ftcdn.net/jpg/09/52/96/22/360_F_952962286_3cW8ALjPz49ZQ53ZCGSSg6K3GpKb9tu2.jpg', translation: 'chleb' },
+                { name: 'water', image: 'https://t4.ftcdn.net/jpg/02/81/45/91/360_F_281459162_1fIwKOZ5vZeXeZgw8CqgEMVsYgQr0gwy.jpg', translation: 'woda' }
+            ]
+        };
+        
+        // Lessons and exercises data
+        const lessons = [
+            {
+                title: "Lekcja 1: Rzeczowniki policzalne i niepoliczalne",
+                type: "lesson",
+                instruction: "Rzeczowniki dzielimy na policzalne (rzeczy, które można policzyć) i niepoliczalne (rzeczy, których nie da się policzyć).",
+                content: {
+                    countableExamples: [
+                        { item: foodItems.countable[0], text: "an apple (jedno jabłko)" },
+                        { item: foodItems.countable[1], text: "a banana (jeden banan)" },
+                        { item: foodItems.countable[2], text: "cookies (ciastka)" }
+                    ],
+                    uncountableExamples: [
+                        { item: foodItems.uncountable[0], text: "milk (mleko)" },
+                        { item: foodItems.uncountable[1], text: "rice (ryż)" },
+                        { item: foodItems.uncountable[2], text: "pasta (makaron)" }
+                    ],
+                    explanation: "Rzeczowniki policzalne mogą być w liczbie pojedynczej (an apple) lub mnogiej (apples). Niepoliczalne występują tylko w jednej formie (milk, rice)."
+                }
+            },
+            {
+                title: "Lekcja 2: A/An z rzeczownikami policzalnymi",
+                type: "lesson",
+                instruction: "A/An używamy tylko z pojedynczymi rzeczownikami policzalnymi.",
+                content: {
+                    explanation: "Używamy 'a' przed wyrazami zaczynającymi się od spółgłoski. Używamy 'an' przed wyrazami zaczynającymi się od samogłoski.",
+                    examples: [
+                        { item: foodItems.countable[0], text: "an apple", extraInfo: "Używamy 'an' bo 'apple' zaczyna się od samogłoski 'a'" },
+                        { item: foodItems.countable[1], text: "a banana", extraInfo: "Używamy 'a' bo 'banana' zaczyna się od spółgłoski 'b'" },
+                        { item: foodItems.countable[3], text: "a sandwich", extraInfo: "Używamy 'a' bo 'sandwich' zaczyna się od spółgłoski 's'" },
+                        { item: foodItems.countable[4], text: "an egg", extraInfo: "Używamy 'an' bo 'egg' zaczyna się od samogłoski 'e'" }
+                    ]
+                }
+            },
+            {
+                title: "Ćwiczenia: A/An",
+                type: "practice",
+                exercises: [
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.countable[4], // egg
+                        question: "Wybierz poprawną opcję:",
+                        options: ["a egg", "an egg"],
+                        correct: "an egg"
+                    },
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.countable[5], // orange
+                        question: "Wybierz poprawną opcję:",
+                        options: ["a orange", "an orange"],
+                        correct: "an orange"
+                    },
+                    {
+                        type: "wordOrder",
+                        food: foodItems.countable[3], // sandwich
+                        question: "Ułóż słowa w poprawnej kolejności:",
+                        words: ["is", "This", "sandwich", "a"],
+                        correct: "This is a sandwich"
+                    },
+                    {
+                        type: "fillBlank",
+                        food: foodItems.countable[1], // banana
+                        question: "Uzupełnij zdanie wpisując 'a' lub 'an':",
+                        sentence: "This is ___ banana.",
+                        blank: "a"
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.countable[0], // apple
+                        question: "Napisz pełne zdanie używając 'an':",
+                        hint: "To jest jabłko.",
+                        correct: "This is an apple."
+                    }
+                ]
+            },
+            {
+                title: "Lekcja 3: Some z rzeczownikami policzalnymi i niepoliczalnymi",
+                type: "lesson",
+                instruction: "Some używamy w zdaniach twierdzących z rzeczownikami policzalnymi w liczbie mnogiej oraz z niepoliczalnymi.",
+                content: {
+                    explanation: "Some oznacza 'trochę/kilka' i używamy go dla nieokreślonej ilości.",
+                    examples: [
+                        { item: foodItems.countable[0], text: "some apples", extraInfo: "Rzeczownik policzalny w liczbie mnogiej" },
+                        { item: foodItems.countable[2], text: "some cookies", extraInfo: "Rzeczownik policzalny w liczbie mnogiej" },
+                        { item: foodItems.uncountable[0], text: "some milk", extraInfo: "Rzeczownik niepoliczalny" },
+                        { item: foodItems.uncountable[1], text: "some rice", extraInfo: "Rzeczownik niepoliczalny" }
+                    ]
+                }
+            },
+            {
+                title: "Ćwiczenia: Some",
+                type: "practice",
+                exercises: [
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.countable[2], // cookies
+                        question: "Wybierz poprawną opcję dla zdania twierdzącego:",
+                        options: ["some cookie", "some cookies"],
+                        correct: "some cookies"
+                    },
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.uncountable[2], // pasta
+                        question: "Wybierz poprawną opcję dla zdania twierdzącego:",
+                        options: ["some pastas", "some pasta"],
+                        correct: "some pasta"
+                    },
+                    {
+                        type: "wordOrder",
+                        food: foodItems.uncountable[0], // milk
+                        question: "Ułóż słowa w poprawnej kolejności:",
+                        words: ["some", "I", "have", "milk"],
+                        correct: "I have some milk"
+                    },
+                    {
+                        type: "fillBlank",
+                        food: foodItems.countable[5], // orange
+                        question: "Uzupełnij zdanie wpisując 'some':",
+                        sentence: "I want ___ oranges.",
+                        blank: "some"
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.uncountable[1], // rice
+                        question: "Napisz pełne zdanie używając 'some':",
+                        hint: "Ona ma trochę ryżu.",
+                        correct: "She has some rice."
+                    }
+                ]
+            },
+            {
+                title: "Lekcja 4: A lot of z rzeczownikami policzalnymi i niepoliczalnymi",
+                type: "lesson",
+                instruction: "A lot of używamy, gdy mówimy o dużych ilościach, zarówno z rzeczownikami policzalnymi w liczbie mnogiej, jak i niepoliczalnymi.",
+                content: {
+                    explanation: "A lot of oznacza 'dużo' i używamy go dla dużych ilości.",
+                    examples: [
+                        { item: foodItems.countable[2], text: "a lot of cookies", extraInfo: "Rzeczownik policzalny w liczbie mnogiej" },
+                        { item: foodItems.countable[0], text: "a lot of apples", extraInfo: "Rzeczownik policzalny w liczbie mnogiej" },
+                        { item: foodItems.uncountable[1], text: "a lot of rice", extraInfo: "Rzeczownik niepoliczalny" },
+                        { item: foodItems.uncountable[2], text: "a lot of pasta", extraInfo: "Rzeczownik niepoliczalny" }
+                    ]
+                }
+            },
+            {
+                title: "Ćwiczenia: A lot of",
+                type: "practice",
+                exercises: [
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.countable[5], // orange
+                        question: "Wybierz poprawną opcję dla dużej ilości:",
+                        options: ["a lot of orange", "a lot of oranges"],
+                        correct: "a lot of oranges"
+                    },
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.uncountable[3], // cheese
+                        question: "Wybierz poprawną opcję dla dużej ilości:",
+                        options: ["a lot of cheese", "a lot of cheeses"],
+                        correct: "a lot of cheese"
+                    },
+                    {
+                        type: "wordOrder",
+                        food: foodItems.countable[2], // cookies
+                        question: "Ułóż słowa w poprawnej kolejności:",
+                        words: ["has", "a", "of", "He", "lot", "cookies"],
+                        correct: "He has a lot of cookies"
+                    },
+                    {
+                        type: "fillBlank",
+                        food: foodItems.uncountable[2], // pasta
+                        question: "Uzupełnij zdanie wpisując wyrażenie 'a lot of':",
+                        sentence: "They eat ___ ___ ___ pasta.",
+                        blank: "a lot of"
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.uncountable[0], // milk
+                        question: "Napisz pełne zdanie używając 'a lot of':",
+                        hint: "Mam dużo mleka.",
+                        correct: "I have a lot of milk."
+                    }
+                ]
+            },
+            {
+                title: "Lekcja 5: Any w przeczeniach",
+                type: "lesson",
+                instruction: "Any używamy w zdaniach przeczących z rzeczownikami policzalnymi w liczbie mnogiej oraz z niepoliczalnymi.",
+                content: {
+                    explanation: "Any oznacza 'żaden/żadna/żadne' w zdaniach przeczących.",
+                    examples: [
+                        { item: foodItems.countable[0], text: "I don't have any apples", extraInfo: "Rzeczownik policzalny w liczbie mnogiej" },
+                        { item: foodItems.countable[2], text: "There aren't any cookies", extraInfo: "Rzeczownik policzalny w liczbie mnogiej" },
+                        { item: foodItems.uncountable[0], text: "We don't have any milk", extraInfo: "Rzeczownik niepoliczalny" },
+                        { item: foodItems.uncountable[4], text: "There isn't any bread", extraInfo: "Rzeczownik niepoliczalny" }
+                    ]
+                }
+            },
+            {
+                title: "Ćwiczenia: Any",
+                type: "practice",
+                exercises: [
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.countable[2], // cookies
+                        question: "Wybierz poprawną opcję dla zdania przeczącego:",
+                        options: ["I don't have any cookie", "I don't have any cookies"],
+                        correct: "I don't have any cookies"
+                    },
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.uncountable[2], // pasta
+                        question: "Wybierz poprawną opcję dla zdania przeczącego:",
+                        options: ["We don't have any pasta", "We don't have any pastas"],
+                        correct: "We don't have any pasta"
+                    },
+                    {
+                        type: "wordOrder",
+                        food: foodItems.uncountable[4], // bread
+                        question: "Ułóż słowa w poprawnej kolejności:",
+                        words: ["have", "don't", "They", "bread", "any"],
+                        correct: "They don't have any bread"
+                    },
+                    {
+                        type: "fillBlank",
+                        food: foodItems.uncountable[3], // cheese
+                        question: "Uzupełnij zdanie wpisując 'any':",
+                        sentence: "She doesn't want ___ cheese.",
+                        blank: "any"
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.countable[5], // orange
+                        question: "Napisz pełne zdanie używając 'any' w przeczeniu:",
+                        hint: "On nie ma żadnych pomarańczy.",
+                        correct: "He doesn't have any oranges."
+                    }
+                ]
+            },
+            {
+                title: "Lekcja 6: There is/are - zdania twierdzące",
+                type: "lesson",
+                instruction: "There is/are używamy, gdy mówimy o istnieniu czegoś w danym miejscu.",
+                content: {
+                    explanation: "There is używamy z rzeczownikami w liczbie pojedynczej i niepoliczalnymi. There are używamy z rzeczownikami w liczbie mnogiej.",
+                    examples: [
+                        { item: foodItems.countable[0], text: "There is an apple", extraInfo: "Liczba pojedyncza - there is" },
+                        { item: foodItems.countable[0], text: "There are some apples", extraInfo: "Liczba mnoga - there are" },
+                        { item: foodItems.uncountable[0], text: "There is some milk", extraInfo: "Niepoliczalny - there is" },
+                        { item: foodItems.uncountable[1], text: "There is a lot of rice", extraInfo: "Niepoliczalny - there is" }
+                    ]
+                }
+            },
+            {
+                title: "Ćwiczenia: There is/are",
+                type: "practice",
+                exercises: [
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.uncountable[2], // pasta
+                        question: "Wybierz poprawną opcję:",
+                        options: ["There is some pasta", "There are some pasta"],
+                        correct: "There is some pasta"
+                    },
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.countable[2], // cookies
+                        question: "Wybierz poprawną opcję:",
+                        options: ["There is some cookies", "There are some cookies"],
+                        correct: "There are some cookies"
+                    },
+                    {
+                        type: "wordOrder",
+                        food: foodItems.countable[4], // egg
+                        question: "Ułóż słowa w poprawnej kolejności:",
+                        words: ["are", "There", "eggs", "some", "fridge", "the", "in"],
+                        correct: "There are some eggs in the fridge"
+                    },
+                    {
+                        type: "fillBlank",
+                        food: foodItems.uncountable[1], // rice
+                        question: "Uzupełnij zdanie wpisując 'There is':",
+                        sentence: "___ ___ some rice on the table.",
+                        blank: "There is"
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.countable[3], // sandwich
+                        question: "Napisz pełne zdanie używając 'There is':",
+                        hint: "Na stole jest kanapka.",
+                        correct: "There is a sandwich on the table."
+                    }
+                ]
+            },
+            {
+                title: "Lekcja 7: There isn't/aren't - zdania przeczące",
+                type: "lesson",
+                instruction: "There isn't/aren't używamy w zdaniach przeczących, gdy mówimy o braku czegoś w danym miejscu.",
+                content: {
+                    explanation: "There isn't używamy z rzeczownikami w liczbie pojedynczej i niepoliczalnymi. There aren't używamy z rzeczownikami w liczbie mnogiej.",
+                    examples: [
+                        { item: foodItems.countable[0], text: "There isn't an apple", extraInfo: "Liczba pojedyncza - there isn't" },
+                        { item: foodItems.countable[0], text: "There aren't any apples", extraInfo: "Liczba mnoga - there aren't" },
+                        { item: foodItems.uncountable[0], text: "There isn't any milk", extraInfo: "Niepoliczalny - there isn't" },
+                        { item: foodItems.uncountable[1], text: "There isn't any rice", extraInfo: "Niepoliczalny - there isn't" }
+                    ]
+                }
+            },
+            {
+                title: "Ćwiczenia: There isn't/aren't",
+                type: "practice",
+                exercises: [
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.uncountable[3], // cheese
+                        question: "Wybierz poprawną opcję:",
+                        options: ["There isn't any cheese", "There aren't any cheese"],
+                        correct: "There isn't any cheese"
+                    },
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.countable[5], // orange
+                        question: "Wybierz poprawną opcję:",
+                        options: ["There isn't any oranges", "There aren't any oranges"],
+                        correct: "There aren't any oranges"
+                    },
+                    {
+                        type: "wordOrder",
+                        food: foodItems.uncountable[4], // bread
+                        question: "Ułóż słowa w poprawnej kolejności:",
+                        words: ["isn't", "There", "bread", "any", "left"],
+                        correct: "There isn't any bread left"
+                    },
+                    {
+                        type: "fillBlank",
+                        food: foodItems.countable[2], // cookies
+                        question: "Uzupełnij zdanie wpisując 'There aren't':",
+                        sentence: "___ ___ any cookies in the jar.",
+                        blank: "There aren't"
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.uncountable[0], // milk
+                        question: "Napisz pełne zdanie używając 'There isn't':",
+                        hint: "W lodówce nie ma mleka.",
+                        correct: "There isn't any milk in the fridge."
+                    }
+                ]
+            },
+            {
+                title: "Test końcowy",
+                type: "practice",
+                exercises: [
+                    {
+                        type: "multipleChoice",
+                        food: foodItems.countable[4], // egg
+                        question: "Wybierz poprawną opcję:",
+                        options: ["a egg", "an egg"],
+                        correct: "an egg"
+                    },
+                    {
+                        type: "fillBlank",
+                        food: foodItems.uncountable[0], // milk
+                        question: "Uzupełnij zdanie wpisując 'some':",
+                        sentence: "I need ___ milk for breakfast.",
+                        blank: "some"
+                    },
+                    {
+                        type: "fillBlank",
+                        food: foodItems.countable[2], // cookies
+                        question: "Uzupełnij zdanie wpisując 'a lot of':",
+                        sentence: "She bought ___ ___ ___ cookies.",
+                        blank: "a lot of"
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.uncountable[3], // cheese
+                        question: "Napisz zdanie przeczące używając 'any':",
+                        hint: "Nie mamy żadnego sera.",
+                        correct: "We don't have any cheese."
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.uncountable[2], // pasta
+                        question: "Napisz pełne zdanie używając 'There is':",
+                        hint: "Na stole jest trochę makaronu.",
+                        correct: "There is some pasta on the table."
+                    },
+                    {
+                        type: "typeSentence",
+                        food: foodItems.countable[5], // orange
+                        question: "Napisz pełne zdanie używając 'There aren't':",
+                        hint: "W lodówce nie ma żadnych pomarańczy.",
+                        correct: "There aren't any oranges in the fridge."
+                    }
+                ]
+            },
+            {
+                title: "Podsumowanie",
+                type: "summary",
+                content: {
+                    points: [
+                        "A/an używamy tylko z policzalnymi rzeczownikami w liczbie pojedynczej (a banana, an apple).",
+                        "Some używamy w zdaniach twierdzących z rzeczownikami policzalnymi w liczbie mnogiej (some apples) i niepoliczalnymi (some milk).",
+                        "A lot of używamy dla dużych ilości z rzeczownikami policzalnymi w liczbie mnogiej (a lot of cookies) i niepoliczalnymi (a lot of pasta).",
+                        "Any używamy w zdaniach przeczących z rzeczownikami policzalnymi w liczbie mnogiej (I don't have any oranges) i niepoliczalnymi (I don't have any cheese).",
+                        "There is używamy z rzeczownikami w liczbie pojedynczej i niepoliczalnymi (There is an apple, There is some milk).",
+                        "There are używamy z rzeczownikami w liczbie mnogiej (There are some apples).",
+                        "There isn't używamy z rzeczownikami w liczbie pojedynczej i niepoliczalnymi (There isn't an apple, There isn't any milk).",
+                        "There aren't używamy z rzeczownikami w liczbie mnogiej (There aren't any apples)."
+                    ]
+                }
+            }
+        ];
+        
+        // DOM elements
+        const mainContent = document.getElementById('mainContent');
+        const progressBar = document.getElementById('progressBar');
+        const prevButton = document.getElementById('prevButton');
+        const nextButton = document.getElementById('nextButton');
+        const scoreText = document.getElementById('scoreText');
+        const starsContainer = document.getElementById('starsContainer');
+        const celebration = document.getElementById('celebration');
+        
+        // Initialize the game
+        function initGame() {
+            updateProgressBar();
+            loadLesson(gameState.currentLessonIndex);
+            
+            // Add event listeners
+            prevButton.addEventListener('click', goToPreviousLesson);
+            nextButton.addEventListener('click', goToNextLesson);
+        }
+        
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((gameState.currentLessonIndex + 1) / lessons.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+        
+        // Load lesson content
+        function loadLesson(index) {
+            const lesson = lessons[index];
+            
+            // Clear main content
+            mainContent.innerHTML = '';
+            
+            // Set navigation button states
+            prevButton.disabled = index === 0;
+            nextButton.disabled = lesson.type === 'practice';
+            
+            // Create lesson title
+            const titleElement = document.createElement('div');
+            titleElement.className = 'lesson-title';
+            titleElement.textContent = lesson.title;
+            mainContent.appendChild(titleElement);
+            
+            // Create instruction
+            const instructionElement = document.createElement('div');
+            instructionElement.className = 'instruction';
+            instructionElement.textContent = lesson.instruction;
+            mainContent.appendChild(instructionElement);
+            
+            // Load content based on lesson type
+            if (lesson.type === 'lesson') {
+                loadLessonContent(lesson);
+            } else if (lesson.type === 'practice') {
+                gameState.currentExerciseIndex = 0;
+                gameState.currentAttempts = 0;
+                loadExercise(lesson.exercises[0]);
+            } else if (lesson.type === 'summary') {
+                loadSummary(lesson);
+            }
+        }
+        
+        // Load lesson content
+        function loadLessonContent(lesson) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            
+            if (lesson.content.countableExamples && lesson.content.uncountableExamples) {
+                // Lesson 1: Countable vs Uncountable
+                const countableTitle = document.createElement('h3');
+                countableTitle.textContent = 'Rzeczowniki policzalne:';
+                section.appendChild(countableTitle);
+                
+                const countableContainer = document.createElement('div');
+                countableContainer.className = 'examples-container';
+                
+                lesson.content.countableExamples.forEach(example => {
+                    const card = createExampleCard(example.item, example.text);
+                    countableContainer.appendChild(card);
+                });
+                
+                section.appendChild(countableContainer);
+                
+                const uncountableTitle = document.createElement('h3');
+                uncountableTitle.textContent = 'Rzeczowniki niepoliczalne:';
+                section.appendChild(uncountableTitle);
+                
+                const uncountableContainer = document.createElement('div');
+                uncountableContainer.className = 'examples-container';
+                
+                lesson.content.uncountableExamples.forEach(example => {
+                    const card = createExampleCard(example.item, example.text);
+                    uncountableContainer.appendChild(card);
+                });
+                
+                section.appendChild(uncountableContainer);
+            } else {
+                // Regular lesson with examples
+                const explanation = document.createElement('p');
+                explanation.textContent = lesson.content.explanation;
+                section.appendChild(explanation);
+                
+                const examplesContainer = document.createElement('div');
+                examplesContainer.className = 'examples-container';
+                
+                lesson.content.examples.forEach(example => {
+                    const card = createExampleCard(example.item, example.text, example.extraInfo);
+                    examplesContainer.appendChild(card);
+                });
+                
+                section.appendChild(examplesContainer);
+            }
+            
+            mainContent.appendChild(section);
+        }
+        
+        // Create example card
+        function createExampleCard(item, text, extraInfo) {
+            const card = document.createElement('div');
+            card.className = 'example-card';
+            
+            const img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.name;
+            card.appendChild(img);
+            
+            const textElement = document.createElement('div');
+            textElement.className = 'example-text';
+            textElement.textContent = text;
+            card.appendChild(textElement);
+            
+            const translationElement = document.createElement('div');
+            translationElement.className = 'example-translation';
+            translationElement.textContent = `(${item.translation})`;
+            card.appendChild(translationElement);
+            
+            if (extraInfo) {
+                const infoElement = document.createElement('div');
+                infoElement.className = 'example-translation';
+                infoElement.style.marginTop = '5px';
+                infoElement.style.fontSize = '0.8rem';
+                infoElement.textContent = extraInfo;
+                card.appendChild(infoElement);
+            }
+            
+            return card;
+        }
+        
+        // Load exercise
+        function loadExercise(exercise) {
+            const exerciseContainer = document.createElement('div');
+            exerciseContainer.className = 'exercise-container';
+            
+            // Create food image
+            const foodImage = document.createElement('img');
+            foodImage.className = 'food-image';
+            foodImage.src = exercise.food.image;
+            foodImage.alt = exercise.food.name;
+            exerciseContainer.appendChild(foodImage);
+            
+            // Create food name
+            const foodName = document.createElement('div');
+            foodName.className = 'food-name';
+            foodName.textContent = `(${exercise.food.translation})`;
+            exerciseContainer.appendChild(foodName);
+            
+            // Create question
+            const question = document.createElement('div');
+            question.textContent = exercise.question;
+            question.style.textAlign = 'center';
+            question.style.marginBottom = '15px';
+            question.style.fontWeight = 'bold';
+            exerciseContainer.appendChild(question);
+            
+            // Load specific exercise type
+            if (exercise.type === 'multipleChoice') {
+                loadMultipleChoiceExercise(exerciseContainer, exercise);
+            } else if (exercise.type === 'wordOrder') {
+                loadWordOrderExercise(exerciseContainer, exercise);
+            } else if (exercise.type === 'fillBlank') {
+                loadFillBlankExercise(exerciseContainer, exercise);
+            } else if (exercise.type === 'typeSentence') {
+                loadTypeSentenceExercise(exerciseContainer, exercise);
+            }
+            
+            // Create feedback area
+            const feedback = document.createElement('div');
+            feedback.className = 'feedback';
+            feedback.id = 'feedback';
+            exerciseContainer.appendChild(feedback);
+            
+            mainContent.appendChild(exerciseContainer);
+        }
+        
+        // Load multiple choice exercise
+        function loadMultipleChoiceExercise(container, exercise) {
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'options-container';
+            
+            // Shuffle options
+            const shuffledOptions = [...exercise.options].sort(() => Math.random() - 0.5);
+            
+            shuffledOptions.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-button';
+                button.textContent = option;
+                button.addEventListener('click', () => checkMultipleChoiceAnswer(button, option, exercise.correct));
+                optionsContainer.appendChild(button);
+            });
+            
+            container.appendChild(optionsContainer);
+        }
+        
+        // Check multiple choice answer
+        function checkMultipleChoiceAnswer(button, selected, correct) {
+            gameState.currentAttempts++;
+            gameState.totalAttempts++;
+            
+            const allButtons = document.querySelectorAll('.option-button');
+            allButtons.forEach(btn => btn.disabled = true);
+            
+            const feedback = document.getElementById('feedback');
+            
+            if (selected === correct) {
+                button.classList.add('correct');
+                feedback.textContent = 'Dobrze! Poprawna odpowiedź!';
+                feedback.className = 'feedback correct';
+                gameState.score++;
+                updateScore();
+                showCelebration();
+                
+                setTimeout(() => {
+                    goToNextExercise();
+                }, 1500);
+            } else {
+                button.classList.add('incorrect');
+                feedback.textContent = 'Niestety, to nie jest poprawna odpowiedź. Spróbuj jeszcze raz!';
+                feedback.className = 'feedback incorrect';
+                
+                if (gameState.currentAttempts >= gameState.maxAttemptsPerQuestion) {
+                    // Show correct answer
+                    allButtons.forEach(btn => {
+                        if (btn.textContent === correct) {
+                            btn.classList.add('correct');
+                        }
+                    });
+                    
+                    feedback.textContent = `Poprawna odpowiedź to: ${correct}`;
+                    
+                    setTimeout(() => {
+                        goToNextExercise();
+                    }, 2000);
+                } else {
+                    // Allow another attempt
+                    setTimeout(() => {
+                        allButtons.forEach(btn => {
+                            if (!btn.classList.contains('incorrect')) {
+                                btn.disabled = false;
+                            }
+                        });
+                        feedback.className = 'feedback';
+                    }, 1500);
+                }
+            }
+        }
+        
+        // Load word order exercise
+        function loadWordOrderExercise(container, exercise) {
+            // Create words to choose from
+            const wordContainer = document.createElement('div');
+            wordContainer.className = 'word-container';
+            
+            // Shuffle words
+            const shuffledWords = [...exercise.words].sort(() => Math.random() - 0.5);
+            
+            shuffledWords.forEach(word => {
+                const wordTile = document.createElement('div');
+                wordTile.className = 'word-tile';
+                wordTile.textContent = word;
+                wordTile.setAttribute('data-word', word);
+                wordTile.addEventListener('click', () => selectWord(wordTile));
+                wordContainer.appendChild(wordTile);
+            });
+            
+            container.appendChild(wordContainer);
+            
+            // Create answer container
+            const answerContainer = document.createElement('div');
+            answerContainer.className = 'answer-container';
+            answerContainer.id = 'answerContainer';
+            container.appendChild(answerContainer);
+            
+            // Create check button
+            const checkButton = document.createElement('button');
+            checkButton.className = 'check-button';
+            checkButton.textContent = 'Sprawdź';
+            checkButton.addEventListener('click', () => checkWordOrderAnswer(exercise.correct));
+            container.appendChild(checkButton);
+            
+            // Create hint button
+            const hintButton = document.createElement('button');
+            hintButton.className = 'hint-button';
+            hintButton.textContent = 'Podpowiedź';
+            hintButton.addEventListener('click', showWordOrderHint);
+            container.appendChild(hintButton);
+            
+            // Create hint text
+            const hintText = document.createElement('div');
+            hintText.className = 'hint-text';
+            hintText.id = 'hintText';
+            container.appendChild(hintText);
+        }
+        
+        // Select word
+        function selectWord(wordTile) {
+            wordTile.style.display = 'none';
+            
+            const answerContainer = document.getElementById('answerContainer');
+            
+            const selectedWord = document.createElement('div');
+            selectedWord.className = 'word-tile';
+            selectedWord.textContent = wordTile.textContent;
+            selectedWord.setAttribute('data-word', wordTile.getAttribute('data-word'));
+            selectedWord.addEventListener('click', () => {
+                answerContainer.removeChild(selectedWord);
+                wordTile.style.display = 'block';
+            });
+            
+            answerContainer.appendChild(selectedWord);
+        }
+        
+        // Show word order hint
+        function showWordOrderHint() {
+            const hintText = document.getElementById('hintText');
+            hintText.textContent = 'Pamiętaj, że zdanie zaczyna się od dużej litery i zawiera podmiot, czasownik i dopełnienie.';
+        }
+        
+        // Check word order answer
+        function checkWordOrderAnswer(correct) {
+            gameState.currentAttempts++;
+            gameState.totalAttempts++;
+            
+            const answerContainer = document.getElementById('answerContainer');
+            const selectedWords = Array.from(answerContainer.children).map(child => child.getAttribute('data-word'));
+            const userAnswer = selectedWords.join(' ');
+            
+            const feedback = document.getElementById('feedback');
+            
+            if (userAnswer === correct) {
+                feedback.textContent = 'Dobrze! Poprawna odpowiedź!';
+                feedback.className = 'feedback correct';
+                gameState.score++;
+                updateScore();
+                showCelebration();
+                
+                // Disable all word tiles
+                document.querySelectorAll('.word-tile').forEach(tile => {
+                    tile.style.pointerEvents = 'none';
+                });
+                
+                document.querySelector('.check-button').disabled = true;
+                
+                setTimeout(() => {
+                    goToNextExercise();
+                }, 1500);
+            } else {
+                feedback.textContent = 'Niestety, to nie jest poprawna kolejność. Spróbuj jeszcze raz!';
+                feedback.className = 'feedback incorrect';
+                
+                if (gameState.currentAttempts >= gameState.maxAttemptsPerQuestion) {
+                    // Show correct answer
+                    answerContainer.innerHTML = '';
+                    
+                    correct.split(' ').forEach(word => {
+                        const correctWord = document.createElement('div');
+                        correctWord.className = 'word-tile correct';
+                        correctWord.textContent = word;
+                        correctWord.style.pointerEvents = 'none';
+                        answerContainer.appendChild(correctWord);
+                    });
+                    
+                    // Disable all word tiles
+                    document.querySelectorAll('.word-tile').forEach(tile => {
+                        tile.style.pointerEvents = 'none';
+                    });
+                    
+                    document.querySelector('.check-button').disabled = true;
+                    
+                    feedback.textContent = `Poprawna odpowiedź to: ${correct}`;
+                    
+                    setTimeout(() => {
+                        goToNextExercise();
+                    }, 2000);
+                }
+            }
+        }
+        
+        // Load fill-in-the-blank exercise
+        function loadFillBlankExercise(container, exercise) {
+            const sentenceContainer = document.createElement('div');
+            sentenceContainer.className = 'sentence-container';
+            
+            const sentenceParts = exercise.sentence.split('___');
+            
+            sentenceContainer.appendChild(document.createTextNode(sentenceParts[0]));
+            
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'fill-input';
+            input.id = 'fillInput';
+            sentenceContainer.appendChild(input);
+            
+            if (sentenceParts.length > 1) {
+                sentenceContainer.appendChild(document.createTextNode(sentenceParts[1]));
+            }
+            
+            container.appendChild(sentenceContainer);
+            
+            // Create check button
+            const checkButton = document.createElement('button');
+            checkButton.className = 'check-button';
+            checkButton.textContent = 'Sprawdź';
+            checkButton.addEventListener('click', () => checkFillBlankAnswer(exercise.blank));
+            container.appendChild(checkButton);
+            
+            // Create hint button
+            const hintButton = document.createElement('button');
+            hintButton.className = 'hint-button';
+            hintButton.textContent = 'Podpowiedź';
+            hintButton.addEventListener('click', () => showFillBlankHint(exercise.blank));
+            container.appendChild(hintButton);
+            
+            // Create hint text
+            const hintText = document.createElement('div');
+            hintText.className = 'hint-text';
+            hintText.id = 'hintText';
+            container.appendChild(hintText);
+        }
+        
+        // Show fill blank hint
+        function showFillBlankHint(blank) {
+            const hintText = document.getElementById('hintText');
+            
+            if (blank === 'a' || blank === 'an') {
+                hintText.textContent = 'Wybierz "a" przed spółgłoską lub "an" przed samogłoską.';
+            } else if (blank === 'some') {
+                hintText.textContent = 'Użyj "some" dla nieokreślonej ilości w zdaniu twierdzącym.';
+            } else if (blank === 'any') {
+                hintText.textContent = 'Użyj "any" w zdaniu przeczącym.';
+            } else if (blank === 'a lot of') {
+                hintText.textContent = 'Użyj "a lot of" dla dużej ilości.';
+            } else if (blank === 'There is') {
+                hintText.textContent = 'Użyj "There is" dla pojedynczych rzeczy lub niepoliczalnych.';
+            } else if (blank === 'There are') {
+                hintText.textContent = 'Użyj "There are" dla rzeczy w liczbie mnogiej.';
+            } else if (blank === 'There isn\'t') {
+                hintText.textContent = 'Użyj "There isn\'t" dla przeczenia z pojedynczymi lub niepoliczalnymi.';
+            } else if (blank === 'There aren\'t') {
+                hintText.textContent = 'Użyj "There aren\'t" dla przeczenia z liczbą mnogą.';
+            }
+        }
+        
+        // Check fill blank answer
+        function checkFillBlankAnswer(correct) {
+            gameState.currentAttempts++;
+            gameState.totalAttempts++;
+            
+            const input = document.getElementById('fillInput');
+            const userAnswer = input.value.trim();
+            
+            const feedback = document.getElementById('feedback');
+            
+            if (userAnswer.toLowerCase() === correct.toLowerCase()) {
+                input.style.borderColor = 'var(--success-color)';
+                input.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+                feedback.textContent = 'Dobrze! Poprawna odpowiedź!';
+                feedback.className = 'feedback correct';
+                gameState.score++;
+                updateScore();
+                showCelebration();
+                
+                input.disabled = true;
+                document.querySelector('.check-button').disabled = true;
+                
+                setTimeout(() => {
+                    goToNextExercise();
+                }, 1500);
+            } else {
+                input.style.borderColor = 'var(--error-color)';
+                input.style.backgroundColor = 'rgba(244, 67, 54, 0.1)';
+                feedback.textContent = 'Niestety, to nie jest poprawna odpowiedź. Spróbuj jeszcze raz!';
+                feedback.className = 'feedback incorrect';
+                
+                if (gameState.currentAttempts >= gameState.maxAttemptsPerQuestion) {
+                    // Show correct answer
+                    input.value = correct;
+                    input.style.borderColor = 'var(--success-color)';
+                    input.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+                    input.disabled = true;
+                    document.querySelector('.check-button').disabled = true;
+                    
+                    feedback.textContent = `Poprawna odpowiedź to: ${correct}`;
+                    
+                    setTimeout(() => {
+                        goToNextExercise();
+                    }, 2000);
+                }
+            }
+        }
+        
+        // Load type sentence exercise
+        function loadTypeSentenceExercise(container, exercise) {
+            const questionText = document.createElement('div');
+            questionText.textContent = exercise.hint;
+            questionText.style.fontStyle = 'italic';
+            questionText.style.marginBottom = '15px';
+            questionText.style.textAlign = 'center';
+            container.appendChild(questionText);
+            
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'full-sentence-input';
+            input.id = 'fullSentenceInput';
+            input.placeholder = 'Wpisz pełne zdanie...';
+            container.appendChild(input);
+            
+            // Create check button
+            const checkButton = document.createElement('button');
+            checkButton.className = 'check-button';
+            checkButton.textContent = 'Sprawdź';
+            checkButton.addEventListener('click', () => checkTypeSentenceAnswer(exercise.correct));
+            container.appendChild(checkButton);
+            
+            // Create hint button
+            const hintButton = document.createElement('button');
+            hintButton.className = 'hint-button';
+            hintButton.textContent = 'Podpowiedź';
+            hintButton.addEventListener('click', () => showTypeSentenceHint(exercise.correct));
+            container.appendChild(hintButton);
+            
+            // Create hint text
+            const hintText = document.createElement('div');
+            hintText.className = 'hint-text';
+            hintText.id = 'hintText';
+            container.appendChild(hintText);
+        }
+        
+        // Show type sentence hint
+        function showTypeSentenceHint(correct) {
+            const hintText = document.getElementById('hintText');
+            
+            const words = correct.split(' ');
+            const firstWord = words[0];
+            
+            if (firstWord === 'There') {
+                hintText.textContent = `Zdanie zaczyna się od "${firstWord}" i ma ${words.length} słów.`;
+            } else {
+                hintText.textContent = `Zdanie zaczyna się od "${firstWord}" i ma ${words.length} słów.`;
+            }
+        }
+        
+        // Check type sentence answer
+        function checkTypeSentenceAnswer(correct) {
+            gameState.currentAttempts++;
+            gameState.totalAttempts++;
+            
+            const input = document.getElementById('fullSentenceInput');
+            const userAnswer = input.value.trim();
+            
+            const feedback = document.getElementById('feedback');
+            
+            // Normalize for comparison
+            const normalizedUserAnswer = userAnswer.toLowerCase().replace(/\s+/g, ' ').replace(/[.,!?]+$/, '');
+            const normalizedCorrect = correct.toLowerCase().replace(/\s+/g, ' ').replace(/[.,!?]+$/, '');
+            
+            if (normalizedUserAnswer === normalizedCorrect) {
+                input.style.borderColor = 'var(--success-color)';
+                input.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+                feedback.textContent = 'Dobrze! Poprawna odpowiedź!';
+                feedback.className = 'feedback correct';
+                gameState.score++;
+                updateScore();
+                showCelebration();
+                
+                input.disabled = true;
+                document.querySelector('.check-button').disabled = true;
+                
+                setTimeout(() => {
+                    goToNextExercise();
+                }, 1500);
+            } else {
+                input.style.borderColor = 'var(--error-color)';
+                input.style.backgroundColor = 'rgba(244, 67, 54, 0.1)';
+                feedback.textContent = 'Niestety, to nie jest poprawna odpowiedź. Spróbuj jeszcze raz!';
+                feedback.className = 'feedback incorrect';
+                
+                if (gameState.currentAttempts >= gameState.maxAttemptsPerQuestion) {
+                    // Show correct answer
+                    input.value = correct;
+                    input.style.borderColor = 'var(--success-color)';
+                    input.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+                    input.disabled = true;
+                    document.querySelector('.check-button').disabled = true;
+                    
+                    feedback.textContent = `Poprawna odpowiedź to: ${correct}`;
+                    
+                    setTimeout(() => {
+                        goToNextExercise();
+                    }, 2000);
+                }
+            }
+        }
+        
+        // Load summary
+        function loadSummary(lesson) {
+            const summary = document.createElement('div');
+            summary.className = 'summary';
+            
+            const title = document.createElement('div');
+            title.className = 'summary-title';
+            title.textContent = 'Gratulacje! Nauczyłeś się:';
+            summary.appendChild(title);
+            
+            const content = document.createElement('div');
+            content.className = 'summary-content';
+            
+            lesson.content.points.forEach(point => {
+                const item = document.createElement('div');
+                item.className = 'summary-item';
+                item.textContent = point;
+                content.appendChild(item);
+            });
+            
+            summary.appendChild(content);
+            
+            // Final score
+            const finalScore = document.createElement('div');
+            finalScore.style.textAlign = 'center';
+            finalScore.style.fontSize = '1.3rem';
+            finalScore.style.margin = '20px 0';
+            finalScore.textContent = `Twój końcowy wynik: ${gameState.score}/${gameState.totalAttempts}`;
+            summary.appendChild(finalScore);
+            
+            // Reset button
+            const resetButton = document.createElement('button');
+            resetButton.className = 'check-button';
+            resetButton.textContent = 'Zacznij od nowa';
+            resetButton.style.backgroundColor = 'var(--primary-color)';
+            resetButton.style.color = 'white';
+            resetButton.addEventListener('click', resetGame);
+            summary.appendChild(resetButton);
+            
+            mainContent.appendChild(summary);
+        }
+        
+        // Go to next exercise
+        function goToNextExercise() {
+            const currentLesson = lessons[gameState.currentLessonIndex];
+            gameState.currentExerciseIndex++;
+            gameState.currentAttempts = 0;
+            
+            if (gameState.currentExerciseIndex < currentLesson.exercises.length) {
+                loadExercise(currentLesson.exercises[gameState.currentExerciseIndex]);
+            } else {
+                // All exercises completed
+                nextButton.disabled = false;
+                
+                // Show completion message
+                mainContent.innerHTML = '';
+                
+                const titleElement = document.createElement('div');
+                titleElement.className = 'lesson-title';
+                titleElement.textContent = currentLesson.title;
+                mainContent.appendChild(titleElement);
+                
+                const completionMessage = document.createElement('div');
+                completionMessage.className = 'instruction';
+                completionMessage.textContent = 'Świetnie! Ukończyłeś wszystkie ćwiczenia w tej sekcji!';
+                mainContent.appendChild(completionMessage);
+                
+                const celebrationEmoji = document.createElement('div');
+                celebrationEmoji.style.fontSize = '5rem';
+                celebrationEmoji.style.textAlign = 'center';
+                celebrationEmoji.style.margin = '30px 0';
+                celebrationEmoji.innerHTML = '🎉';
+                mainContent.appendChild(celebrationEmoji);
+                
+                const nextPrompt = document.createElement('div');
+                nextPrompt.style.textAlign = 'center';
+                nextPrompt.style.margin = '20px 0';
+                nextPrompt.textContent = 'Kliknij "Następny", aby kontynuować.';
+                mainContent.appendChild(nextPrompt);
+            }
+        }
+        
+        // Go to previous lesson
+        function goToPreviousLesson() {
+            if (gameState.currentLessonIndex > 0) {
+                gameState.currentLessonIndex--;
+                updateProgressBar();
+                loadLesson(gameState.currentLessonIndex);
+            }
+        }
+        
+        // Go to next lesson
+        function goToNextLesson() {
+            if (gameState.currentLessonIndex < lessons.length - 1) {
+                gameState.currentLessonIndex++;
+                updateProgressBar();
+                loadLesson(gameState.currentLessonIndex);
+            }
+        }
+        
+        // Update score
+        function updateScore() {
+            scoreText.textContent = `Wynik: ${gameState.score}/${gameState.totalAttempts}`;
+            
+            // Update stars
+            const stars = document.querySelectorAll('.star');
+            const percentage = gameState.score / gameState.totalAttempts;
+            
+            stars.forEach((star, index) => {
+                star.classList.remove('filled');
+            });
+            
+            if (percentage >= 0.9) {
+                stars[0].classList.add('filled');
+                stars[1].classList.add('filled');
+                stars[2].classList.add('filled');
+            } else if (percentage >= 0.7) {
+                stars[0].classList.add('filled');
+                stars[1].classList.add('filled');
+            } else if (percentage >= 0.4) {
+                stars[0].classList.add('filled');
+            }
+        }
+        
+        // Show celebration
+        function showCelebration() {
+            celebration.style.display = 'block';
+            celebration.innerHTML = '';
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                confetti.style.backgroundColor = getRandomColor();
+                celebration.appendChild(confetti);
+            }
+            
+            setTimeout(() => {
+                celebration.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Get random color
+        function getRandomColor() {
+            const colors = ['#4CAF50', '#FFC107', '#2196F3', '#9C27B0', '#F44336', '#FF9800'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+        
+        // Reset game
+        function resetGame() {
+            gameState.currentLessonIndex = 0;
+            gameState.currentExerciseIndex = 0;
+            gameState.score = 0;
+            gameState.totalAttempts = 0;
+            gameState.currentAttempts = 0;
+            gameState.completed = false;
+            
+            updateProgressBar();
+            loadLesson(0);
+            updateScore();
+        }
+        
+        // Start the game when the page loads
+        window.onload = initGame;
+    </script>
+</body>
+</html>

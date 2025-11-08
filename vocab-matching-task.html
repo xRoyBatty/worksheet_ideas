@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary Matching Task</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #6366f1;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .matching-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .canvas-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .column-title {
+            font-weight: 700;
+            color: #6366f1;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+        
+        .item {
+            padding: 18px 20px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+            line-height: 1.6;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .item.word {
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #1e293b;
+        }
+        
+        .item.definition {
+            font-size: 0.95em;
+            color: #475569;
+        }
+        
+        .item:hover {
+            transform: translateY(-3px);
+            border-color: #6366f1;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+        
+        .item.selected {
+            background: #6366f1;
+            color: white;
+            border-color: #6366f1;
+            transform: scale(1.03);
+        }
+        
+        .item.matched {
+            background: #ede9fe;
+            border-color: #8b5cf6;
+            cursor: pointer;
+        }
+        
+        .item.matched:hover {
+            background: #ddd6fe;
+        }
+        
+        .item.correct {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+            animation: correctPulse 0.6s ease;
+        }
+        
+        .item.incorrect {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+            animation: shake 0.5s ease;
+        }
+        
+        .item.checked {
+            pointer-events: none;
+        }
+        
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 14px 35px;
+            font-size: 1.05em;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .check-btn {
+            background: #6366f1;
+            color: white;
+        }
+        
+        .check-btn:hover {
+            background: #4f46e5;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+        
+        .reset-btn {
+            background: #94a3b8;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background: #64748b;
+        }
+        
+        .download-btn {
+            background: #10b981;
+            color: white;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .download-btn.show {
+            display: inline-block;
+        }
+        
+        .download-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.2em;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .result.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+        
+        .result.partial {
+            background: #fef3c7;
+            color: #92400e;
+            border: 2px solid #f59e0b;
+        }
+        
+        @media (max-width: 768px) {
+            .matching-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Vocabulary Matching</h1>
+        <p class="subtitle">Match each word with its correct definition</p>
+        
+        <div class="matching-wrapper">
+            <canvas class="canvas-layer" id="canvas"></canvas>
+            <div class="matching-container" id="container">
+                <div class="column">
+                    <div class="column-title">🔤 Words</div>
+                    <div class="item word" data-id="1">to entice</div>
+                    <div class="item word" data-id="2">scarcity</div>
+                    <div class="item word" data-id="3">to miss out on</div>
+                    <div class="item word" data-id="4">to run out</div>
+                    <div class="item word" data-id="5">a freebie</div>
+                    <div class="item word" data-id="6">to trigger</div>
+                    <div class="item word" data-id="7">content</div>
+                </div>
+                <div class="column" id="definitions">
+                    <div class="column-title">📖 Definitions</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="button-container">
+            <button class="check-btn" onclick="checkAnswers()">Check Answers</button>
+            <button class="reset-btn" onclick="resetTask()">Reset</button>
+            <button class="download-btn" id="downloadBtn" onclick="generatePDF()">📥 Download Vocabulary PDF</button>
+        </div>
+        
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        const vocabulary = {
+            1: {
+                word: "to entice",
+                definition: "to attract or tempt someone by offering something appealing",
+                polish: "kusić, nęcić, wabić"
+            },
+            2: {
+                word: "scarcity",
+                definition: "a situation where there is not enough of something",
+                polish: "niedobór, niedostatek, brak"
+            },
+            3: {
+                word: "to miss out on",
+                definition: "to lose an opportunity to do or have something",
+                polish: "przegapić, stracić okazję"
+            },
+            4: {
+                word: "to run out",
+                definition: "to use all of something so that there is none left",
+                polish: "wyczerpać się, skończyć się"
+            },
+            5: {
+                word: "a freebie",
+                definition: "something given free of charge",
+                polish: "gratisowy dodatek, darmowy prezent"
+            },
+            6: {
+                word: "to trigger",
+                definition: "to cause something to start or happen",
+                polish: "wywołać, uruchomić, spowodować"
+            },
+            7: {
+                word: "content",
+                definition: "satisfied and happy with what you have",
+                polish: "zadowolony, usatysfakcjonowany"
+            }
+        };
+
+        let matches = {};
+        let ctx;
+        let isChecked = false;
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function setupCanvas() {
+            const canvas = document.getElementById('canvas');
+            const container = document.getElementById('container');
+            
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+            
+            ctx = canvas.getContext('2d');
+        }
+
+        function drawLines() {
+            const canvas = document.getElementById('canvas');
+            const container = document.getElementById('container');
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            Object.keys(matches).forEach(wordId => {
+                const defId = matches[wordId];
+                
+                const wordItem = document.querySelector(`.word[data-id="${wordId}"]`);
+                const defItem = document.querySelector(`.definition[data-id="${defId}"]`);
+                
+                if (wordItem && defItem) {
+                    const wordRect = wordItem.getBoundingClientRect();
+                    const defRect = defItem.getBoundingClientRect();
+                    const containerRect = container.getBoundingClientRect();
+                    
+                    const x1 = wordRect.right - containerRect.left;
+                    const y1 = wordRect.top - containerRect.top + wordRect.height / 2;
+                    const x2 = defRect.left - containerRect.left;
+                    const y2 = defRect.top - containerRect.top + defRect.height / 2;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    
+                    if (wordItem.classList.contains('correct')) {
+                        ctx.strokeStyle = '#10b981';
+                        ctx.lineWidth = 3;
+                    } else if (wordItem.classList.contains('incorrect')) {
+                        ctx.strokeStyle = '#ef4444';
+                        ctx.lineWidth = 3;
+                    } else {
+                        ctx.strokeStyle = '#8b5cf6';
+                        ctx.lineWidth = 2.5;
+                    }
+                    
+                    ctx.stroke();
+                }
+            });
+        }
+
+        function initializeTask() {
+            const definitionsColumn = document.getElementById('definitions');
+            const ids = Object.keys(vocabulary);
+            const shuffledIds = shuffleArray(ids);
+
+            const titleDiv = definitionsColumn.querySelector('.column-title');
+            definitionsColumn.innerHTML = '';
+            definitionsColumn.appendChild(titleDiv);
+
+            shuffledIds.forEach(id => {
+                const div = document.createElement('div');
+                div.className = 'item definition';
+                div.setAttribute('data-id', id);
+                div.textContent = vocabulary[id].definition;
+                definitionsColumn.appendChild(div);
+            });
+
+            matches = {};
+            isChecked = false;
+            setupCanvas();
+            attachListeners();
+        }
+
+        function attachListeners() {
+            const words = document.querySelectorAll('.word');
+            const definitions = document.querySelectorAll('.definition');
+
+            let selectedWord = null;
+
+            words.forEach(word => {
+                word.addEventListener('click', () => {
+                    if (word.classList.contains('checked')) return;
+                    
+                    if (word.classList.contains('matched')) {
+                        const wordId = word.getAttribute('data-id');
+                        const defId = matches[wordId];
+                        
+                        if (defId) {
+                            const defItem = document.querySelector(`.definition[data-id="${defId}"]`);
+                            defItem.classList.remove('matched');
+                        }
+                        
+                        word.classList.remove('matched');
+                        delete matches[wordId];
+                        drawLines();
+                        return;
+                    }
+                    
+                    words.forEach(w => w.classList.remove('selected'));
+                    word.classList.add('selected');
+                    selectedWord = word;
+                });
+            });
+
+            definitions.forEach(def => {
+                def.addEventListener('click', () => {
+                    if (def.classList.contains('checked')) return;
+                    
+                    if (def.classList.contains('matched')) {
+                        const defId = def.getAttribute('data-id');
+                        const wordId = Object.keys(matches).find(
+                            key => matches[key] === defId
+                        );
+                        
+                        if (wordId) {
+                            const wordItem = document.querySelector(`.word[data-id="${wordId}"]`);
+                            wordItem.classList.remove('matched');
+                            delete matches[wordId];
+                        }
+                        
+                        def.classList.remove('matched');
+                        drawLines();
+                        return;
+                    }
+                    
+                    if (!selectedWord) return;
+
+                    const wordId = selectedWord.getAttribute('data-id');
+                    const defId = def.getAttribute('data-id');
+
+                    matches[wordId] = defId;
+
+                    selectedWord.classList.add('matched');
+                    selectedWord.classList.remove('selected');
+                    def.classList.add('matched');
+
+                    drawLines();
+                    selectedWord = null;
+                });
+            });
+        }
+
+        function checkAnswers() {
+            const words = document.querySelectorAll('.word');
+            const definitions = document.querySelectorAll('.definition');
+            const result = document.getElementById('result');
+            const downloadBtn = document.getElementById('downloadBtn');
+
+            let correct = 0;
+            const total = Object.keys(vocabulary).length;
+
+            words.forEach(word => word.classList.add('checked'));
+            definitions.forEach(def => def.classList.add('checked'));
+
+            words.forEach(word => {
+                const id = word.getAttribute('data-id');
+                const userMatch = matches[id];
+                
+                word.classList.remove('correct', 'incorrect');
+                
+                if (userMatch === id) {
+                    word.classList.add('correct');
+                    correct++;
+                    
+                    const defItem = document.querySelector(`.definition[data-id="${id}"]`);
+                    defItem.classList.remove('incorrect');
+                    defItem.classList.add('correct');
+                } else if (userMatch) {
+                    word.classList.add('incorrect');
+                    
+                    const defItem = document.querySelector(`.definition[data-id="${userMatch}"]`);
+                    defItem.classList.add('incorrect');
+                }
+            });
+
+            drawLines();
+            isChecked = true;
+
+            result.classList.add('show');
+            if (correct === total) {
+                result.className = 'result show success';
+                result.textContent = `🎉 Perfect! You got all ${correct}/${total} correct!`;
+                downloadBtn.classList.add('show');
+            } else {
+                result.className = 'result show partial';
+                result.textContent = `📊 Score: ${correct}/${total} correct. Try again!`;
+                downloadBtn.classList.remove('show');
+            }
+        }
+
+        function resetTask() {
+            const items = document.querySelectorAll('.item');
+            const result = document.getElementById('result');
+            const downloadBtn = document.getElementById('downloadBtn');
+
+            items.forEach(item => {
+                item.classList.remove('matched', 'selected', 'correct', 'incorrect', 'checked');
+            });
+
+            result.classList.remove('show');
+            downloadBtn.classList.remove('show');
+            matches = {};
+            
+            ctx.clearRect(0, 0, document.getElementById('canvas').width, document.getElementById('canvas').height);
+            
+            initializeTask();
+        }
+
+        async function generatePDF() {
+            const { jsPDF } = window.jspdf;
+            
+            // Create HTML content for PDF
+            const pdfContent = document.createElement('div');
+            pdfContent.style.width = '800px';
+            pdfContent.style.padding = '40px';
+            pdfContent.style.fontFamily = 'Arial, sans-serif';
+            pdfContent.style.backgroundColor = 'white';
+            
+            // Title
+            const title = document.createElement('h1');
+            title.textContent = 'Vocabulary List';
+            title.style.textAlign = 'center';
+            title.style.color = '#6366f1';
+            title.style.fontSize = '32px';
+            title.style.marginBottom = '10px';
+            pdfContent.appendChild(title);
+            
+            // Date
+            const dateDiv = document.createElement('p');
+            dateDiv.textContent = `Generated: ${new Date().toLocaleDateString()}`;
+            dateDiv.style.textAlign = 'center';
+            dateDiv.style.color = '#666';
+            dateDiv.style.fontSize = '14px';
+            dateDiv.style.marginBottom = '40px';
+            pdfContent.appendChild(dateDiv);
+            
+            // Vocabulary items
+            Object.keys(vocabulary).forEach((id, index) => {
+                const item = vocabulary[id];
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.style.marginBottom = '30px';
+                itemDiv.style.paddingBottom = '20px';
+                itemDiv.style.borderBottom = '1px solid #e5e7eb';
+                
+                // Word
+                const wordDiv = document.createElement('div');
+                wordDiv.innerHTML = `<strong style="font-size: 18px; color: #1e293b;">${index + 1}. ${item.word}</strong>`;
+                itemDiv.appendChild(wordDiv);
+                
+                // English definition
+                const engDiv = document.createElement('div');
+                engDiv.innerHTML = `<span style="font-size: 14px; color: #475569; margin-left: 20px; display: block; margin-top: 8px;"><strong>English:</strong> ${item.definition}</span>`;
+                itemDiv.appendChild(engDiv);
+                
+                // Polish translation
+                const polDiv = document.createElement('div');
+                polDiv.innerHTML = `<span style="font-size: 14px; color: #6366f1; margin-left: 20px; display: block; margin-top: 5px;"><strong>Polish:</strong> ${item.polish}</span>`;
+                itemDiv.appendChild(polDiv);
+                
+                pdfContent.appendChild(itemDiv);
+            });
+            
+            // Temporarily add to body
+            pdfContent.style.position = 'absolute';
+            pdfContent.style.left = '-9999px';
+            document.body.appendChild(pdfContent);
+            
+            // Use html2canvas to convert HTML to canvas
+            const canvas = await html2canvas(pdfContent, {
+                scale: 2,
+                backgroundColor: '#ffffff'
+            });
+            
+            // Remove temporary element
+            document.body.removeChild(pdfContent);
+            
+            // Create PDF from canvas
+            const imgData = canvas.toDataURL('image/png');
+            const pdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+            
+            const imgWidth = 210; // A4 width in mm
+            const pageHeight = 297; // A4 height in mm
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+            let heightLeft = imgHeight;
+            let position = 0;
+            
+            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+            
+            while (heightLeft > 0) {
+                position = heightLeft - imgHeight;
+                pdf.addPage();
+                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+            }
+            
+            pdf.save('vocabulary-list.pdf');
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeTask();
+        });
+
+        // Redraw lines on window resize
+        window.addEventListener('resize', () => {
+            setupCanvas();
+            drawLines();
+        });
+    </script>
+</body>
+</html>

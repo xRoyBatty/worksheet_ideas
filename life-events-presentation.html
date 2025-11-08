@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Życiowe Wydarzenia - Nauka Słówek</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            color: #7c3aed;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .flashcard {
+            border-radius: 1rem;
+            padding: 3rem 2rem;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flashcard::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite;
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .english-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            text-align: center;
+            min-height: 3rem;
+            transition: all 0.3s;
+            z-index: 1;
+        }
+
+        .english-text.hidden {
+            opacity: 0;
+            filter: blur(10px);
+        }
+
+        .input-container {
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 1.5rem;
+            z-index: 1;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.125rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.75rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        }
+
+        .input-field.correct {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .input-field.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .polish-text {
+            font-size: 1.5rem;
+            color: #7c3aed;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #6d28d9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            border: none;
+            background: #7c3aed;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: #6d28d9;
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            background: #e5e7eb;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .progress {
+            text-align: center;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .stats-panel {
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #7c3aed;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .streak {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #fef3c7;
+            color: #d97706;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .feedback {
+            text-align: center;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .feedback.correct {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .feedback.incorrect {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .settings-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .settings-toggle:hover {
+            transform: rotate(90deg);
+        }
+
+        .settings-panel {
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 12px rgba(0,0,0,0.1);
+            padding: 2rem;
+            transition: right 0.3s;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .settings-panel.open {
+            right: 0;
+        }
+
+        .setting-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .save-toast {
+            position: fixed;
+            top: 5rem;
+            right: 1rem;
+            background: #22c55e;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            z-index: 200;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .save-toast.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .setting-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #7c3aed;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        @media (max-width: 640px) {
+            .card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .flashcard {
+                padding: 2rem 1rem;
+                min-height: 350px;
+            }
+
+            .icon {
+                font-size: 3rem;
+            }
+
+            .english-text {
+                font-size: 1.5rem;
+            }
+
+            .polish-text {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="settings-toggle" onclick="toggleSettings()">⚙️</button>
+
+    <div class="save-toast" id="saveToast">
+        ✓ Ustawienia zapisane!
+    </div>
+
+    <div class="settings-panel" id="settingsPanel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="margin: 0; color: #7c3aed;">Ustawienia</h2>
+            <button onclick="toggleSettings()" style="border: none; background: none; font-size: 1.5rem; cursor: pointer; padding: 0.5rem;">✕</button>
+        </div>
+        
+        <div class="setting-item">
+            <label class="setting-label">
+                Automatyczne odtwarzanie audio
+            </label>
+            <label class="switch">
+                <input type="checkbox" id="autoAudio" onchange="saveSettings()">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">
+                Trudny tryb (bez podpowiedzi)
+            </label>
+            <label class="switch">
+                <input type="checkbox" id="hardMode" onchange="saveSettings()">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="setting-item">
+            <label class="setting-label">
+                Prędkość audio
+            </label>
+            <input type="range" min="0.5" max="1.5" step="0.1" value="1" id="speechRate" 
+                   onchange="saveSettings()" style="width: 100%;">
+            <div style="text-align: center; margin-top: 0.5rem; color: #6b7280;">
+                <span id="rateValue">1.0x</span>
+            </div>
+        </div>
+
+        <div class="setting-item">
+            <button class="btn btn-primary" onclick="resetProgress()" style="width: 100%;">
+                🔄 Resetuj Postępy
+            </button>
+        </div>
+
+        <div class="setting-item">
+            <button class="btn btn-secondary" onclick="exportProgress()" style="width: 100%;">
+                💾 Eksportuj Dane
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h1>Poznajemy Nowe Słówka! 🌟</h1>
+            <p class="subtitle">Życiowe wydarzenia po angielsku</p>
+
+            <div class="flashcard" id="flashcard">
+                <div class="icon" id="icon">❤️</div>
+                
+                <div class="english-text" id="englishText">Fall in love</div>
+                
+                <div class="input-container">
+                    <input 
+                        type="text" 
+                        class="input-field" 
+                        id="userInput" 
+                        placeholder="Wpisz angielskie wyrażenie..."
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                    >
+                </div>
+
+                <div class="polish-text" id="polishText">Zakochać się</div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="toggleEnglish()">
+                        <span id="eyeIcon">👁️</span>
+                        <span id="toggleText">Ukryj wyrażenie</span>
+                    </button>
+                    <button class="btn btn-primary" onclick="speakEnglish()">
+                        🔊 Wymowa
+                    </button>
+                    <button class="btn btn-primary" onclick="checkAnswer()">
+                        ✓ Sprawdź
+                    </button>
+                </div>
+
+                <div id="feedback"></div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn" onclick="previousCard()">‹</button>
+                <div class="progress">
+                    <span id="currentCard">1</span> / <span id="totalCards">12</span>
+                    <div style="margin-top: 0.5rem;">
+                        <span class="streak" id="streakDisplay">🔥 0</span>
+                    </div>
+                </div>
+                <button class="nav-btn" onclick="nextCard()">›</button>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Poprawne</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Błędne</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="accuracyRate">0%</div>
+                    <div class="stat-label">Dokładność</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="reviewCount">0</div>
+                    <div class="stat-label">Powtórki</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const flashcards = [
+            { eng: "Go to university", pol: "Iść na uniwersytet", icon: "🎓", color: "#dbeafe" },
+            { eng: "Fall in love", pol: "Zakochać się", icon: "❤️", color: "#fce7f3" },
+            { eng: "Get a job", pol: "Dostać pracę", icon: "💼", color: "#f3e8ff" },
+            { eng: "Get married", pol: "Wziąć ślub", icon: "💒", color: "#fee2e2" },
+            { eng: "Move house", pol: "Przeprowadzić się", icon: "🏠", color: "#dcfce7" },
+            { eng: "Have an operation", pol: "Mieć operację", icon: "🏥", color: "#ccfbf1" },
+            { eng: "Get rich", pol: "Wzbogacić się", icon: "💰", color: "#fef3c7" },
+            { eng: "Become famous", pol: "Stać się sławnym", icon: "⭐", color: "#fed7aa" },
+            { eng: "Have children", pol: "Mieć dzieci", icon: "👶", color: "#e0e7ff" },
+            { eng: "Get divorced", pol: "Rozwieść się", icon: "💔", color: "#f3f4f6" },
+            { eng: "Have an argument", pol: "Pokłócić się", icon: "💬", color: "#ffe4e6" },
+            { eng: "Make up", pol: "Pogodzić się", icon: "🤝", color: "#d1fae5" }
+        ];
+
+        // State
+        let currentIndex = 0;
+        let isEnglishVisible = true;
+        let stats = {
+            correct: 0,
+            incorrect: 0,
+            streak: 0,
+            maxStreak: 0,
+            cardAttempts: {},
+            lastReview: null
+        };
+
+        let settings = {
+            autoAudio: false,
+            hardMode: false,
+            speechRate: 1.0
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProgress();
+            loadSettings();
+            updateCard();
+            updateStats();
+
+            // Enter key to check answer
+            document.getElementById('userInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+
+            // Auto-hide English on focus (memory forcing)
+            document.getElementById('userInput').addEventListener('focus', function() {
+                if (isEnglishVisible && !settings.hardMode) {
+                    isEnglishVisible = false;
+                    updateEnglishVisibility();
+                }
+            });
+
+            // In hard mode, start with English hidden
+            if (settings.hardMode) {
+                isEnglishVisible = false;
+                updateEnglishVisibility();
+            }
+
+            // Speech rate slider
+            document.getElementById('speechRate').addEventListener('input', function(e) {
+                document.getElementById('rateValue').textContent = e.target.value + 'x';
+            });
+        });
+
+        // Card navigation
+        function updateCard() {
+            const card = flashcards[currentIndex];
+            const flashcard = document.getElementById('flashcard');
+            
+            // Update content
+            document.getElementById('icon').textContent = card.icon;
+            document.getElementById('englishText').textContent = card.eng;
+            document.getElementById('polishText').textContent = card.pol;
+            document.getElementById('currentCard').textContent = currentIndex + 1;
+            document.getElementById('totalCards').textContent = flashcards.length;
+            
+            // Update color
+            flashcard.style.background = card.color;
+            
+            // Reset input WITHOUT focusing it
+            const input = document.getElementById('userInput');
+            input.value = '';
+            input.className = 'input-field';
+            input.blur(); // Explicitly remove focus
+            
+            // Reset feedback
+            document.getElementById('feedback').innerHTML = '';
+            
+            // Reset English visibility (show it again)
+            isEnglishVisible = !settings.hardMode;
+            updateEnglishVisibility();
+            
+            // Auto-play audio if enabled
+            if (settings.autoAudio) {
+                setTimeout(() => speakEnglish(), 300);
+            }
+
+            // Update attempts counter
+            if (!stats.cardAttempts[currentIndex]) {
+                stats.cardAttempts[currentIndex] = 0;
+            }
+        }
+
+        function nextCard() {
+            currentIndex = (currentIndex + 1) % flashcards.length;
+            updateCard();
+            isEnglishVisible = !settings.hardMode;
+            updateEnglishVisibility();
+        }
+
+        function previousCard() {
+            currentIndex = (currentIndex - 1 + flashcards.length) % flashcards.length;
+            updateCard();
+            isEnglishVisible = !settings.hardMode;
+            updateEnglishVisibility();
+        }
+
+        // English visibility toggle
+        function toggleEnglish() {
+            isEnglishVisible = !isEnglishVisible;
+            updateEnglishVisibility();
+        }
+
+        function updateEnglishVisibility() {
+            const englishText = document.getElementById('englishText');
+            const eyeIcon = document.getElementById('eyeIcon');
+            const toggleText = document.getElementById('toggleText');
+            
+            if (isEnglishVisible) {
+                englishText.classList.remove('hidden');
+                eyeIcon.textContent = '🙈';
+                toggleText.textContent = 'Ukryj wyrażenie';
+            } else {
+                englishText.classList.add('hidden');
+                eyeIcon.textContent = '👁️';
+                toggleText.textContent = 'Pokaż wyrażenie';
+            }
+        }
+
+        // Text-to-speech
+        function speakEnglish() {
+            if ('speechSynthesis' in window) {
+                const card = flashcards[currentIndex];
+                const utterance = new SpeechSynthesisUtterance(card.eng);
+                utterance.lang = 'en-US';
+                utterance.rate = settings.speechRate;
+                window.speechSynthesis.cancel(); // Cancel any ongoing speech
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Twoja przeglądarka nie obsługuje syntezy mowy.');
+            }
+        }
+
+        // Answer checking
+        function checkAnswer() {
+            const input = document.getElementById('userInput');
+            const userAnswer = input.value.trim().toLowerCase();
+            const correctAnswer = flashcards[currentIndex].eng.toLowerCase();
+            
+            if (!userAnswer) {
+                return;
+            }
+
+            const isCorrect = userAnswer === correctAnswer;
+            const feedback = document.getElementById('feedback');
+            
+            // Update attempts
+            stats.cardAttempts[currentIndex]++;
+            
+            if (isCorrect) {
+                input.className = 'input-field correct';
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✓ Świetnie! Prawidłowa odpowiedź!';
+                stats.correct++;
+                stats.streak++;
+                
+                if (stats.streak > stats.maxStreak) {
+                    stats.maxStreak = stats.streak;
+                }
+
+                // Auto-advance after correct answer
+                setTimeout(() => {
+                    nextCard();
+                }, 1500);
+            } else {
+                input.className = 'input-field incorrect';
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `✗ Spróbuj ponownie. Prawidłowa odpowiedź:<br><strong>${flashcards[currentIndex].eng}</strong>`;
+                stats.incorrect++;
+                stats.streak = 0;
+                
+                // Show correct answer
+                isEnglishVisible = true;
+                updateEnglishVisibility();
+            }
+            
+            updateStats();
+            saveProgress();
+        }
+
+        // Stats
+        function updateStats() {
+            document.getElementById('correctCount').textContent = stats.correct;
+            document.getElementById('incorrectCount').textContent = stats.incorrect;
+            
+            const total = stats.correct + stats.incorrect;
+            const accuracy = total > 0 ? Math.round((stats.correct / total) * 100) : 0;
+            document.getElementById('accuracyRate').textContent = accuracy + '%';
+            
+            const totalReviews = Object.values(stats.cardAttempts).reduce((a, b) => a + b, 0);
+            document.getElementById('reviewCount').textContent = totalReviews;
+            
+            document.getElementById('streakDisplay').textContent = '🔥 ' + stats.streak;
+        }
+
+        // Settings
+        function toggleSettings() {
+            const panel = document.getElementById('settingsPanel');
+            panel.classList.toggle('open');
+        }
+
+        function loadSettings() {
+            const saved = localStorage.getItem('lifeEventsSettings');
+            if (saved) {
+                settings = JSON.parse(saved);
+                document.getElementById('autoAudio').checked = settings.autoAudio;
+                document.getElementById('hardMode').checked = settings.hardMode;
+                document.getElementById('speechRate').value = settings.speechRate;
+                document.getElementById('rateValue').textContent = settings.speechRate + 'x';
+            }
+        }
+
+        function saveSettings() {
+            settings.autoAudio = document.getElementById('autoAudio').checked;
+            settings.hardMode = document.getElementById('hardMode').checked;
+            settings.speechRate = parseFloat(document.getElementById('speechRate').value);
+            
+            localStorage.setItem('lifeEventsSettings', JSON.stringify(settings));
+            
+            // Update display
+            document.getElementById('rateValue').textContent = settings.speechRate + 'x';
+            
+            // Show save confirmation
+            showSaveToast();
+        }
+
+        function showSaveToast() {
+            const toast = document.getElementById('saveToast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // Progress
+        function saveProgress() {
+            const progress = {
+                stats,
+                currentIndex,
+                timestamp: new Date().toISOString()
+            };
+            localStorage.setItem('lifeEventsProgress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('lifeEventsProgress');
+            if (saved) {
+                const progress = JSON.parse(saved);
+                stats = progress.stats || stats;
+                currentIndex = progress.currentIndex || 0;
+            }
+        }
+
+        function resetProgress() {
+            if (confirm('Czy na pewno chcesz zresetować wszystkie postępy?')) {
+                stats = {
+                    correct: 0,
+                    incorrect: 0,
+                    streak: 0,
+                    maxStreak: 0,
+                    cardAttempts: {},
+                    lastReview: null
+                };
+                currentIndex = 0;
+                saveProgress();
+                updateCard();
+                updateStats();
+                alert('Postępy zostały zresetowane!');
+            }
+        }
+
+        function exportProgress() {
+            const data = {
+                stats,
+                settings,
+                exportDate: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'life-events-progress-' + new Date().toISOString().split('T')[0] + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.target.id === 'userInput') return;
+            
+            switch(e.key) {
+                case 'ArrowLeft':
+                    previousCard();
+                    break;
+                case 'ArrowRight':
+                    nextCard();
+                    break;
+                case ' ':
+                    e.preventDefault();
+                    speakEnglish();
+                    break;
+                case 'h':
+                    toggleEnglish();
+                    break;
+                case 'Escape':
+                    const panel = document.getElementById('settingsPanel');
+                    if (panel.classList.contains('open')) {
+                        toggleSettings();
+                    }
+                    break;
+            }
+        });
+
+        // Close settings when clicking outside
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('settingsPanel');
+            const toggle = document.querySelector('.settings-toggle');
+            
+            if (panel.classList.contains('open') && 
+                !panel.contains(e.target) && 
+                !toggle.contains(e.target)) {
+                panel.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

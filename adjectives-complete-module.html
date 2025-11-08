@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Przymiotniki i Porównania - Kompletny Moduł</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+        }
+
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 9999px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 9999px;
+        }
+
+        .stage-indicators {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .stage-indicator {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .stage-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .stage-indicator.active .stage-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .stage-indicator.completed .stage-icon {
+            background: #22c55e;
+            color: white;
+        }
+
+        .stage-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 600;
+        }
+
+        .stage-indicator.active .stage-label {
+            color: #667eea;
+        }
+
+        .content-area {
+            background: linear-gradient(135deg, #f0f9ff 0%, #f3e8ff 100%);
+            border-radius: 1rem;
+            padding: 2rem;
+            min-height: 500px;
+        }
+
+        .stage-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .stage-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-subtitle {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        /* Stage 1: Animation */
+        .animation-controls {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .adjective-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .adjective-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #667eea;
+        }
+
+        .animated-word-container {
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .animated-word {
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animated-word.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .word-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .word-part {
+            display: inline;
+        }
+
+        .word-part.base {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .word-part.suffix {
+            color: #22c55e;
+            font-weight: 900;
+            text-decoration: underline;
+            text-decoration-color: #22c55e;
+            text-decoration-thickness: 3px;
+        }
+
+        .word-part.helper {
+            color: #a855f7;
+            font-weight: 600;
+        }
+
+        .word-part.change {
+            color: #f97316;
+            font-weight: 900;
+            background: #fed7aa;
+            padding: 0 0.25rem;
+            border-radius: 0.25rem;
+        }
+
+        .word-part.irregular {
+            color: #dc2626;
+            font-weight: 900;
+            text-decoration: wavy underline;
+            text-decoration-color: #dc2626;
+        }
+
+        .color-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 0.75rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .legend-color {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 0.25rem;
+            border: 2px solid #e5e7eb;
+        }
+
+        .legend-color.base { background: #3b82f6; }
+        .legend-color.suffix { background: #22c55e; }
+        .legend-color.helper { background: #a855f7; }
+        .legend-color.change { background: #f97316; }
+        .legend-color.irregular { background: #dc2626; }
+
+        .word-translation {
+            font-size: 1.5rem;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .word-explanation {
+            font-size: 1rem;
+            color: #374151;
+            background: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        /* Stage 2: People Comparison */
+        .stats-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .stats-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .stats-table th:first-child {
+            text-align: left;
+        }
+
+        .stats-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .stats-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .person-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .person-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-bars {
+            display: flex;
+            gap: 0.25rem;
+            justify-content: center;
+        }
+
+        .stat-bar {
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 0.25rem;
+            background: #e5e7eb;
+            transition: all 0.3s;
+        }
+
+        .stat-bar.filled {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scale(1.1);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .example-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .example-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Stage 3: Quiz */
+        .quiz-container {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .quiz-question {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .quiz-input {
+            width: 100%;
+            padding: 0.75rem;
+            font-size: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .quiz-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .quiz-input.correct {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .quiz-input.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .quiz-feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+        }
+
+        .quiz-feedback.correct {
+            background: #dcfce7;
+            border: 2px solid #22c55e;
+            color: #15803d;
+        }
+
+        .quiz-feedback.incorrect {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+            color: #dc2626;
+        }
+
+        .quiz-feedback-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .result-screen {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .result-score.perfect {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .result-score.good {
+            color: #22c55e;
+        }
+
+        .result-score.needs-work {
+            color: #ef4444;
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .stars {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+
+        .btn-success {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .adjective-nav {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .adjective-nav button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: #e5e7eb;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .adjective-nav button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 1rem;
+            }
+
+            .content-area {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .stage-title {
+                font-size: 1.25rem;
+            }
+
+            .adjective-title {
+                font-size: 1.75rem;
+            }
+
+            .word-text {
+                font-size: 1.75rem;
+            }
+
+            .word-translation {
+                font-size: 1.25rem;
+            }
+
+            .stats-table {
+                font-size: 0.875rem;
+            }
+
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tip-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-title {
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🎯 Przymiotniki i Porównania - Kompletny Moduł</h1>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="stage-indicators">
+                    <div class="stage-indicator" id="indicator-1">
+                        <div class="stage-icon">📚</div>
+                        <div class="stage-label">Nauka</div>
+                    </div>
+                    <div class="stage-indicator" id="indicator-2">
+                        <div class="stage-icon">👥</div>
+                        <div class="stage-label">Praktyka</div>
+                    </div>
+                    <div class="stage-indicator" id="indicator-3">
+                        <div class="stage-icon">✍️</div>
+                        <div class="stage-label">Test</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-area" id="contentArea">
+                <!-- Content will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const adjectiveData = [
+            {
+                title: "LARGE",
+                category: "short",
+                steps: [
+                    {
+                        parts: [{ text: "large", type: "base" }],
+                        translation: "duży",
+                        explanation: "Podstawowa forma"
+                    },
+                    {
+                        parts: [
+                            { text: "larg", type: "base" },
+                            { text: "er", type: "suffix" },
+                            { text: " than", type: "helper" }
+                        ],
+                        translation: "większy niż",
+                        explanation: "Krótki przymiotnik: dodajemy -er"
+                    },
+                    {
+                        parts: [
+                            { text: "the", type: "helper" },
+                            { text: " larg", type: "base" },
+                            { text: "est", type: "suffix" }
+                        ],
+                        translation: "największy",
+                        explanation: "Krótki przymiotnik: dodajemy -est"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "as", type: "helper" },
+                            { text: " large ", type: "base" },
+                            { text: "as", type: "helper" }
+                        ],
+                        translation: "(nie) tak duży jak",
+                        explanation: "Porównanie: as + przymiotnik + as"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "too", type: "helper" },
+                            { text: " large", type: "base" }
+                        ],
+                        translation: "(nie) zbyt duży",
+                        explanation: "Too + przymiotnik (za dużo cechy)"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "large", type: "base" },
+                            { text: " enough", type: "helper" }
+                        ],
+                        translation: "(nie) wystarczająco duży",
+                        explanation: "Przymiotnik + enough (wystarczająco)"
+                    }
+                ]
+            },
+            {
+                title: "FRIENDLY",
+                category: "short-y",
+                steps: [
+                    {
+                        parts: [{ text: "friendly", type: "base" }],
+                        translation: "przyjazny",
+                        explanation: "Podstawowa forma"
+                    },
+                    {
+                        parts: [
+                            { text: "friendl", type: "base" },
+                            { text: "i", type: "change" },
+                            { text: "er", type: "suffix" },
+                            { text: " than", type: "helper" }
+                        ],
+                        translation: "bardziej przyjazny niż",
+                        explanation: "Kończy się na -y: zmiana Y→I + er"
+                    },
+                    {
+                        parts: [
+                            { text: "the", type: "helper" },
+                            { text: " friendl", type: "base" },
+                            { text: "i", type: "change" },
+                            { text: "est", type: "suffix" }
+                        ],
+                        translation: "najbardziej przyjazny",
+                        explanation: "Kończy się na -y: zmiana Y→I + est"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "as", type: "helper" },
+                            { text: " friendly ", type: "base" },
+                            { text: "as", type: "helper" }
+                        ],
+                        translation: "(nie) tak przyjazny jak",
+                        explanation: "Porównanie: as + przymiotnik + as"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "too", type: "helper" },
+                            { text: " friendly", type: "base" }
+                        ],
+                        translation: "(nie) zbyt przyjazny",
+                        explanation: "Too + przymiotnik"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "friendly", type: "base" },
+                            { text: " enough", type: "helper" }
+                        ],
+                        translation: "(nie) wystarczająco przyjazny",
+                        explanation: "Przymiotnik + enough"
+                    }
+                ]
+            },
+            {
+                title: "BEAUTIFUL",
+                category: "long",
+                steps: [
+                    {
+                        parts: [{ text: "beautiful", type: "base" }],
+                        translation: "piękny",
+                        explanation: "Podstawowa forma"
+                    },
+                    {
+                        parts: [
+                            { text: "more", type: "helper" },
+                            { text: " beautiful", type: "base" },
+                            { text: " than", type: "helper" }
+                        ],
+                        translation: "piękniejszy niż",
+                        explanation: "Długi przymiotnik: używamy MORE (nie dodajemy -er)"
+                    },
+                    {
+                        parts: [
+                            { text: "the", type: "helper" },
+                            { text: " most", type: "helper" },
+                            { text: " beautiful", type: "base" }
+                        ],
+                        translation: "najpiękniejszy",
+                        explanation: "Długi przymiotnik: używamy MOST (nie dodajemy -est)"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "as", type: "helper" },
+                            { text: " beautiful ", type: "base" },
+                            { text: "as", type: "helper" }
+                        ],
+                        translation: "(nie) tak piękny jak",
+                        explanation: "Porównanie: as + przymiotnik + as (dla wszystkich przymiotników)"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "too", type: "helper" },
+                            { text: " beautiful", type: "base" }
+                        ],
+                        translation: "(nie) zbyt piękny",
+                        explanation: "Too + przymiotnik (dla wszystkich przymiotników)"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "beautiful", type: "base" },
+                            { text: " enough", type: "helper" }
+                        ],
+                        translation: "(nie) wystarczająco piękny",
+                        explanation: "Przymiotnik + enough (dla wszystkich przymiotników)"
+                    }
+                ]
+            },
+            {
+                title: "GOOD",
+                category: "irregular",
+                steps: [
+                    {
+                        parts: [{ text: "good", type: "base" }],
+                        translation: "dobry",
+                        explanation: "Podstawowa forma"
+                    },
+                    {
+                        parts: [
+                            { text: "better", type: "irregular" },
+                            { text: " than", type: "helper" }
+                        ],
+                        translation: "lepszy niż",
+                        explanation: "Forma nieregularna: całe słowo się zmienia (nie używamy more/most ani -er/-est)"
+                    },
+                    {
+                        parts: [
+                            { text: "the", type: "helper" },
+                            { text: " best", type: "irregular" }
+                        ],
+                        translation: "najlepszy",
+                        explanation: "Forma nieregularna: całkowicie inne słowo"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "as", type: "helper" },
+                            { text: " good ", type: "base" },
+                            { text: "as", type: "helper" }
+                        ],
+                        translation: "(nie) tak dobry jak",
+                        explanation: "Porównanie: as + przymiotnik + as (dla wszystkich przymiotników)"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "too", type: "helper" },
+                            { text: " good", type: "base" }
+                        ],
+                        translation: "(nie) zbyt dobry",
+                        explanation: "Too + przymiotnik (dla wszystkich przymiotników)"
+                    },
+                    {
+                        parts: [
+                            { text: "(not) ", type: "helper" },
+                            { text: "good", type: "base" },
+                            { text: " enough", type: "helper" }
+                        ],
+                        translation: "(nie) wystarczająco dobry",
+                        explanation: "Przymiotnik + enough (dla wszystkich przymiotników)"
+                    }
+                ]
+            }
+        ];
+
+        const peopleData = [
+            {
+                name: "Lucy",
+                icon: "👧",
+                stats: { tall: 4, strong: 3, sporty: 5, friendly: 5, busy: 3, organized: 4, beautiful: 3, intelligent: 5 }
+            },
+            {
+                name: "Mike",
+                icon: "👦",
+                stats: { tall: 3, strong: 5, sporty: 3, friendly: 4, busy: 5, organized: 3, beautiful: 2, intelligent: 4 }
+            },
+            {
+                name: "Tom",
+                icon: "👦",
+                stats: { tall: 5, strong: 4, sporty: 4, friendly: 3, busy: 4, organized: 5, beautiful: 3, intelligent: 3 }
+            },
+            {
+                name: "Emma",
+                icon: "👩",
+                stats: { tall: 4, strong: 3, sporty: 3, friendly: 5, busy: 3, organized: 4, beautiful: 5, intelligent: 5 }
+            }
+        ];
+
+        const examples = [
+            "Lucy is taller than Mike.",
+            "Tom is the strongest of all.",
+            "Mike is as sporty as Tom.",
+            "Lucy isn't busy enough.",
+            "Mike is too organized.",
+            "Tom isn't as friendly as Lucy.",
+            "Emma is more beautiful than Mike.",
+            "Emma is the most intelligent of all.",
+            "Lucy is as intelligent as Emma.",
+            "Tom isn't intelligent enough.",
+            "Emma is too beautiful.",
+            "Mike isn't as beautiful as Emma."
+        ];
+
+        const exercises = [
+            { pl: "Tom jest wyższy niż Lucy.", en: "Tom is taller than Lucy", hint: "Krótki przymiotnik - użyj -er" },
+            { pl: "Mike jest najsilniejszy ze wszystkich.", en: "Mike is the strongest of all", hint: "Krótki przymiotnik - użyj -est" },
+            { pl: "Lucy nie jest tak zajęta jak Tom.", en: "Lucy isn't as busy as Tom", hint: "Porównanie równości - użyj as...as" },
+            { pl: "Emma jest piękniejsza niż Mike.", en: "Emma is more beautiful than Mike", hint: "Długi przymiotnik - użyj more" },
+            { pl: "Emma jest najbardziej inteligentna ze wszystkich.", en: "Emma is the most intelligent of all", hint: "Długi przymiotnik - użyj most" },
+            { pl: "Tom nie jest wystarczająco inteligentny.", en: "Tom isn't intelligent enough", hint: "Przymiotnik + enough" },
+            { pl: "Lucy jest lepsza od Mike w sporcie.", en: "Lucy is better than Mike at sports", hint: "Good → better (nieregularna forma)" },
+            { pl: "Ten hotel jest zbyt drogi.", en: "This hotel is too expensive", hint: "too + przymiotnik" }
+        ];
+
+        // State
+        let currentStage = 1;
+        let currentAdjectiveIndex = 0;
+        let currentStep = 0;
+        let isAnimating = false;
+        let animationInterval = null;
+        let quizAnswers = {};
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            loadStage1();
+        });
+
+        // Progress
+        function updateProgress() {
+            const progress = (currentStage / 3) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`indicator-${i}`);
+                indicator.classList.remove('active', 'completed');
+                if (i === currentStage) {
+                    indicator.classList.add('active');
+                } else if (i < currentStage) {
+                    indicator.classList.add('completed');
+                }
+            }
+        }
+
+        // Stage 1: Animation
+        function loadStage1() {
+            const content = `
+                <div class="stage-header">
+                    <div class="stage-title">Etap 1: Nauka form przymiotników</div>
+                    <div class="stage-subtitle">Zapoznaj się z różnymi formami przymiotników i ich zastosowaniem</div>
+                </div>
+
+                <div class="adjective-card">
+                    <div class="adjective-title" id="adjectiveTitle">${adjectiveData[currentAdjectiveIndex].title}</div>
+                    <div class="adjective-nav">
+                        ${adjectiveData.map((adj, i) => 
+                            `<button onclick="selectAdjective(${i})" class="${i === currentAdjectiveIndex ? 'active' : ''}">${adj.title}</button>`
+                        ).join('')}
+                    </div>
+
+                    <div class="color-legend">
+                        <div class="legend-item">
+                            <div class="legend-color base"></div>
+                            <span><strong>Niebieski</strong> = Rdzeń słowa</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color suffix"></div>
+                            <span><strong>Zielony</strong> = Sufiks (-er, -est)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color helper"></div>
+                            <span><strong>Fioletowy</strong> = Słowa pomocnicze</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color change"></div>
+                            <span><strong>Pomarańczowy</strong> = Zmiana litery</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color irregular"></div>
+                            <span><strong>Czerwony</strong> = Forma nieregularna</span>
+                        </div>
+                    </div>
+
+                    <div class="animated-word-container" id="wordContainer"></div>
+                </div>
+
+                <div class="animation-controls">
+                    <div class="btn-group">
+                        <button class="btn btn-success" onclick="startAnimation()" id="startBtn">
+                            ▶️ Start Animacji
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetAnimation()">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-title">💡 Jak używać kolorów</div>
+                    <p><strong>Kolory pokazują co się zmienia:</strong></p>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li><strong style="color: #3b82f6;">Niebieski</strong> - część słowa która się nie zmienia</li>
+                        <li><strong style="color: #22c55e;">Zielony podkreślony</strong> - dodawane sufiksy (-er, -est)</li>
+                        <li><strong style="color: #a855f7;">Fioletowy</strong> - słowa pomocnicze (than, as, too, enough)</li>
+                        <li><strong style="color: #f97316;">Pomarańczowy</strong> - zmieniona litera (np. y → i)</li>
+                        <li><strong style="color: #dc2626;">Czerwony falisty</strong> - całkowita zmiana (forma nieregularna)</li>
+                    </ul>
+                </div>
+
+                <div class="btn-group" style="margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="nextStage()">
+                        Przejdź do Praktyki →
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('contentArea').innerHTML = content;
+            displayCurrentStep();
+        }
+
+        function selectAdjective(index) {
+            currentAdjectiveIndex = index;
+            currentStep = 0;
+            resetAnimation();
+            loadStage1();
+        }
+
+        function displayCurrentStep() {
+            const step = adjectiveData[currentAdjectiveIndex].steps[currentStep];
+            const container = document.getElementById('wordContainer');
+            
+            // Build the colored word from parts
+            const wordHTML = step.parts.map(part => 
+                `<span class="word-part ${part.type}">${part.text}</span>`
+            ).join('');
+            
+            container.innerHTML = `
+                <div class="animated-word show">
+                    <div class="word-text">${wordHTML}</div>
+                    <div class="word-translation">${step.translation}</div>
+                    <div class="word-explanation">${step.explanation}</div>
+                </div>
+            `;
+        }
+
+        function startAnimation() {
+            if (isAnimating) return;
+            
+            isAnimating = true;
+            currentStep = 0;
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('startBtn').textContent = '⏸️ Animacja w toku...';
+
+            animationInterval = setInterval(() => {
+                currentStep++;
+                if (currentStep >= adjectiveData[currentAdjectiveIndex].steps.length) {
+                    resetAnimation();
+                    return;
+                }
+                displayCurrentStep();
+            }, 2500);
+        }
+
+        function resetAnimation() {
+            isAnimating = false;
+            clearInterval(animationInterval);
+            currentStep = 0;
+            displayCurrentStep();
+            const startBtn = document.getElementById('startBtn');
+            if (startBtn) {
+                startBtn.disabled = false;
+                startBtn.textContent = '▶️ Start Animacji';
+            }
+        }
+
+        // Stage 2: People Comparison
+        function loadStage2() {
+            const statsLabels = {
+                tall: 'wysoki',
+                strong: 'silny',
+                sporty: 'sportowy',
+                friendly: 'przyjazny',
+                busy: 'zajęty',
+                organized: 'zorganizowany',
+                beautiful: 'piękny',
+                intelligent: 'inteligentny'
+            };
+
+            const content = `
+                <div class="stage-header">
+                    <div class="stage-title">Etap 2: Praktyczne zastosowanie</div>
+                    <div class="stage-subtitle">Zobacz jak porównywać osoby używając różnych form przymiotników</div>
+                </div>
+
+                <div style="background: white; padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.25rem; color: #667eea;">📚 Zasady tworzenia stopni przymiotników</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                        <div style="border-left: 4px solid #3b82f6; padding-left: 1rem;">
+                            <strong style="color: #3b82f6;">Krótkie (1 sylaba)</strong>
+                            <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">tall → tall<strong>er</strong> → tall<strong>est</strong></p>
+                            <p style="font-size: 0.875rem; color: #6b7280;">large → larg<strong>er</strong> → larg<strong>est</strong></p>
+                        </div>
+                        
+                        <div style="border-left: 4px solid #f97316; padding-left: 1rem;">
+                            <strong style="color: #f97316;">Końcówka -y</strong>
+                            <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">friendly → friendl<strong style="color:#f97316;">i</strong>er → friendl<strong style="color:#f97316;">i</strong>est</p>
+                            <p style="font-size: 0.875rem; color: #6b7280;">busy → bus<strong style="color:#f97316;">i</strong>er → bus<strong style="color:#f97316;">i</strong>est</p>
+                        </div>
+                        
+                        <div style="border-left: 4px solid #22c55e; padding-left: 1rem;">
+                            <strong style="color: #22c55e;">Długie (3+ sylaby)</strong>
+                            <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">beautiful → <strong>more</strong> beautiful → <strong>most</strong> beautiful</p>
+                            <p style="font-size: 0.875rem; color: #6b7280;">intelligent → <strong>more</strong> intelligent → <strong>most</strong> intelligent</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #fee2e2; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #dc2626;">
+                        <strong style="color: #dc2626;">⚠️ Formy nieregularne (trzeba zapamiętać!):</strong>
+                        <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">good → better → best  |  bad → worse → worst  |  far → further → furthest</p>
+                    </div>
+                </div>
+
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>Cecha</th>
+                            ${peopleData.map(person => `
+                                <th>
+                                    <div class="person-header">
+                                        <div class="person-icon">${person.icon}</div>
+                                        <div>${person.name}</div>
+                                    </div>
+                                </th>
+                            `).join('')}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${Object.keys(peopleData[0].stats).map(stat => `
+                            <tr>
+                                <td style="font-weight: 600; text-transform: capitalize;">
+                                    ${statsLabels[stat]}
+                                </td>
+                                ${peopleData.map(person => `
+                                    <td>
+                                        <div class="stat-bars">
+                                            ${[1,2,3,4,5].map(i => 
+                                                `<div class="stat-bar ${i <= person.stats[stat] ? 'filled' : ''}"></div>`
+                                            ).join('')}
+                                        </div>
+                                    </td>
+                                `).join('')}
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 2rem;">
+                    <h3 style="text-align: center; margin-bottom: 1rem; font-size: 1.5rem;">Przykłady:</h3>
+                    <div class="examples-grid">
+                        ${examples.map(example => `
+                            <div class="example-card">${example}</div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="tip-box">
+                    <div class="tip-title">💡 Wskazówka</div>
+                    <p>Przyjrzyj się statystykom i przykładom. Zauważ jak używamy różnych form przymiotników w zależności od typu porównania.</p>
+                </div>
+
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="previousStage()">
+                        ← Poprzedni Etap
+                    </button>
+                    <button class="btn btn-primary" onclick="nextStage()">
+                        Przejdź do Testu →
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        // Stage 3: Quiz
+        function loadStage3() {
+            const content = `
+                <div class="stage-header">
+                    <div class="stage-title">Etap 3: Sprawdź swoją wiedzę</div>
+                    <div class="stage-subtitle">Przetłumacz zdania używając odpowiednich form przymiotników</div>
+                </div>
+
+                <div id="quizContainer">
+                    ${exercises.map((exercise, index) => `
+                        <div class="quiz-container">
+                            <div class="quiz-question">
+                                ${index + 1}. ${exercise.pl}
+                                <button 
+                                    class="btn btn-secondary" 
+                                    style="padding: 0.25rem 0.75rem; font-size: 0.875rem; margin-left: 0.5rem;"
+                                    onclick="showHint(${index})"
+                                >
+                                    💡 Podpowiedź
+                                </button>
+                            </div>
+                            <div id="hint-${index}" style="display: none; padding: 0.75rem; background: #fef3c7; border-radius: 0.5rem; margin-bottom: 0.75rem; font-size: 0.875rem; color: #92400e;">
+                                <strong>Wskazówka:</strong> ${exercise.hint}
+                            </div>
+                            <input 
+                                type="text" 
+                                class="quiz-input" 
+                                id="input-${index}"
+                                placeholder="Wpisz tłumaczenie..."
+                                autocomplete="off"
+                                onkeypress="if(event.key==='Enter') checkSingleAnswer(${index})"
+                            >
+                            <div class="quiz-feedback" id="feedback-${index}"></div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="previousStage()">
+                        ← Poprzedni Etap
+                    </button>
+                    <button class="btn btn-success" onclick="checkAllAnswers()" id="checkBtn">
+                        ✓ Sprawdź Wszystkie Odpowiedzi
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        function showHint(index) {
+            const hint = document.getElementById(`hint-${index}`);
+            hint.style.display = hint.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function checkSingleAnswer(index) {
+            const input = document.getElementById(`input-${index}`);
+            const feedback = document.getElementById(`feedback-${index}`);
+            const userAnswer = input.value.trim().toLowerCase();
+            const correctAnswer = exercises[index].en.toLowerCase();
+
+            quizAnswers[index] = userAnswer;
+
+            if (userAnswer === correctAnswer) {
+                input.classList.remove('incorrect');
+                input.classList.add('correct');
+                feedback.className = 'quiz-feedback correct show';
+                feedback.innerHTML = `
+                    <div class="quiz-feedback-title">✓ Świetnie!</div>
+                    <p>Prawidłowa odpowiedź!</p>
+                `;
+            } else {
+                input.classList.remove('correct');
+                input.classList.add('incorrect');
+                feedback.className = 'quiz-feedback incorrect show';
+                feedback.innerHTML = `
+                    <div class="quiz-feedback-title">✗ Spróbuj ponownie</div>
+                    <p><strong>Prawidłowa odpowiedź:</strong> ${exercises[index].en}</p>
+                `;
+            }
+        }
+
+        function checkAllAnswers() {
+            let correctCount = 0;
+            
+            exercises.forEach((exercise, index) => {
+                const input = document.getElementById(`input-${index}`);
+                if (!input.value.trim()) {
+                    return;
+                }
+                checkSingleAnswer(index);
+                
+                if (input.value.trim().toLowerCase() === exercise.en.toLowerCase()) {
+                    correctCount++;
+                }
+            });
+
+            setTimeout(() => {
+                if (correctCount === exercises.length) {
+                    showResults(correctCount);
+                }
+            }, 1000);
+        }
+
+        function showResults(score) {
+            const total = exercises.length;
+            const percentage = (score / total) * 100;
+            
+            let resultClass, message, stars;
+            
+            if (percentage === 100) {
+                resultClass = 'perfect';
+                message = 'Perfekcyjnie! Jesteś mistrzem przymiotników! 🎉';
+                stars = '⭐⭐⭐⭐⭐';
+            } else if (percentage >= 60) {
+                resultClass = 'good';
+                message = 'Dobra robota! Kontynuuj naukę! 👍';
+                stars = '⭐⭐⭐';
+            } else {
+                resultClass = 'needs-work';
+                message = 'Potrzebujesz więcej praktyki. Nie poddawaj się! 💪';
+                stars = '⭐';
+            }
+
+            const content = `
+                <div class="result-screen">
+                    <div class="stars">${stars}</div>
+                    <div class="result-score ${resultClass}">${score} / ${total}</div>
+                    <div class="result-message">${message}</div>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" onclick="restartModule()">
+                            🔄 Zacznij od Początku
+                        </button>
+                        <button class="btn btn-secondary" onclick="loadStage3()">
+                            ✍️ Spróbuj Ponownie
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        // Navigation
+        function nextStage() {
+            if (currentStage < 3) {
+                currentStage++;
+                updateProgress();
+                
+                if (currentStage === 2) {
+                    loadStage2();
+                } else if (currentStage === 3) {
+                    loadStage3();
+                }
+            }
+        }
+
+        function previousStage() {
+            if (currentStage > 1) {
+                currentStage--;
+                updateProgress();
+                
+                if (currentStage === 1) {
+                    loadStage1();
+                } else if (currentStage === 2) {
+                    loadStage2();
+                }
+            }
+        }
+
+        function restartModule() {
+            currentStage = 1;
+            currentAdjectiveIndex = 0;
+            currentStep = 0;
+            quizAnswers = {};
+            updateProgress();
+            loadStage1();
+        }
+    </script>
+</body>
+</html>

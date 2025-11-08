@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentence Structure Animation</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .sentence-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            min-height: 200px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        .word {
+            display: inline-block;
+            margin: 0 5px;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 18px;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        .subject { background-color: #ffcccc; }
+        .verb { background-color: #ccffcc; }
+        .direct-object { background-color: #ccccff; }
+        .indirect-object { background-color: #ffffcc; }
+        .preposition { background-color: #ffccff; }
+        .other { background-color: #e0e0e0; }
+        
+        .sentence {
+            margin: 30px 0;
+            line-height: 2.5;
+            text-align: center;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .example-selector {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .example-button {
+            background-color: #2196F3;
+        }
+        
+        .example-button:hover {
+            background-color: #0b7dda;
+        }
+        
+        .explanation {
+            background-color: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sentence Structure Animation</h1>
+    <p>This animation shows how sentences with two complements transform between different structures using "TO" and "FOR" prepositions.</p>
+    
+    <div class="legend">
+        <div class="legend-item">
+            <div class="legend-color subject"></div>
+            <span>Subject</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color verb"></div>
+            <span>Verb</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color direct-object"></div>
+            <span>Direct Object</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color indirect-object"></div>
+            <span>Indirect Object</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color preposition"></div>
+            <span>Preposition</span>
+        </div>
+        <div class="legend-item">
+            <div class="legend-color other"></div>
+            <span>Other</span>
+        </div>
+    </div>
+    
+    <div class="example-selector">
+        <button class="example-button" onclick="selectExample(0)">Example 1 (FOR)</button>
+        <button class="example-button" onclick="selectExample(1)">Example 2 (FOR)</button>
+        <button class="example-button" onclick="selectExample(2)">Example 3 (TO)</button>
+        <button class="example-button" onclick="selectExample(3)">Example 4 (TO)</button>
+    </div>
+    
+    <div class="sentence-container">
+        <div id="sentence" class="sentence"></div>
+    </div>
+    
+    <div class="explanation" id="explanation"></div>
+    
+    <div class="buttons">
+        <button id="prevBtn" onclick="prevStep()" disabled>Previous Step</button>
+        <button id="nextBtn" onclick="nextStep()">Next Step</button>
+    </div>
+    
+    <script>
+        // Examples with steps
+        const examples = [
+            // Example 1 (FOR)
+            {
+                title: "Example with 'FOR'",
+                steps: [
+                    {
+                        words: [
+                            { text: "Alan", type: "subject" },
+                            { text: "has", type: "verb" },
+                            { text: "booked", type: "verb" },
+                            { text: "a", type: "direct-object" },
+                            { text: "table", type: "direct-object" },
+                            { text: "for", type: "preposition" },
+                            { text: "his", type: "indirect-object" },
+                            { text: "guests", type: "indirect-object" },
+                            { text: "in", type: "other" },
+                            { text: "the", type: "other" },
+                            { text: "restaurant", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "Original sentence with prepositional phrase 'for his guests' as the indirect object."
+                    },
+                    {
+                        words: [
+                            { text: "Alan", type: "subject" },
+                            { text: "has", type: "verb" },
+                            { text: "booked", type: "verb" },
+                            { text: "his", type: "indirect-object" },
+                            { text: "guests", type: "indirect-object" },
+                            { text: "a", type: "direct-object" },
+                            { text: "table", type: "direct-object" },
+                            { text: "in", type: "other" },
+                            { text: "the", type: "other" },
+                            { text: "restaurant", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "The preposition 'for' is removed, and the indirect object 'his guests' moves before the direct object 'a table'."
+                    },
+                    {
+                        words: [
+                            { text: "Alan", type: "subject" },
+                            { text: "has", type: "verb" },
+                            { text: "booked", type: "verb" },
+                            { text: "them", type: "indirect-object" },
+                            { text: "a", type: "direct-object" },
+                            { text: "table", type: "direct-object" },
+                            { text: "in", type: "other" },
+                            { text: "the", type: "other" },
+                            { text: "restaurant", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "The noun phrase 'his guests' is replaced with the pronoun 'them'."
+                    }
+                ]
+            },
+            // Example 2 (FOR)
+            {
+                title: "Another Example with 'FOR'",
+                steps: [
+                    {
+                        words: [
+                            { text: "She", type: "subject" },
+                            { text: "bought", type: "verb" },
+                            { text: "a", type: "direct-object" },
+                            { text: "gift", type: "direct-object" },
+                            { text: "for", type: "preposition" },
+                            { text: "her", type: "indirect-object" },
+                            { text: "brother", type: "indirect-object" },
+                            { text: "at", type: "other" },
+                            { text: "the", type: "other" },
+                            { text: "shop", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "Original sentence with prepositional phrase 'for her brother' as the indirect object."
+                    },
+                    {
+                        words: [
+                            { text: "She", type: "subject" },
+                            { text: "bought", type: "verb" },
+                            { text: "her", type: "indirect-object" },
+                            { text: "brother", type: "indirect-object" },
+                            { text: "a", type: "direct-object" },
+                            { text: "gift", type: "direct-object" },
+                            { text: "at", type: "other" },
+                            { text: "the", type: "other" },
+                            { text: "shop", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "The preposition 'for' is removed, and the indirect object 'her brother' moves before the direct object 'a gift'."
+                    },
+                    {
+                        words: [
+                            { text: "She", type: "subject" },
+                            { text: "bought", type: "verb" },
+                            { text: "him", type: "indirect-object" },
+                            { text: "a", type: "direct-object" },
+                            { text: "gift", type: "direct-object" },
+                            { text: "at", type: "other" },
+                            { text: "the", type: "other" },
+                            { text: "shop", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "The noun phrase 'her brother' is replaced with the pronoun 'him'."
+                    }
+                ]
+            },
+            // Example 3 (TO)
+            {
+                title: "Example with 'TO'",
+                steps: [
+                    {
+                        words: [
+                            { text: "Mary", type: "subject" },
+                            { text: "sent", type: "verb" },
+                            { text: "a", type: "direct-object" },
+                            { text: "letter", type: "direct-object" },
+                            { text: "to", type: "preposition" },
+                            { text: "her", type: "indirect-object" },
+                            { text: "friend", type: "indirect-object" },
+                            { text: "last", type: "other" },
+                            { text: "week", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "Original sentence with prepositional phrase 'to her friend' as the indirect object."
+                    },
+                    {
+                        words: [
+                            { text: "Mary", type: "subject" },
+                            { text: "sent", type: "verb" },
+                            { text: "her", type: "indirect-object" },
+                            { text: "friend", type: "indirect-object" },
+                            { text: "a", type: "direct-object" },
+                            { text: "letter", type: "direct-object" },
+                            { text: "last", type: "other" },
+                            { text: "week", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "The preposition 'to' is removed, and the indirect object 'her friend' moves before the direct object 'a letter'."
+                    },
+                    {
+                        words: [
+                            { text: "Mary", type: "subject" },
+                            { text: "sent", type: "verb" },
+                            { text: "her", type: "indirect-object" },
+                            { text: "a", type: "direct-object" },
+                            { text: "letter", type: "direct-object" },
+                            { text: "last", type: "other" },
+                            { text: "week", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "The noun phrase 'her friend' is replaced with the pronoun 'her'."
+                    }
+                ]
+            },
+            // Example 4 (TO)
+            {
+                title: "Another Example with 'TO'",
+                steps: [
+                    {
+                        words: [
+                            { text: "The", type: "subject" },
+                            { text: "teacher", type: "subject" },
+                            { text: "explained", type: "verb" },
+                            { text: "the", type: "direct-object" },
+                            { text: "answer", type: "direct-object" },
+                            { text: "to", type: "preposition" },
+                            { text: "the", type: "indirect-object" },
+                            { text: "students", type: "indirect-object" },
+                            { text: "in", type: "other" },
+                            { text: "class", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "Original sentence with prepositional phrase 'to the students' as the indirect object."
+                    },
+                    {
+                        words: [
+                            { text: "The", type: "subject" },
+                            { text: "teacher", type: "subject" },
+                            { text: "explained", type: "verb" },
+                            { text: "the", type: "indirect-object" },
+                            { text: "students", type: "indirect-object" },
+                            { text: "the", type: "direct-object" },
+                            { text: "answer", type: "direct-object" },
+                            { text: "in", type: "other" },
+                            { text: "class", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "The preposition 'to' is removed, and the indirect object 'the students' moves before the direct object 'the answer'."
+                    },
+                    {
+                        words: [
+                            { text: "The", type: "subject" },
+                            { text: "teacher", type: "subject" },
+                            { text: "explained", type: "verb" },
+                            { text: "them", type: "indirect-object" },
+                            { text: "the", type: "direct-object" },
+                            { text: "answer", type: "direct-object" },
+                            { text: "in", type: "other" },
+                            { text: "class", type: "other" },
+                            { text: ".", type: "other" }
+                        ],
+                        explanation: "The noun phrase 'the students' is replaced with the pronoun 'them'."
+                    }
+                ]
+            }
+        ];
+
+        let currentExample = 0;
+        let currentStep = 0;
+
+        function renderCurrentSentence() {
+            const sentence = examples[currentExample].steps[currentStep];
+            const sentenceDiv = document.getElementById('sentence');
+            sentenceDiv.innerHTML = '';
+            
+            sentence.words.forEach(word => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = `word ${word.type}`;
+                wordSpan.textContent = word.text;
+                sentenceDiv.appendChild(wordSpan);
+            });
+            
+            document.getElementById('explanation').innerText = sentence.explanation;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentStep === 0;
+            document.getElementById('nextBtn').disabled = currentStep === examples[currentExample].steps.length - 1;
+        }
+
+        function selectExample(index) {
+            currentExample = index;
+            currentStep = 0;
+            renderCurrentSentence();
+        }
+
+        function nextStep() {
+            if (currentStep < examples[currentExample].steps.length - 1) {
+                currentStep++;
+                renderCurrentSentence();
+                
+                // Animation
+                const words = document.querySelectorAll('.word');
+                words.forEach(word => {
+                    word.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        word.style.transform = 'translateY(0)';
+                    }, 300);
+                });
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderCurrentSentence();
+                
+                // Animation
+                const words = document.querySelectorAll('.word');
+                words.forEach(word => {
+                    word.style.transform = 'translateY(-20px)';
+                    setTimeout(() => {
+                        word.style.transform = 'translateY(0)';
+                    }, 300);
+                });
+            }
+        }
+
+        // Initialize
+        window.onload = function() {
+            renderCurrentSentence();
+        };
+    </script>
+</body>
+</html>

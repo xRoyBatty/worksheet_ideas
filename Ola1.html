@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning System - Numbers, Days, Months & Verbs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .section-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .section-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .section-btn.completed {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+        }
+
+        .section-btn .badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255,255,255,0.9);
+            color: #764ba2;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .question-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .polish-word {
+            color: #764ba2;
+            font-size: 28px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 18px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #764ba2;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-hint {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-skip {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #333;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .progress {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 30px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .mistakes-review {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .mistakes-review h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .emoji {
+            font-size: 48px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .completion-message {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .completion-message h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .hint-display {
+            text-align: center;
+            font-size: 24px;
+            color: #764ba2;
+            font-weight: bold;
+            margin: 10px 0;
+            letter-spacing: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌟 English Learning System 🌟</h1>
+        
+        <div id="dashboard" class="dashboard">
+            <button class="section-btn" onclick="startSection('numbers')">
+                Numbers 1-100
+                <span class="badge" id="numbers-badge">0</span>
+            </button>
+            <button class="section-btn" onclick="startSection('days')">
+                Days of Week
+                <span class="badge" id="days-badge">0</span>
+            </button>
+            <button class="section-btn" onclick="startSection('months')">
+                Months
+                <span class="badge" id="months-badge">0</span>
+            </button>
+            <button class="section-btn" onclick="startSection('verbs')">
+                To Be & Have Got
+                <span class="badge" id="verbs-badge">0</span>
+            </button>
+            <button class="section-btn btn-mistakes" onclick="reviewMistakes()" id="mistakes-btn" style="display:none;">
+                Review Mistakes
+                <span class="badge" id="mistakes-badge">0</span>
+            </button>
+        </div>
+
+        <div id="game-area" class="hidden">
+            <div class="progress">
+                <div class="progress-bar" id="progress-bar">0%</div>
+            </div>
+
+            <div class="question-container">
+                <div class="question">
+                    Translate: <span class="polish-word" id="polish-word"></span>
+                </div>
+                <div class="hint-display hidden" id="hint-display"></div>
+                <div class="input-group">
+                    <input type="text" id="answer-input" placeholder="Type your answer here..." onkeypress="if(event.key==='Enter') checkAnswer()">
+                </div>
+                <div class="buttons">
+                    <button class="btn-primary" onclick="checkAnswer()">Check Answer</button>
+                    <button class="btn-hint" onclick="showHint()">Hint (2 left)</button>
+                    <button class="btn-skip" onclick="skipQuestion()">Don't Know</button>
+                    <button class="btn-back" onclick="backToDashboard()">Back to Menu</button>
+                </div>
+            </div>
+
+            <div id="feedback" class="feedback hidden"></div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="correct-count">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="incorrect-count">0</div>
+                    <div class="stat-label">Incorrect</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="remaining-count">0</div>
+                    <div class="stat-label">Remaining</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="completion-area" class="hidden">
+            <div class="emoji">🎉</div>
+            <div class="completion-message">
+                <h2>Excellent Work!</h2>
+                <p id="completion-stats"></p>
+                <button class="btn-primary" onclick="backToDashboard()" style="margin-top: 20px;">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structures
+        const data = {
+            numbers: [
+                {pl: 'jeden', en: 'one'},
+                {pl: 'dwa', en: 'two'},
+                {pl: 'trzy', en: 'three'},
+                {pl: 'cztery', en: 'four'},
+                {pl: 'pięć', en: 'five'},
+                {pl: 'sześć', en: 'six'},
+                {pl: 'siedem', en: 'seven'},
+                {pl: 'osiem', en: 'eight'},
+                {pl: 'dziewięć', en: 'nine'},
+                {pl: 'dziesięć', en: 'ten'},
+                {pl: 'jedenaście', en: 'eleven'},
+                {pl: 'dwanaście', en: 'twelve'},
+                {pl: 'trzynaście', en: 'thirteen'},
+                {pl: 'czternaście', en: 'fourteen'},
+                {pl: 'piętnaście', en: 'fifteen'},
+                {pl: 'szesnaście', en: 'sixteen'},
+                {pl: 'siedemnaście', en: 'seventeen'},
+                {pl: 'osiemnaście', en: 'eighteen'},
+                {pl: 'dziewiętnaście', en: 'nineteen'},
+                {pl: 'dwadzieścia', en: 'twenty'},
+                {pl: 'trzydzieści', en: 'thirty'},
+                {pl: 'czterdzieści', en: 'forty'},
+                {pl: 'pięćdziesiąt', en: 'fifty'},
+                {pl: 'sześćdziesiąt', en: 'sixty'},
+                {pl: 'siedemdziesiąt', en: 'seventy'},
+                {pl: 'osiemdziesiąt', en: 'eighty'},
+                {pl: 'dziewięćdziesiąt', en: 'ninety'},
+                {pl: 'sto', en: 'one hundred'}
+            ],
+            days: [
+                {pl: 'poniedziałek', en: 'Monday'},
+                {pl: 'wtorek', en: 'Tuesday'},
+                {pl: 'środa', en: 'Wednesday'},
+                {pl: 'czwartek', en: 'Thursday'},
+                {pl: 'piątek', en: 'Friday'},
+                {pl: 'sobota', en: 'Saturday'},
+                {pl: 'niedziela', en: 'Sunday'}
+            ],
+            months: [
+                {pl: 'styczeń', en: 'January'},
+                {pl: 'luty', en: 'February'},
+                {pl: 'marzec', en: 'March'},
+                {pl: 'kwiecień', en: 'April'},
+                {pl: 'maj', en: 'May'},
+                {pl: 'czerwiec', en: 'June'},
+                {pl: 'lipiec', en: 'July'},
+                {pl: 'sierpień', en: 'August'},
+                {pl: 'wrzesień', en: 'September'},
+                {pl: 'październik', en: 'October'},
+                {pl: 'listopad', en: 'November'},
+                {pl: 'grudzień', en: 'December'}
+            ],
+            verbs: [
+                {pl: 'ja jestem', en: 'I am'},
+                {pl: 'ty jesteś', en: 'you are'},
+                {pl: 'on jest', en: 'he is'},
+                {pl: 'ona jest', en: 'she is'},
+                {pl: 'to jest', en: 'it is'},
+                {pl: 'my jesteśmy', en: 'we are'},
+                {pl: 'wy jesteście', en: 'you are'},
+                {pl: 'oni są / one są', en: 'they are'},
+                {pl: 'ja mam', en: 'I have got'},
+                {pl: 'ty masz', en: 'you have got'},
+                {pl: 'on ma', en: 'he has got'},
+                {pl: 'ona ma', en: 'she has got'},
+                {pl: 'to ma', en: 'it has got'},
+                {pl: 'my mamy', en: 'we have got'},
+                {pl: 'wy macie', en: 'you have got'},
+                {pl: 'oni mają / one mają', en: 'they have got'},
+                {pl: 'ja nie jestem', en: "I'm not"},
+                {pl: 'ty nie jesteś', en: "you aren't"},
+                {pl: 'on nie jest', en: "he isn't"},
+                {pl: 'ona nie jest', en: "she isn't"},
+                {pl: 'my nie jesteśmy', en: "we aren't"},
+                {pl: 'oni nie są', en: "they aren't"},
+                {pl: 'ja nie mam', en: "I haven't got"},
+                {pl: 'on nie ma', en: "he hasn't got"},
+                {pl: 'my nie mamy', en: "we haven't got"}
+            ]
+        };
+
+        // Game state
+        let currentSection = '';
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let mistakes = [];
+        let allMistakes = [];
+        let correctAnswers = 0;
+        let incorrectAnswers = 0;
+        let hintsRemaining = 2;
+        let isReviewingMistakes = false;
+
+        // Initialize localStorage
+        if (!localStorage.getItem('englishProgress')) {
+            localStorage.setItem('englishProgress', JSON.stringify({
+                numbers: 0,
+                days: 0,
+                months: 0,
+                verbs: 0,
+                totalMistakes: []
+            }));
+        }
+
+        // Shuffle array
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Start section
+        function startSection(section) {
+            currentSection = section;
+            currentQuestions = shuffle([...data[section]]);
+            currentIndex = 0;
+            mistakes = [];
+            correctAnswers = 0;
+            incorrectAnswers = 0;
+            isReviewingMistakes = false;
+            
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('game-area').classList.remove('hidden');
+            document.getElementById('completion-area').classList.add('hidden');
+            
+            loadQuestion();
+            updateStats();
+        }
+
+        // Load question
+        function loadQuestion() {
+            if (currentIndex >= currentQuestions.length) {
+                if (mistakes.length > 0) {
+                    // Review mistakes
+                    currentQuestions = shuffle([...mistakes]);
+                    mistakes = [];
+                    currentIndex = 0;
+                    showFeedback('Let\'s review your mistakes!', 'incorrect');
+                    setTimeout(() => {
+                        document.getElementById('feedback').classList.add('hidden');
+                        loadQuestion();
+                    }, 2000);
+                    return;
+                } else {
+                    // Section completed
+                    completeSection();
+                    return;
+                }
+            }
+
+            const question = currentQuestions[currentIndex];
+            document.getElementById('polish-word').textContent = question.pl;
+            document.getElementById('answer-input').value = '';
+            document.getElementById('answer-input').focus();
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('hint-display').classList.add('hidden');
+            hintsRemaining = 2;
+            document.querySelector('.btn-hint').textContent = `Hint (${hintsRemaining} left)`;
+            
+            updateProgress();
+            updateStats();
+        }
+
+        // Check answer
+        function checkAnswer() {
+            const userAnswer = document.getElementById('answer-input').value.trim().toLowerCase();
+            const correctAnswer = currentQuestions[currentIndex].en.toLowerCase();
+            
+            if (userAnswer === correctAnswer) {
+                correctAnswers++;
+                showFeedback('Correct! Well done! 🎉', 'correct');
+                setTimeout(() => {
+                    currentIndex++;
+                    loadQuestion();
+                }, 1500);
+            } else {
+                incorrectAnswers++;
+                mistakes.push(currentQuestions[currentIndex]);
+                allMistakes.push(currentQuestions[currentIndex]);
+                showFeedback(`Incorrect. The answer is: ${currentQuestions[currentIndex].en}`, 'incorrect');
+                setTimeout(() => {
+                    currentIndex++;
+                    loadQuestion();
+                }, 3000);
+            }
+            updateStats();
+        }
+
+        // Show hint
+        function showHint() {
+            if (hintsRemaining > 0) {
+                hintsRemaining--;
+                const answer = currentQuestions[currentIndex].en;
+                const hintDisplay = document.getElementById('hint-display');
+                
+                // Create hint with random letters
+                let hint = answer.split('').map((char, index) => {
+                    if (char === ' ') return ' ';
+                    if (hintsRemaining === 1 && Math.random() > 0.7) return char;
+                    if (hintsRemaining === 0 && Math.random() > 0.5) return char;
+                    return '_';
+                }).join('');
+                
+                // Ensure at least 1-2 letters are shown
+                if (!hint.includes(answer[0]) && !hint.includes(answer[1])) {
+                    const randomIndex = Math.floor(Math.random() * answer.length);
+                    hint = hint.substring(0, randomIndex) + answer[randomIndex] + hint.substring(randomIndex + 1);
+                }
+                
+                hintDisplay.textContent = hint;
+                hintDisplay.classList.remove('hidden');
+                document.querySelector('.btn-hint').textContent = `Hint (${hintsRemaining} left)`;
+                
+                if (hintsRemaining === 0) {
+                    document.querySelector('.btn-hint').disabled = true;
+                }
+            }
+        }
+
+        // Skip question
+        function skipQuestion() {
+            mistakes.push(currentQuestions[currentIndex]);
+            allMistakes.push(currentQuestions[currentIndex]);
+            incorrectAnswers++;
+            showFeedback(`The answer was: ${currentQuestions[currentIndex].en}`, 'incorrect');
+            setTimeout(() => {
+                currentIndex++;
+                loadQuestion();
+            }, 2500);
+            updateStats();
+        }
+
+        // Show feedback
+        function showFeedback(message, type) {
+            const feedback = document.getElementById('feedback');
+            feedback.textContent = message;
+            feedback.className = `feedback ${type}`;
+            feedback.classList.remove('hidden');
+        }
+
+        // Update progress
+        function updateProgress() {
+            const progress = Math.round((currentIndex / currentQuestions.length) * 100);
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = progress + '%';
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('correct-count').textContent = correctAnswers;
+            document.getElementById('incorrect-count').textContent = incorrectAnswers;
+            document.getElementById('remaining-count').textContent = currentQuestions.length - currentIndex;
+        }
+
+        // Complete section
+        function completeSection() {
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('completion-area').classList.remove('hidden');
+            
+            const accuracy = Math.round((correctAnswers / (correctAnswers + incorrectAnswers)) * 100);
+            document.getElementById('completion-stats').innerHTML = `
+                <p>✅ Correct: ${correctAnswers}</p>
+                <p>❌ Incorrect: ${incorrectAnswers}</p>
+                <p>📊 Accuracy: ${accuracy}%</p>
+            `;
+            
+            // Update progress
+            const progress = JSON.parse(localStorage.getItem('englishProgress'));
+            if (!isReviewingMistakes) {
+                progress[currentSection] = Math.max(progress[currentSection], accuracy);
+            }
+            progress.totalMistakes = [...new Set([...progress.totalMistakes, ...allMistakes.map(m => JSON.stringify(m))])].map(m => JSON.parse(m));
+            localStorage.setItem('englishProgress', JSON.stringify(progress));
+            
+            updateDashboard();
+        }
+
+        // Review mistakes
+        function reviewMistakes() {
+            const progress = JSON.parse(localStorage.getItem('englishProgress'));
+            if (progress.totalMistakes.length > 0) {
+                currentQuestions = shuffle([...progress.totalMistakes]);
+                currentIndex = 0;
+                mistakes = [];
+                correctAnswers = 0;
+                incorrectAnswers = 0;
+                isReviewingMistakes = true;
+                
+                document.getElementById('dashboard').classList.add('hidden');
+                document.getElementById('game-area').classList.remove('hidden');
+                document.getElementById('completion-area').classList.add('hidden');
+                
+                loadQuestion();
+                updateStats();
+            }
+        }
+
+        // Back to dashboard
+        function backToDashboard() {
+            document.getElementById('dashboard').classList.remove('hidden');
+            document.getElementById('game-area').classList.add('hidden');
+            document.getElementById('completion-area').classList.add('hidden');
+            updateDashboard();
+        }
+
+        // Update dashboard
+        function updateDashboard() {
+            const progress = JSON.parse(localStorage.getItem('englishProgress'));
+            
+            ['numbers', 'days', 'months', 'verbs'].forEach(section => {
+                const badge = document.getElementById(`${section}-badge`);
+                const button = badge.parentElement;
+                badge.textContent = progress[section] + '%';
+                
+                if (progress[section] === 100) {
+                    button.classList.add('completed');
+                }
+            });
+            
+            const mistakesBtn = document.getElementById('mistakes-btn');
+            const mistakesBadge = document.getElementById('mistakes-badge');
+            
+            if (progress.totalMistakes.length > 0) {
+                mistakesBtn.style.display = 'block';
+                mistakesBadge.textContent = progress.totalMistakes.length;
+            } else {
+                mistakesBtn.style.display = 'none';
+            }
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            updateDashboard();
+        };
+    </script>
+</body>
+</html>

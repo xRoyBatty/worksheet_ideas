@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Present Perfect Grammar Teacher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 20px;
+            height: 520px;
+            overflow-y: auto;
+        }
+
+        .keyword {
+            font-weight: bold;
+            color: #667eea;
+            background: #e8eaf6;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid;
+            transition: transform 0.2s;
+        }
+
+        .section:hover {
+            transform: translateX(5px);
+        }
+
+        .section.for { border-color: #4caf50; }
+        .section.since { border-color: #5c6bc0; }
+        .section.just { border-color: #f44336; }
+        .section.never { border-color: #9c27b0; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .section-content {
+            flex-grow: 1;
+        }
+
+        .sentence {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .subtext {
+            font-size: 13px;
+            color: #666;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-left: 10px;
+            height: 36px;
+            min-width: 80px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        button.for { background: #4caf50; }
+        button.since { background: #5c6bc0; }
+        button.just { background: #f44336; }
+        button.never { background: #9c27b0; }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s, slideOut 0.3s 2.7s;
+            z-index: 1000;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(400px); opacity: 0; }
+        }
+
+        .tiktok-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tiktok-content {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 350px;
+            width: 90%;
+            animation: scaleIn 0.3s;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .tiktok-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            background: #f44336;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin: 0;
+            padding: 0;
+        }
+
+        .pizza-animation {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .quiz-card {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .quiz-option.correct {
+            background: #c8e6c9;
+            border-color: #4caf50;
+        }
+
+        .quiz-option.incorrect {
+            background: #ffcdd2;
+            border-color: #f44336;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+        }
+
+        .achievement {
+            background: #fffde7;
+            border: 2px solid #ffd54f;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            animation: bounceIn 0.5s;
+        }
+
+        @keyframes bounceIn {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .achievement-container {
+            max-height: 180px;
+            overflow: hidden;
+        }
+
+        .achievement-icon {
+            font-size: 32px;
+            margin-right: 15px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #667eea;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+
+        .country-flag {
+            font-size: 20px;
+            margin-right: 6px;
+        }
+
+        .visit-count {
+            font-weight: bold;
+            color: #667eea;
+            background: #e8eaf6;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .quiz-feedback {
+            background: #f5f5f5;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .quiz-feedback h3 {
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .level-indicator {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 Present Perfect Phone</h1>
+            <p>Learn grammar through interactive activities!</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('practice')">📝 Practice</button>
+            <button class="tab" onclick="switchTab('quiz')">🎯 Quiz</button>
+            <button class="tab" onclick="switchTab('stats')">📊 Stats</button>
+        </div>
+
+        <div class="content">
+            <!-- PRACTICE TAB -->
+            <div id="practice-tab">
+                <!-- FOR section -->
+                <div class="section for">
+                    <div class="section-header">
+                        <div class="icon">🏠</div>
+                        <div class="section-content">
+                            <div class="sentence" id="for-sentence">
+                                I haven't lived here <span class="keyword">yet</span>
+                            </div>
+                            <div class="subtext">Click to add years!</div>
+                        </div>
+                        <button class="for" onclick="addYear()">+1 year</button>
+                    </div>
+                </div>
+
+                <!-- SINCE section -->
+                <div class="section since">
+                    <div class="section-header">
+                        <div class="icon">⏰</div>
+                        <div class="section-content">
+                            <div class="sentence" id="since-sentence">
+                                I have studied here <span class="keyword">since</span> <span id="study-year">2024</span>
+                            </div>
+                            <div class="subtext">Go back in time!</div>
+                        </div>
+                        <button class="since" onclick="decreaseYear()">-1 year</button>
+                    </div>
+                </div>
+
+                <!-- JUST/ALREADY/YET section -->
+                <div class="section just">
+                    <div class="section-header">
+                        <div class="icon">🍕</div>
+                        <div class="section-content">
+                            <div class="sentence" id="pizza-sentence">
+                                I haven't eaten pizza <span class="keyword">yet</span>
+                            </div>
+                            <div class="subtext" id="pizza-subtext">Try the pizza!</div>
+                        </div>
+                        <button class="just" id="pizza-btn" onclick="eatPizza()">Eat Pizza</button>
+                    </div>
+                </div>
+
+                <!-- NEVER/EVER section -->
+                <div class="section never">
+                    <div class="section-header">
+                        <div class="icon">✈️</div>
+                        <div class="section-content">
+                            <div class="sentence" id="travel-sentence">
+                                I have <span class="keyword">never</span> been abroad
+                            </div>
+                            <div class="subtext">Visit countries below!</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;" id="country-buttons">
+                    </div>
+                    <div id="visit-list" class="timeline" style="display: none; margin-top: 15px;"></div>
+                </div>
+
+                <!-- Achievements -->
+                <div id="achievements" class="achievement-container" style="margin-top: 20px;"></div>
+            </div>
+
+            <!-- QUIZ TAB -->
+            <div id="quiz-tab" style="display: none;">
+                <div class="level-indicator" id="quiz-level">Level 1</div>
+                <div class="quiz-card">
+                    <div class="quiz-question" id="quiz-question">Loading question...</div>
+                    <div class="quiz-options" id="quiz-options"></div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quiz-progress" style="width: 0%"></div>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <button onclick="nextQuizQuestion()">Next Question ➡️</button>
+                </div>
+                <div class="quiz-feedback" id="quiz-feedback" style="display: none;">
+                    <h3>🎉 Level Complete!</h3>
+                    <p id="feedback-text"></p>
+                    <button onclick="nextLevel()" style="margin: 10px auto 0;">Continue to Next Level</button>
+                </div>
+            </div>
+
+            <!-- STATS TAB -->
+            <div id="stats-tab" style="display: none;">
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-actions">0</div>
+                        <div class="stat-label">Total Actions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-quiz">0</div>
+                        <div class="stat-label">Quiz Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-countries">0</div>
+                        <div class="stat-label">Unique Countries</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="stat-achievements">0</div>
+                        <div class="stat-label">Achievements</div>
+                    </div>
+                </div>
+                <div style="background: #f8f9fa; border-radius: 12px; padding: 15px; margin-top: 20px;">
+                    <h3 style="margin-bottom: 10px; color: #667eea;">🏆 Your Achievements</h3>
+                    <div id="all-achievements-list" style="max-height: 200px; overflow-y: auto;"></div>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button onclick="resetProgress()">🔄 Reset Progress</button>
+                    <button onclick="exportProgress()" style="margin-left: 10px;">💾 Export Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TikTok Overlay -->
+    <div id="tiktok-overlay" class="tiktok-overlay" style="display: none;">
+        <div class="tiktok-content">
+            <div class="tiktok-header">
+                <h3>TikTok Post</h3>
+                <div class="close-btn" onclick="closeTikTok()">✕</div>
+            </div>
+            <svg class="pizza-animation" viewBox="0 0 120 120">
+                <image href="/Users/leszekgielniak/Documents/claude_projects/ai_studio_outputs/images/3_4_ironic_social_media_post_about_eating_pizza___empty_plate_with_one_slice_left__dramatic_lighting__phone_camera_perspective__funny_meme_style_2025.jpeg" width="120" height="120"/>
+            </svg>
+            <p style="text-align: center; font-weight: bold; font-size: 18px;">
+                I have <span class="keyword">just</span> eaten pizza! 🍕
+            </p>
+            <p style="text-align: center; color: #666; margin-top: 10px; font-size: 14px;">
+                Posted just now
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let state = {
+            livingYears: 0,
+            studyingYear: 2024,
+            pizzaEaten: false,
+            pizzaJustEaten: false,
+            visits: {},
+            totalActions: 0,
+            quizCorrect: 0,
+            quizTotal: 0,
+            currentQuizQuestion: 0,
+            quizLevel: 1,
+            questionsInLevel: 0,
+            achievements: [],
+            currentCountries: []
+        };
+
+        // All available countries
+        const allCountries = [
+            { name: 'Spain', flag: '🇪🇸' },
+            { name: 'France', flag: '🇫🇷' },
+            { name: 'Italy', flag: '🇮🇹' },
+            { name: 'Germany', flag: '🇩🇪' },
+            { name: 'Japan', flag: '🇯🇵' },
+            { name: 'Brazil', flag: '🇧🇷' }
+        ];
+
+        // Initialize random countries
+        function selectRandomCountries() {
+            const shuffled = [...allCountries].sort(() => Math.random() - 0.5);
+            state.currentCountries = shuffled.slice(0, 2);
+            updateCountryButtons();
+        }
+
+        function updateCountryButtons() {
+            const container = document.getElementById('country-buttons');
+            container.innerHTML = '';
+            
+            state.currentCountries.forEach(country => {
+                const btn = document.createElement('button');
+                btn.className = 'never';
+                btn.innerHTML = `<span class="country-flag">${country.flag}</span> Visit ${country.name}`;
+                btn.onclick = () => visitCountry(country.name, country.flag);
+                container.appendChild(btn);
+            });
+        }
+
+        // Quiz questions with levels
+        const quizQuestions = [
+            // Level 1 - 2 options
+            {
+                question: "Complete: I have lived here ___ 5 years.",
+                options: ["for", "since"],
+                correct: 0,
+                explanation: "Use 'for' with periods of time",
+                level: 1
+            },
+            {
+                question: "Complete: I have studied English ___ 2020.",
+                options: ["for", "since"],
+                correct: 1,
+                explanation: "Use 'since' with specific starting points",
+                level: 1
+            },
+            {
+                question: "Complete: I have ___ finished my homework!",
+                options: ["never", "already"],
+                correct: 1,
+                explanation: "Use 'already' for completed actions",
+                level: 1
+            },
+            // Level 2 - 3 options
+            {
+                question: "Complete: Have you ___ been to Paris?",
+                options: ["yet", "already", "ever"],
+                correct: 2,
+                explanation: "Use 'ever' in questions about life experiences",
+                level: 2
+            },
+            {
+                question: "Complete: I haven't done my homework ___.",
+                options: ["already", "ever", "yet"],
+                correct: 2,
+                explanation: "Use 'yet' in negative sentences for actions not completed",
+                level: 2
+            },
+            {
+                question: "Complete: She has ___ eaten lunch.",
+                options: ["for", "just", "never"],
+                correct: 1,
+                explanation: "Use 'just' for very recent actions",
+                level: 2
+            },
+            // Level 3 - 4 options
+            {
+                question: "Complete: I have known him ___ many years.",
+                options: ["for", "since", "already", "yet"],
+                correct: 0,
+                explanation: "Use 'for' with a duration of time",
+                level: 3
+            },
+            {
+                question: "Complete: Has she ___ visited London?",
+                options: ["yet", "already", "ever", "never"],
+                correct: 2,
+                explanation: "Use 'ever' in questions about experiences",
+                level: 3
+            },
+            {
+                question: "Complete: They haven't arrived ___.",
+                options: ["already", "just", "yet", "ever"],
+                correct: 2,
+                explanation: "Use 'yet' in negative sentences",
+                level: 3
+            }
+        ];
+
+        // Notifications
+        function showNotification(message) {
+            const notif = document.createElement('div');
+            notif.className = 'notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 3000);
+        }
+
+        // FOR section
+        function addYear() {
+            state.livingYears++;
+            state.totalActions++;
+            const sentence = document.getElementById('for-sentence');
+            sentence.innerHTML = `I have lived here <span class="keyword">for</span> ${state.livingYears} ${state.livingYears === 1 ? 'year' : 'years'}`;
+            showNotification(`🏠 Living here for ${state.livingYears} ${state.livingYears === 1 ? 'year' : 'years'}!`);
+            
+            if (state.livingYears === 5) {
+                addAchievement('🏆 5 Year Resident!');
+            }
+            updateStats();
+        }
+
+        // SINCE section
+        function decreaseYear() {
+            state.studyingYear--;
+            state.totalActions++;
+            document.getElementById('study-year').textContent = state.studyingYear;
+            showNotification(`⏰ Studying since ${state.studyingYear}!`);
+            updateStats();
+        }
+
+        // JUST/ALREADY/YET section
+        function eatPizza() {
+            if (!state.pizzaEaten) {
+                state.pizzaEaten = true;
+                state.pizzaJustEaten = true;
+                state.totalActions++;
+                
+                const sentence = document.getElementById('pizza-sentence');
+                sentence.innerHTML = `I have <span class="keyword">just</span> eaten pizza!`;
+                
+                const btn = document.getElementById('pizza-btn');
+                btn.textContent = '📱 Post on TikTok';
+                btn.onclick = postTikTok;
+                
+                document.getElementById('pizza-subtext').textContent = 'Share your meal!';
+                showNotification('🍕 Pizza eaten!');
+                
+                setTimeout(() => {
+                    state.pizzaJustEaten = false;
+                    sentence.innerHTML = `I have <span class="keyword">already</span> eaten pizza`;
+                }, 3000);
+                
+                addAchievement('🍕 First Pizza!');
+                updateStats();
+            }
+        }
+
+        function postTikTok() {
+            document.getElementById('tiktok-overlay').style.display = 'flex';
+            showNotification('📱 Posted on TikTok!');
+            state.totalActions++;
+            addAchievement('📱 Social Media Star!');
+            updateStats();
+        }
+
+        function closeTikTok() {
+            document.getElementById('tiktok-overlay').style.display = 'none';
+        }
+
+        // NEVER/EVER section
+        function visitCountry(country, flag) {
+            if (!state.visits[country]) {
+                state.visits[country] = 0;
+            }
+            state.visits[country]++;
+            state.totalActions++;
+            
+            const totalVisits = Object.keys(state.visits).length;
+            
+            if (totalVisits === 1) {
+                document.getElementById('travel-sentence').innerHTML = 
+                    `Have you <span class="keyword">ever</span> been abroad?`;
+            }
+            
+            updateVisitList();
+            showNotification(`${flag} Visited ${country}!`);
+            
+            if (totalVisits === 3) {
+                addAchievement('✈️ Explorer - 3 countries!');
+            }
+            if (totalVisits === 6) {
+                addAchievement('🌍 World Traveler - All countries!');
+            }
+            
+            // Randomly select new countries
+            selectRandomCountries();
+            
+            updateStats();
+        }
+
+        function updateVisitList() {
+            const list = document.getElementById('visit-list');
+            list.style.display = 'block';
+            list.innerHTML = '';
+            
+            for (const [country, count] of Object.entries(state.visits)) {
+                if (count > 0) {
+                    const item = document.createElement('div');
+                    item.className = 'timeline-item';
+                    const times = count === 1 ? '<span class="visit-count">once</span>' : 
+                                 count === 2 ? '<span class="visit-count">twice</span>' : 
+                                 `<span class="visit-count">${count} times</span>`;
+                    const countryData = allCountries.find(c => c.name === country);
+                    const flag = countryData ? countryData.flag : '🌍';
+                    item.innerHTML = `<strong>${flag} ${country}</strong>: visited ${times}`;
+                    list.appendChild(item);
+                }
+            }
+        }
+
+        // Achievements - max 3 displayed
+        function addAchievement(text) {
+            if (!state.achievements.includes(text)) {
+                state.achievements.push(text);
+                updateAchievementDisplay();
+                updateStats();
+            }
+        }
+
+        function updateAchievementDisplay() {
+            const container = document.getElementById('achievements');
+            const last3 = state.achievements.slice(-3);
+            container.innerHTML = '';
+            
+            last3.forEach(text => {
+                const achievement = document.createElement('div');
+                achievement.className = 'achievement';
+                achievement.innerHTML = `<div class="achievement-icon">🎉</div><div><strong>Achievement!</strong><br>${text}</div>`;
+                container.appendChild(achievement);
+            });
+
+            // Update stats tab with all achievements
+            const allList = document.getElementById('all-achievements-list');
+            if (allList) {
+                allList.innerHTML = '';
+                if (state.achievements.length === 0) {
+                    allList.innerHTML = '<p style="color: #999; text-align: center;">No achievements yet. Keep practicing!</p>';
+                } else {
+                    state.achievements.forEach((text, index) => {
+                        const item = document.createElement('div');
+                        item.style.cssText = 'padding: 8px; background: white; border-radius: 6px; margin-bottom: 8px;';
+                        item.innerHTML = `<strong>${index + 1}.</strong> ${text}`;
+                        allList.appendChild(item);
+                    });
+                }
+            }
+        }
+
+        // Quiz
+        function loadQuizQuestion() {
+            const levelQuestions = quizQuestions.filter(q => q.level === state.quizLevel);
+            const q = levelQuestions[state.questionsInLevel % levelQuestions.length];
+            
+            document.getElementById('quiz-level').textContent = `Level ${state.quizLevel}`;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-feedback').style.display = 'none';
+            
+            const options = document.getElementById('quiz-options');
+            options.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('div');
+                btn.className = 'quiz-option';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index, btn);
+                options.appendChild(btn);
+            });
+            
+            updateQuizProgress();
+        }
+
+        function checkAnswer(selected, btn) {
+            const levelQuestions = quizQuestions.filter(q => q.level === state.quizLevel);
+            const q = levelQuestions[state.questionsInLevel % levelQuestions.length];
+            state.quizTotal++;
+            
+            if (selected === q.correct) {
+                btn.classList.add('correct');
+                state.quizCorrect++;
+                showNotification('✅ Correct! ' + q.explanation);
+            } else {
+                btn.classList.add('incorrect');
+                showNotification('❌ ' + q.explanation);
+                document.querySelectorAll('.quiz-option')[q.correct].classList.add('correct');
+            }
+            
+            // Disable all options
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            state.questionsInLevel++;
+            
+            // Check if level complete (3 questions per level)
+            if (state.questionsInLevel >= 3) {
+                showLevelComplete();
+            }
+            
+            updateStats();
+        }
+
+        function showLevelComplete() {
+            const feedback = document.getElementById('quiz-feedback');
+            const text = document.getElementById('feedback-text');
+            
+            const levelScore = Math.round((state.quizCorrect / state.quizTotal) * 100);
+            text.textContent = `You scored ${levelScore}% on Level ${state.quizLevel}!`;
+            
+            feedback.style.display = 'block';
+            
+            if (state.quizLevel === 1) {
+                addAchievement('🎓 Level 1 Complete!');
+            } else if (state.quizLevel === 2) {
+                addAchievement('🏅 Level 2 Complete!');
+            } else if (state.quizLevel === 3) {
+                addAchievement('👑 Master Level Complete!');
+            }
+        }
+
+        function nextLevel() {
+            if (state.quizLevel < 3) {
+                state.quizLevel++;
+                state.questionsInLevel = 0;
+                loadQuizQuestion();
+            } else {
+                state.quizLevel = 1;
+                state.questionsInLevel = 0;
+                loadQuizQuestion();
+            }
+        }
+
+        function nextQuizQuestion() {
+            loadQuizQuestion();
+        }
+
+        function updateQuizProgress() {
+            const progress = (state.questionsInLevel / 3) * 100;
+            document.getElementById('quiz-progress').style.width = progress + '%';
+        }
+
+        // Tabs
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('practice-tab').style.display = tab === 'practice' ? 'block' : 'none';
+            document.getElementById('quiz-tab').style.display = tab === 'quiz' ? 'block' : 'none';
+            document.getElementById('stats-tab').style.display = tab === 'stats' ? 'block' : 'none';
+            
+            if (tab === 'quiz') {
+                loadQuizQuestion();
+            }
+        }
+
+        // Stats
+        function updateStats() {
+            document.getElementById('stat-actions').textContent = state.totalActions;
+            document.getElementById('stat-quiz').textContent = state.quizTotal > 0 ? 
+                Math.round((state.quizCorrect / state.quizTotal) * 100) + '%' : '0%';
+            document.getElementById('stat-countries').textContent = Object.keys(state.visits).length;
+            document.getElementById('stat-achievements').textContent = state.achievements.length;
+        }
+
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress?')) {
+                location.reload();
+            }
+        }
+
+        function exportProgress() {
+            const data = JSON.stringify(state, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'present-perfect-progress.json';
+            a.click();
+            showNotification('💾 Progress exported!');
+        }
+
+        // Initialize
+        selectRandomCountries();
+        loadQuizQuestion();
+        updateStats();
+        updateAchievementDisplay();
+    </script>
+</body>
+</html>
